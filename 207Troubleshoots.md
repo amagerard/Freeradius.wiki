@@ -1,1 +1,34 @@
-test
+  
+  
+[Almalinux](../../TemplateVM/wiki/home)   
+### Almalinux/OpenLdap  
+|[01 Synoptic](./201OpenLdap)|[02 Network](./202Network)|[03 Openldap](./203OpenLdap)|[04 PhpLdapAdmin](./204PhpLdapAdmin)|  
+|:---|:---|:---|:---|:---|  
+|[05 Selinux](./205Selinux)|[06 GnomeShell](./206GnomeShell)|07 Troubleshoots|[08 Backup](./208Backup)|  
+|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
+# 7. Troubleshootings.  
+  
+`systemctl status slapd`  
+```  
+daemon: IPv6 socket() failed errno=97 (Address family not supported by protocol)  
+```  
+  
+You have an IPv6 error when you start the SLAPD service.  
+The IPv6 error exists because I deactivated the IPv6.  
+The IPv6 error does not allow the functioning of Slapd.  
+  
+  
+If you want not to see the IPv6 error:  
+The error is in the file `/usr/lib/systemd/system/slapd.service`.  
+`vi /usr/lib/systemd/system/slapd.service`  
+```  
+ExecStart=/usr/sbin/slapd   -u ldap -h "ldap:/// ldaps:/// ldapi:///"  
+```  
+The solution is to change by add `-4`  for ipv4.  
+```  
+ExecStart=/usr/sbin/slapd  -4  -u ldap -h "ldap:/// ldaps:/// ldapi:///"  
+```  
+Don't forget after changing slapd.service.   
+`systemctl daemon-reload`  
+`systemctl restart slapd`   
+`systemctl status slapd`  
