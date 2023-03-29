@@ -3,7 +3,7 @@
 [Almalinux](../../TemplateVM/wiki/home)   
 ### Almalinux/OpenLdap  
 |[01 Synoptic](./201OpenLdap)|[02 Network](./202Network)|[03 Openldap](./203OpenLdap)|[04 PhpLdapAdmin](./204PhpLdapAdmin)|  
-|:---|:---|:---|:---|:---|  
+|:---|:---|:---|:---|  
 |[05 Selinux](./205Selinux)|[06 GnomeShell](./206GnomeShell)|07 Troubleshoots|[08 Backup](./208Backup)|  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
 # 7. Troubleshootings.  
