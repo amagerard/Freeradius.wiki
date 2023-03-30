@@ -137,7 +137,7 @@ Apache custom reconfiguration.
 - Folder of sites taken into account by apache.  
 `mkdir /etc/httpd/sites-enabled`  
 - Moved the default ssl.conf  and phpldapadmin.conf files.  
-`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
+`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available/ssl_ori.conf`  
 `mv  /etc/httpd/conf.d/phpldapadmin.conf /etc/httpd/sites-available/phpldapadmin_ori.conf`  
 ```  
 Be careful after update httpd or phpldapadmin.  
