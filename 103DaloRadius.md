@@ -168,11 +168,11 @@ Apache custom reconfiguration.
 - Folder of sites taken into account by apache.  
 `mkdir /etc/httpd/sites-enabled`  
 - Moved the default ssl.conf file.  
-`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
+`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available/ssl_ori.conf`  
 ```  
 Be careful after update httpd.  
 Update httpd restore `/etc/httpd/conf.d/ssl.conf`.  
-mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites_available/ssl.conf_new  
+mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites_available/ssl_ori.conf_new  
 ```  
 - Configure httpd.conf.  
 `vi /etc/httpd/conf/httpd.conf`  
