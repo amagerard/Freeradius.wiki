@@ -20,7 +20,7 @@ The status of selinux is 'permissive'.
 The 5 subnets were created by pfsense.  
 AD:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `192.168.40.0/24`  
 RADIUS:&nbsp;&nbsp;  `192.168.50.0/24`  
-SERVER:&nbsp;&nbsp;  `192.168.60.0/24`  
+SRV:&nbsp;&nbsp;  `192.168.60.0/24`  
 MYSQL:&nbsp;&nbsp;  `192.168.70.0/24`  
 DNS:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.90.0/24`  
   
