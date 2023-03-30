@@ -271,7 +271,7 @@ authhost = LOCAL
 accthost = LOCAL  
 }  
 ```  
-  
+Delete realm example.com.  
 Put a "#" in front.   
 `vi /etc/freeradius-ldap/proxy.conf`  
 ```  
