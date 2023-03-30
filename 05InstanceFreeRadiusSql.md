@@ -237,7 +237,7 @@ First change all "secret" by another password.
 Example: new secret  = 3bd45df3  
 `sed -i -e "s/testing123/3bd45df3/g" /etc/freeradius-sql/proxy.conf`  
   
-Delete realm example.com. 
+Delete realm example.com.  
 Put a "#" in front.   
 `vi /etc/freeradius-sql/proxy.conf`  
 ```  
