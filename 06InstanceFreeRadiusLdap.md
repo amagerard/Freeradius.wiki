@@ -252,15 +252,7 @@ First change all "secret" by another password.
 `cat /etc/freeradius-ldap/proxy.conf| grep secret`  
 Example: new secret  = 3bd45df3  
 `sed -i -e "s/testing123/3bd45df3/g" /etc/freeradius-ldap/proxy.conf`   
-  
-Replace port 1812 by 2812.  
-`vi /etc/freeradius-ldap/proxy.conf`  
-```  
-home_server localhost {   
-   type = auth  
-   ipaddr = 127.0.0.1  
-   port = 2812  
-```  
+ 
 Add a new realm.  
 `vi /etc/freeradius-ldap/proxy.conf`  
 Add at the end of proxy.conf file.  
