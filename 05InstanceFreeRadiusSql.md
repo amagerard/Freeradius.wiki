@@ -28,7 +28,7 @@ Give permissions for frirad.
 `setfacl -R -m u:frirad:rx /etc/pki/tls/certs/*`  
   
 ## 5.4 Freeradius-sql installation.  
-Copy  /etc/raddb    To  /etc/freeradius-sql.  
+Copy  /etc/raddb    to /etc/freeradius-sql.  
 `cp -R /etc/raddb/* /etc/freeradius-sql/`    
 `chgrp -R frirad /etc/freeradius-sql`  
 ## 5.5 Configuration.  
