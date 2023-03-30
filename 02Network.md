@@ -24,7 +24,7 @@ SRV:&nbsp;&nbsp;  `192.168.60.0/24`
 MYSQL:&nbsp;&nbsp;  `192.168.70.0/24`    
 DNS:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.90.0/24`  
   
-See [Synoptic Daloradius](./101DaloRadius).  
+See [Synoptic Freeradius](./01FreeRadius).  
   
 If you are an apprentice, you can put all the servers in the same subnet.    
   
