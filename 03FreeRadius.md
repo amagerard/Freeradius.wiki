@@ -27,5 +27,5 @@ Almalinux has in its depots the freeradius 3.0 version.
 You will miss you freeradius-mysql.  
 `freeradius-mysql` is in Almalinux Dev.  
 https://repo.almalinux.org/almalinux/9.1/apstream/x86_64/os/packages/  
-You will only use MySQL Server if you install Daloradius on the Freeradius server.  
+
   
