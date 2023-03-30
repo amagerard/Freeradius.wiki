@@ -13,7 +13,7 @@ Freeradius needs a domain controller (dc1) for user authentication.
 Freeradius must be joined to ol26modk.local domain.  
 Domain controller (dc1) is server dns for ol26modk.local.  
 The dns1 server will have the role of forwarded  
-the names of the ol26modk.Local domain to domain controller.  
+the names of the ol26modk.local domain to domain controller.  
   
 Reminder :  
 This procedure is based on this example.  
