@@ -41,7 +41,7 @@ The dns of Active Directory will be redirected to dns1.
 Your domain controller server should be ready to continue.  
   
 ## 7.3 Dns1.  
-Domain ol26modk.Local redirect.  
+Domain ol26modk.local redirect.  
 Open a terminal console in root on dns1.  
 `vi /etc/pdns-recursor/recursor.conf`  
 ```  
