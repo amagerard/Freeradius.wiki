@@ -149,7 +149,7 @@ mv  /etc/httpd/conf.d/phpldapadmin.conf /etc/httpd/sites-available/phpldapadmin_
 - Configure httpd.conf.  
 `vi /etc/httpd/conf/httpd.conf`  
 ```  
-#Add after "Listen 80" the line.  
+#Add the line "Listen 443  after "Listen 80".   
 Listen 80  
 Listen 443  
 # Add at the end of the file.  
