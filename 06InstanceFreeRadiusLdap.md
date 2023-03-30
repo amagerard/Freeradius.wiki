@@ -24,7 +24,7 @@ Give permissions for ldaprad.
 `setfacl -R -m u:ldaprad:rx /etc/pki/tls/private/*`    
 `setfacl -R -m u:ldaprad:rx /etc/pki/tls/certs/*`  
 ## 6.4 Freeradius-ldap installation.  
-Copy  /etc/raddb    To  /etc/freeradius-sql.  
+Copy  /etc/raddb   to  /etc/freeradius-sql.  
 `cp -R /etc/raddb/* /etc/freeradius-ldap/`    
 `chgrp -R ldaprad /etc/freeradius-ldap`  
 ## 6.5 Configuration.  
