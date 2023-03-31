@@ -2,9 +2,9 @@
   
 [Almalinux](../../TemplateVM/wiki/home)  
 ### Almalinux/Daloradius  
-|[01 Synoptic](./101DaloRadius)|02 Network|[03 Daloradius](./103DaloRadius)|[04 Selinux](./104Selinux)|[05 Backup](./105Backup)|[06 GnomeShell](./106GnomeShell)|  
-|:---|:---|:---|:---|:---|:---|  
-|[FreeRadius](./01FreeRadius)|[OpenLdap](./201OpenLdap)|[ADserver](./301ADserver)|  |  |  
+|[01 Synoptic](./101DaloRadius)|02 Network|[03 Daloradius](./103DaloRadius)|[04 Selinux](./104Selinux)|[05 Backup](./105Backup)|[06 GnomeShell](./106GnomeShell)|[7 Accounting](./107Accounting)|   
+|:---|:---|:---|:---|:---|:---|:---|    
+|[FreeRadius](./01FreeRadius)|[OpenLdap](./201OpenLdap)|[ADserver](./301ADserver)|  |  |  |  
 # 2. Network.  
 ## 2.1 Prerequisites.  
 - VM Daloradius is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
