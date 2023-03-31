@@ -72,10 +72,11 @@ KEY nasipaddress (nasipaddress)
 FLUSH PRIVILEGES;
 exit
 ```  
-First. 
-Enable accounting  port 1813 on NAS. 
+First.   
+Enable accounting  port 1813 on NAS.  
 Show "All Users Accounting".  
 `http://daloradius.ol26modk.com/daloradius/acct-all.php`  
+ 
 
 
 
