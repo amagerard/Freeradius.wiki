@@ -188,7 +188,6 @@ Put a "#" in front of -ldap.
 ## 5.9 Check if there are any other errors.  
 To this step, freeradius-sql must not announce an error.  
 If there are errors, review the configuration.  
-`systemctl stop freeradius-sql`  
 `radiusd -d  /etc/freeradius-sql -l /var/log/freeradius-sql/radius.log -X`  
 `Ctrl`+`C` exit.  
   
