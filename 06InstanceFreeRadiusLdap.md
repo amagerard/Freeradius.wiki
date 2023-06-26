@@ -56,6 +56,10 @@ Create the /run/freeradius-ldap folder at startup.
 #Type Path            Mode         UID      GID    Age      Argument  
 d /run/freeradius-ldap   0775       root    ldaprad    -        -  
 ```   
+You must restart to activate  
+"/usr/lib/tmpfiles.d/freeradius-sql.conf"  
+`reboot`  
+
 Copy the service radiusd.service to freeradius-ldap.service.  
 See [InstanceDefault chapter 3.1](./03InstanceDefault).   
 `cp /opt/freeradius/redhat/radiusd.service /usr/lib/systemd/system/freeradius-ldap.service`   
