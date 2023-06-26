@@ -84,7 +84,7 @@ MariaDB [(none)]> flush privileges;
 MariaDB [(none)]>  exit  
 ```  
 Import the Radius mysql schema in the sqlradius database.  
-`mysql -u root -p sqlradius < /etc/raddb/mods-config/sql/main/mysql/schema.sql`  
+`mariadb -u root -p sqlradius < /etc/raddb/mods-config/sql/main/mysql/schema.sql`  
   
 Check.  
 `mariadb -u root -p`  
