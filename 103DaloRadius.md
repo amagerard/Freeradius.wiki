@@ -130,8 +130,8 @@ MariaDB [sqlradius]> show tables;
   
 Import the daloradius mysql schema in the sqlradius database.  
 `cd /var/www/html/daloradius`  
-`mysql -u root -p sqlradius < contrib/db/fr2-mysql-daloradius-and-freeradius.sql`  
-`mysql -u root -p sqlradius < contrib/db/mysql-daloradius.sql`  
+`mariadb -u root -p sqlradius < contrib/db/fr2-mysql-daloradius-and-freeradius.sql`  
+`mariadb -u root -p sqlradius < contrib/db/mysql-daloradius.sql`  
   
 `vi /var/www/html/daloradius/library/daloradius.conf.php`  
   
