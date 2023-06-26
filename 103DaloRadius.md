@@ -270,7 +270,7 @@ IMPORTANT : The Authority Certificate (CA) is the same for freeradius and dalor
 ## 3.11.2 Create the remote user.  
 User admsql is the account used by freeradius (Ip 192.168.50.41) to connect to the sqlradius database hosted on the daloradius server (192.168.70.41).  
   
-`mysql -u root -p`  
+`mariadb -u root -p`  
 ```  
 USE sqlradius;  
 MariaDB [sqlradius]> GRANT ALL PRIVILEGES on sqlradius.* to 'admsql'@'192.168.50.41'  identified by '641fqAB4d';  
@@ -312,7 +312,7 @@ Give permissions for mysql.
 `systemctl  restart mariadb `  
   
 Check.  
-`mysql -u root -p`  
+`mariadb -u root -p`  
 ```  
 MariaDB [mysql]> show variables LIKE "%ssl%";  
 +---------------------+-------------------------------------+  
@@ -331,13 +331,13 @@ MariaDB [mysql]> show variables LIKE "%ssl%";
 +---------------------+-------------------------------------+  
 ```  
 Require ssl connection for `admsql@192.168.50.41`.  
-`mysql -u root -p`  
+`mariadb -u root -p`  
 ```  
 ALTER USER "admsql"@"192.168.50.41" REQUIRE SSL;  
 FLUSH PRIVILEGES;  
 ```  
 Check.  
-`mysql -u root -p`  
+`mariadb -u root -p`  
 ```  
 SELECT USER,host,ssl_type FROM mysql.user;  
 +-------------+---------------+----------+  
@@ -353,7 +353,7 @@ SELECT USER,host,ssl_type FROM mysql.user;
 ```  
   
 ## 3.12 Test connection from freeradius server.  
-[<username>@freeradius]$`mysql -u admsql  -p -h daloradius.ol26modk.com`  
+[<username>@freeradius]$`mariadb -u admsql  -p -h daloradius.ol26modk.com`  
 ```  
 MariaDB [(none)]> \s  
 Current user:           admsql@freeradius.ol26modk.com  
