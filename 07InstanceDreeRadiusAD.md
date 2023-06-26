@@ -91,6 +91,10 @@ Create the /run/freeradius-ad folder at startup.
 #Type Path            Mode         UID      GID    Age      Argument  
 d /run/freeradius-ad   0775       root     dadrad    -        -  
 ```  
+You must restart to activate  
+"/usr/lib/tmpfiles.d/freeradius-ad.conf"  
+`reboot`  
+
 Copy the service radiusd.service to freeradius-ad.service.  
 See [InstanceDefault chapter 4.1](./04InstanceDefault).  
 `cp /opt/freeradius/redhat/radiusd.service /usr/lib/systemd/system/freeradius-ad.service`  
