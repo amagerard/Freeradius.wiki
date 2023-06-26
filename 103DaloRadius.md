@@ -76,7 +76,7 @@ We need to retrieve sql files from freeradius.
 ## 3.6 Database.  
 Create the sqlradius  database and its administrator sqlradius.  
 Example, the sqlradius password is `D51mAB59!`.  
-`mysql -u root -p`  
+`mariadb -u root -p`  
 ```  
 MariaDB [(none)]> create database sqlradius;  
 MariaDB [(none)]> grant all privileges on sqlradius.* to 'sqlradius'@'localhost'  identified by 'D51mAB59!';  
@@ -87,7 +87,7 @@ Import the Radius mysql schema in the sqlradius database.
 `mysql -u root -p sqlradius < /etc/raddb/mods-config/sql/main/mysql/schema.sql`  
   
 Check.  
-`mysql -u root -p`  
+`mariadb -u root -p`  
 ```  
 MariaDB [(none)]> use sqlradius;  
 MariaDB [sqlradius]> show tables;  
