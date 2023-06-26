@@ -73,9 +73,12 @@ To install them, execute at the command line:
   
 ## 3.5 Freeradius.  
 We need to retrieve sql files from freeradius.  
-`dnf install freeradius`  
-`wget -P /tmp https://mirror.chpc.utah.edu/pub/almalinux/9/devel/x86_64/os/Packages/freeradius-mysql-3.0.21-34.el9.x86_64.rpm`  
-`rpm -ivh /tmp/freeradius-mysql-3.0.21-34.el9.x86_64.rpm`  
+`dnf install freeradius  freeradius-msql`  
+
+Remarks.
+Almalinux for reasons i don't know, put the freeradius-mysql package in the Devel.  
+`wget -P /tmp https://mirror.chpc.utah.edu/pub/almalinux/9/devel/x86_64/os/Packages/freeradius-mysql-xxx.x86_64.rpm`  
+`rpm -ivh /tmp/freeradius-mysql-xxx.x86_64.rpm`  
   
 ## 3.6 Database.  
 Create the sqlradius  database and its administrator sqlradius.  
