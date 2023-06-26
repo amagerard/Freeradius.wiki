@@ -158,7 +158,7 @@ Create the sql link in `/etc/freeradius-sql/mods-enabled`.
   
 Edit the  eap file.  
 Maybe already done [Instancedefault chapter eap 4.4](/FreeRadius/wiki/04InstanceDefault).    
-`vi /etc/freeradius-ldap/mods-available/eap`   
+`vi /etc/freeradius-sql/mods-available/eap`   
 ```  
 eap {  
     tls-config tls-common {  
