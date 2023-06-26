@@ -62,6 +62,10 @@ Create the /run/freeradius-sql folder at startup.
 #Type Path            Mode         UID      GID    Age      Argument  
 d /run/freeradius-sql   0775       root    frirad    -        -  
 ```  
+You must restart to activate  
+"/usr/lib/tmpfiles.d/freeradius-sql.conf"  
+`reboot`  
+
 Copy the service radiusd.service to freeradius-sql.service.  
 See [InstanceDefault chapter 3.1](./03InstanceDefault).   
 `cp /opt/freeradius/redhat/radiusd.service /usr/lib/systemd/system/freeradius-sql.service`   
@@ -130,6 +134,7 @@ ReadWriteDirectories=/var/log/freeradius-sql/
 [Install]  
 WantedBy=multi-user.target    
 ```  
+
 ## 5.7 Mods-available.  
 Edit the sql file.  
 `vi /etc/freeradius-sql/mods-available/sql`  
