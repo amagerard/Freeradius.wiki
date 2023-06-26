@@ -57,7 +57,7 @@ Create the /run/freeradius-ldap folder at startup.
 d /run/freeradius-ldap   0775       root    ldaprad    -        -  
 ```   
 You must restart to activate  
-"/usr/lib/tmpfiles.d/freeradius-sql.conf"  
+"/usr/lib/tmpfiles.d/freeradius-ldap.conf"  
 `reboot`  
 
 Copy the service radiusd.service to freeradius-ldap.service.  
