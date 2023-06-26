@@ -7,7 +7,9 @@
 |[05 InstanceSql](./05InstanceFreeRadiusSql)|[06 InstanceLdap](./06InstanceFreeRadiusLdap)|[07 InstanceAD](./07InstanceDreeRadiusAD)|[08 Selinux](./08Selinux)|[09 GnomeShell](./09GnomeShell)|  
 |[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|[ADserver](./301ADserver)|  |  |  
 # 4 Instance Default.  
-## 4.1 Default installation.  
+## 4.1 Default installation. 
+`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`   
+`dnf update`  
 `dnf install gcc libtalloc-devel  openssl-devel mysql-devel mysql openldap-devel krb5-devel`  
   
 You will find the latest version `https://github.com/FreeRADIUS/freeradius-server/`.  
