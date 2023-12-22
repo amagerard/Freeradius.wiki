@@ -7,7 +7,7 @@
 |[FreeRadius](./01FreeRadius)|[OpenLdap](./201OpenLdap)|[ADserver](./301ADserver)|  |  |  |  
  # 5. Backup.  
 ## 5.1 Save the sqlradius database.  
-`mysqldump -u root -p sqlradius > backup_sqlradius.sql`  
+`mariadb-dump -u root -p sqlradius > backup_sqlradius.sql`  
 ## 5.2 Restore the sqlradius base.  
-`mysql -u root sqlradius < backup_sqlradius.sql`  
+`mariadb -u root sqlradius < backup_sqlradius.sql`  
 test
