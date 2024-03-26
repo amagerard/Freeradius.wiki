@@ -7,7 +7,7 @@
 |[05 InstanceSql](./05InstanceFreeRadiusSql)|[06 InstanceLdap](./06InstanceFreeRadiusLdap)|[07 InstanceAD](./07InstanceDreeRadiusAD)|[08 Selinux](./08Selinux)|[09 GnomeShell](./09GnomeShell)|  
 |[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|[ADserver](./301ADserver)|  |  |  
 # FreeRadius.  
-The freeradius version is 3.2.2 (2023/03/10).  
+The freeradius version is 3.2.3 (2023/03/10).  
 This version does not exist in the Almalinux repositories.  
 Installation will be from source.  
 `https://freeradius.org/releases/`  
