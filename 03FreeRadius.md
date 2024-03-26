@@ -23,9 +23,9 @@ We will install several freeradius instances.
    Requires the installation of a domain controller.  
    
 If you dont want to install the Freeradius version from sources,  
-Almalinux has in its depots the freeradius 3.0 version.  
-You will miss you freeradius-mysql.  
-`freeradius-mysql` is in Almalinux Dev.  
-https://repo.almalinux.org/almalinux/9.1/apstream/x86_64/os/packages/  
+Almalinux has in its depots the freeradius 3.0.21  version. 
+The missing freradius packages for 9.3 are:  
+`https://repo.almalinux.org/almalinux/9.3/AppStream/x86_64/os/Packages/`  
+
 
   
