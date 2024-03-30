@@ -5,10 +5,13 @@
 |01 Synoptic|[02 ActiveDirectory](./302ActiveDirectory)| |  
 |:---|:---|:---|  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|  
+
+- Soon installation of samba-ad
+
 # 1 Sypnotic.  
   
 ```  
-|  
+|
                                        | ---- SRVAD  ----[Dc1]--------- 192.168.40.41/24  ---- dc1.ol26modk.local  
          |------|          |-------|   | ---- MYSQL  ---- Daloradius -- 192.168.70.41/24  ---- daloradius.ol26modk.com      
  --Wan-- |Router| ---LAN---|Pfsense|---| ---- RADIUS ---- Freeradius -- 192.168.50.41/24  ---- freeradius.ol26modk.com  
