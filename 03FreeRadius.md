@@ -5,7 +5,7 @@
 |[01 Sypnoptic](./01FreeRadius)|[02 Network](./02Network)|03 FreeRadius|[04 InstanceDefault](./04InstanceDefault)|  |    
 |:---|:---|:---|:---|:---|  
 |[05 InstanceSql](./05InstanceFreeRadiusSql)|[06 InstanceLdap](./06InstanceFreeRadiusLdap)|[07 InstanceAD](./07InstanceDreeRadiusAD)|[08 Selinux](./08Selinux)|[09 GnomeShell](./09GnomeShell)|  
-|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|[ADserver](./301ADserver)|  |  |  
+|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|[SambaAD](./301ADserver)|  |  |  
 # FreeRadius.  
 The freeradius version is 3.2.3 (2023/03/10).  
 This version does not exist in the Almalinux repositories.  
