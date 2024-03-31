@@ -7,53 +7,76 @@
 |05 Selinux|[06 GnomeShell](./206GnomeShell)|[07 Troubleshoots](./207Troubleshoots)|[08 Backup](./208Backup)|  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
 # 5. Selinux.  
-See [Template-selinux](../../TemplateVM/wiki/04Selinux). Chapitre 4.2.  
-## 5.1 Selinux Enforcing.  
-`vi /etc/crontab`  
-```  
-#put # for enforcing  
-#@reboot root setenforce 0  
-```  
-Stop services on startup.  
-`systemctl disable slapd`  
-`systemctl disable httpd`  
-`systemctl disable php-fpm`  
   
+See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
+  
+## 5.1 Selinux Enforcing.  
 Check that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
 If not present, it will have to be installed.  
 `dnf install setroubleshoot`  
-  
-Restart the machine.  
-`reboot` or `init 6`  
-  
-## 5.2 Troubleshooting alerts.  
+
+Enable selinux enforcing.  
+`setenforce 1`  
+
+Stop services.  
+`systemctl stop slapd`  
+`systemctl stop httpd`  
+`systemctl stop php-fpm`  
+
+ ## 5.2 Troubleshooting alerts.  
   
 Open a console as root.  
 `journalctl -f`  
   
 Open another console as root.  
   
-1-Start each service one by one and view what is displayed `journalctl -f`.  
+#### 5.2.1 Start each service one by one and view what is displayed `journalctl -f`.  
 The log shows selinux errors and offers solution(s).  
-`systemctl enable --now <service>`  
+`systemctl start  <service>`  
 `systemctl status <service>`  
+
+Example:  
+``` 
+When you should report this as a bug.
+   You can generate a local policy module to allow this access.
+   Do
+   allow this access for now by executing:
+   # ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm
+   # semodule -X 300 -i my-phpfpm.pp
+```  
+You must do.  
+```  
+ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm 
+```  
+The answer will be.   
+``` 
+******************** IMPORTANT ***********************
+To make this policy package active, execute:
+
+semodule -i my-phpfpm.pp
+```  
+Type the answer.  
+`semodule -i my-phpfpm.pp`  
+
 Restart the service as many times until you no longer have selinux alert messages.  
-  
-2- Go to the phpldapadmin web interface to open a session.  
-View the log which will show selinux errors and offer you a solution.  
-  
   
 After fixing all selinux alerts.  
 Check services.  
   
-`systemctl enable --now slapd`  
+`systemctl start slapd`  
 `systemctl status slapd`  
-`systemctl enable --now  httpd`  
+`systemctl start  httpd`  
 `systemctl status httpd`  
-`systemctl enable --now php-fpm`  
+`systemctl start php-fpm`  
 `systemctl status php-fpm`  
   
-Finally, restart the server.  
+#### 5.2.2 Finally, you can permanently enable selinux enforcing.  
+Switching to selinux "enforcing".   
+`vi /etc/crontab`  
+```  
+# enable selinux enforcing  
+#@reboot root setenforce 0  
+```
+restart your server.  
 `reboot` ou `init 6`  
-  
