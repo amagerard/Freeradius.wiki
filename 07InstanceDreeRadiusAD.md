@@ -85,7 +85,7 @@ Create the directory for the logs.
 `chown -R dadrad:dadrad /var/log/freeradius-ad`  
 `chmod 0755 /var/log/freeradius-ad`  
 ## 7.7 Create a freeradius-ad service.  
-Create the /run/freeradius-ad folder at startup.  
+### 7.7.1 Create the /run/freeradius-ad folder at startup.  
 `vi /usr/lib/tmpfiles.d/freeradius-ad.conf`  
 ```  
 #Type Path            Mode         UID      GID    Age      Argument  
@@ -164,7 +164,7 @@ ReadWriteDirectories=/var/log/freeradius-ad/
 WantedBy=multi-user.target  
 ```  
   
-Change ports of `sites-available/default`.  
+### 7.7.2 Change ports of `sites-available/default`.  
 Replace the port 0 by 3812  and accounting port 0  by 3813.  
 Replace all "-ldap" by "#-ldap" and  "-sql" by "#-sql".  
 `vi /etc/freeradius-ad/sites-available/default`  
@@ -196,7 +196,7 @@ listen {
   # log failed authentications in SQL, too.  
         #       -sql
 ```  
-Change port of  `sites-available/inner-tunnel`.  
+### 7.7.3 Change port of  `sites-available/inner-tunnel`.  
 `vi /etc/freeradius-ad/sites-available/inner-tunnel`  
 Replace the port 18120  by 38120.  
 Replace all "-ldap" by "#-ldap" and  "-sql" by "#-sql".  
