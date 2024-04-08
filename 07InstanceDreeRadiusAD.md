@@ -199,6 +199,8 @@ listen {
 Change port of  `sites-available/inner-tunnel`.  
 `vi /etc/freeradius-ad/sites-available/inner-tunnel`  
 Replace the port 18120  by 38120.  
+Replace all "-ldap" by "#-ldap" and  "-sql" by "#-sql".  
+Instead of "use_tunneled_reply", change this "if (0)" to an  "if (1)".  
 ```  
            
 server inner-tunnel {  
@@ -207,7 +209,24 @@ listen {
        port = 38120  
        type = auth  
        }  
-
+....
+#  The ldap module reads passwords from the LDAP database.
+#       -ldap
+....
+#  See "Authorization Queries" in `mods-config/sql/main/$driver/queries.conf`
+#       -sql
+....
+#  See "Authentication Logging Queries" in `mods-config/sql/main/$driver/queries.conf`
+#       -sql
+....
+ # log failed authentications in SQL, too.
+        #       -sql
+....
+#  Instead of "use_tunneled_reply", change this "if (0)" to an  
+        #  "if (1)".  
+        #  
+        if (1) {  
+....  
  ```  
  Restart the server.  
  `reboot` or `init 6`  
