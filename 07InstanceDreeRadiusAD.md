@@ -166,6 +166,7 @@ WantedBy=multi-user.target
   
 Change ports of `sites-available/default`.  
 Replace the port 0 by 3812  and accounting port 0  by 3813.  
+Replace all "-ldap" by "#-ldap" and  "-sql" by "#-sql".  
 `vi /etc/freeradius-ad/sites-available/default`  
 ```  
 server default {  
@@ -181,6 +182,19 @@ listen {
              ipaddr = *  
              port = 3813  
         }   
+
+....
+ #  The ldap module reads passwords from the LDAP database.
+        #-ldap
+....
+ #  See "Accounting queries" in mods-available/sql
+#       -sql
+....
+ #  See "Authentication Logging Queries" in mods-available/sql
+#       -sql
+....
+  # log failed authentications in SQL, too.  
+        #       -sql
 ```  
 Change port of  `sites-available/inner-tunnel`.  
 `vi /etc/freeradius-ad/sites-available/inner-tunnel`  
@@ -193,6 +207,7 @@ listen {
        port = 38120  
        type = auth  
        }  
+
  ```  
  Restart the server.  
  `reboot` or `init 6`  
