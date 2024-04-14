@@ -93,6 +93,11 @@ eap {
     certificate_file = /etc/pki/tls/certs/freeradius.crt  
     ca_file = /etc/pki/tls/certs/CA.crt  
     ca_path = /etc/pki/tls/certs  
+
+    #disable_tlsv1_2 = yes
+    disable_tlsv1_1 = yes
+    disable_tlsv1 = yes
+
     
     tls_min_version = "1.2"  
     tls_max_version = "1.2"  
