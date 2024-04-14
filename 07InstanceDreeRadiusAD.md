@@ -400,6 +400,9 @@ To                         Action      From
 Restart the server.  
 `reboot` or `init 6`  
 ### 7.8.7 Join to domain.  
+Before you begin, please check the DNS resolution of the domain controller.  
+`nslookup dc1.dw.learn.lan`  
+
 Join freeradius in the dw.learn.lan  domain.  
 `net ads join - U Administrator`  
 ```  
