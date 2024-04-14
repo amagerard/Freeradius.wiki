@@ -339,12 +339,6 @@ rpc:        files
 `systemctl enable --now smb`  
 `systemctl enable --now nmb`  
   
-Although the status of Selinux is permissive,  
-SELinux is preventing /usr/sbin/smbd.  
-`ausearch -c 'smbd' --raw | audit2allow -M my-smbd`  
-`semodule -X 300 -i my-smbd.pp`  
-`systemctl restart smb`  
-  
 ### 7.8.6 Hosts.  
 Edit the file hosts.  
 `vi /etc/hosts`  
