@@ -95,8 +95,8 @@ eap {
     ca_path = /etc/pki/tls/certs  
 
     #disable_tlsv1_2 = yes
-    disable_tlsv1_1 = yes
-    disable_tlsv1 = yes
+    #disable_tlsv1_1 = yes
+    #disable_tlsv1 = yes
 
     
     tls_min_version = "1.2"  
