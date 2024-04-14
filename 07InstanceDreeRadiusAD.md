@@ -257,7 +257,7 @@ Modify or add only the lines.
   
 winbind use default domain = no  
 password server = dc1.dw.learn.lan 
-realm = dw.learn  
+realm = dw.learn.lan  
   
 [homes]  
         comment = Home Directories  
