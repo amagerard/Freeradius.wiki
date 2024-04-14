@@ -399,11 +399,7 @@ Before you begin, please check the DNS resolution of the domain controller.
 
 Join freeradius in the dw.learn.lan  domain.  
 `net ads join - U Administrator`  
-```  
-Password for [DW.LEARN\administrator]:  
-Using short domain name -- DW.LEARN  
-Joined 'FREERADIUS' to dns domain 'dw.learn.lan'  
-```  
+
 You have an error message.  
 ```
 DNS update failed: NT_STATUS_UNSUCCESSFUL  
