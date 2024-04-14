@@ -45,7 +45,7 @@ Open a terminal console in root on dns1.
 ```  
 #forward-zones Zones for which  we forward queries ....  
 ## add the line  
-forward-zones += ol26modk.local=192.168.40.41:53  
+forward-zones += dw.learn.lan=192.168.40.41:53  
 ```  
 `systemctl restart pdns-recursor`  
   
