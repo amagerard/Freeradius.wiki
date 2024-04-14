@@ -450,7 +450,7 @@ kdestroy - -> list empty.
 Authenticates users using NT/LM authentication.  
 ntlm_auth --request-nt-key --domain=DW.LEARN  --username=teacher --password=Anibal2\!  
 ```  
-NT_STATUS_OK: The operation completed successfully. (0x0)  
+. (0x0)  
 ```  
   
 ## 7.10 Mods-available.  
