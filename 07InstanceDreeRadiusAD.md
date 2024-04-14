@@ -401,7 +401,7 @@ Restart the server.
 `reboot` or `init 6`  
 ### 7.8.7 Join to domain.  
 Join freeradius in the dw.learn.lan  domain.  
-`net join - U Administrator`  
+`net ads join - U Administrator`  
 ```  
 Password for [DW.LEARN\administrator]:  
 Using short domain name -- DW.LEARN  
