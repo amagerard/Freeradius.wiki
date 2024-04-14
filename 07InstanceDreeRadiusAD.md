@@ -243,7 +243,7 @@ Modify or add only the lines.
 `vi /etc/samba/smb.conf`  
 ```  
 [global]  
-        workgroup = OL26MODK  
+        workgroup = DW.LEARN  
         security = ads  
   
         passdb backend = tdbsam  
@@ -256,8 +256,8 @@ Modify or add only the lines.
 ##================ Share Definitions =============  
   
 winbind use default domain = no  
-password server = dc1.ol26modk.local  
-realm = ol26modk.local  
+password server = dc1.dw.learn.lan 
+realm = dw.learn  
   
 [homes]  
         comment = Home Directories  
@@ -284,19 +284,19 @@ Respect capital and tiny.
     spake_preauth_groups = edwards25519  
     dns_canonicalize_hostname = fallback  
     qualify_shortname = ""  
-    default_realm = OL26MODK.LOCAL  
+    default_realm = DW.LEARN.LAN
     default_ccache_name = KEYRING:persistent:%{uid}  
   
 [realms]  
-OL26MODK.LOCAL = {  
-      kdc = dc1.ol26modk.local:88  
-      admin_server = dc1.ol26modk.local:749  
-      default_domain = ol26modk.local  
+DW.LEARN.LAN = {  
+      kdc = dc1.dw.learn.lan:88  
+      admin_server = dc1.dw.learn.lan:749  
+      default_domain = dw.learn.lan  
   }  
   
 [domain_realm]  
-  .ol26modk.local  = OL26MODK.LOCAL  
-   ol26modk.local  = OL26MODK.LOCAL  
+  .dw.learn.lan  = DW.LEARN.LAN  
+   dw.learn.lan  = DW.LEARN.LAN  
   
 [kdc]  
 profile = /var/kerberos/krb5ikdc/kdc.conf  
@@ -350,8 +350,8 @@ Edit the file hosts.
 `vi /etc/hosts`  
 ```  
 #127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
-127.0.0.1  freeradius.ol26modk.local freeradius.ol26modk.com freeradius localhost  
-192.168.50.41   freeradius.ol26modk.local  freeradius.ol26modk.com localhost  
+127.0.0.1  freeradius.dw.learn.lan  freeradius.ol26modk.com freeradius localhost  
+192.168.50.41   freeradius.dw.learn.lan  freeradius.ol26modk.com localhost  
 ```  
 ### 7.8.7 Firewall.  
 `ufw allow OUT CIFS`  
@@ -400,12 +400,12 @@ To                         Action      From
 Restart the server.  
 `reboot` or `init 6`  
 ### 7.8.7 Join to domain.  
-Join freeradius in the ol26modk domain.  
+Join freeradius in the dw.learn.lan  domain.  
 `net join - U Administrator`  
 ```  
-Password for [OL26MODK\administrator]:  
-Using short domain name -- OL26MODK  
-Joined 'FREERADIUS' to dns domain 'ol26modk.local'  
+Password for [DW.LEARN\administrator]:  
+Using short domain name -- DW.LEARN  
+Joined 'FREERADIUS' to dns domain 'dw.learn.lan'  
 ```  
 Winbind allows a Linux machine with installed samba to make a link between them and an active directory controller.  
 `systemctl enable --now  winbind`  
@@ -426,13 +426,13 @@ Check users.
 Username : teacher password :Anibal2!  
 Watch out for special characters like this  "!" .  
 You have to put a "`\`" before.  
-`wbinfo -a teacher@ol26modk.local%Anibal2\!`  
+`wbinfo -a teacher@dw.learn.lan%Anibal2\!`  
 ```  
 plaintext password authentication succeeded  
 challenge/response password authentication succeeded  
 ```  
 Kinit is used to obtain and cache Kerberos ticket-granting tickets.  
-`kinit teacher@OL26MODK.LOCAL`  
+`kinit teacher@DW.LEARN.LAN`  
 If no answer, that means it's good.  
 kinit -f --> user reminder.  
 klist  --> list the tickets.  
@@ -440,7 +440,7 @@ kdestroy - -> list empty.
   
   
 Authenticates users using NT/LM authentication.  
-ntlm_auth --request-nt-key --domain=OL26MODK  --username=teacher --password=Anibal2!  
+ntlm_auth --request-nt-key --domain=DW.LEARN  --username=teacher --password=Anibal2!  
 ```  
 NT_STATUS_OK: The operation completed successfully. (0x0)  
 ```  
@@ -569,7 +569,7 @@ Add a new realm.
 `vi /etc/freeradius-ad/proxy.conf`  
 Add at the end of proxy.conf file.  
 ```  
-realm ol26modk.local {  
+realm dw.learn.lan {  
 type = radius  
 authhost = LOCAL  
 accthost = LOCAL  
