@@ -403,6 +403,7 @@ Join freeradius in the dw.learn.lan  domain.
 Password for [DW.LEARN\administrator]:  
 Using short domain name -- DW.LEARN  
 Joined 'FREERADIUS' to dns domain 'dw.learn.lan'  
+```  
 You have an error message.  
 ```
 DNS update failed: NT_STATUS_UNSUCCESSFUL  
