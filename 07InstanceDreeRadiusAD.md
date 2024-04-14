@@ -21,7 +21,7 @@ Ip freeradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Ip dc1   :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.40.41`  
 Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
 Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.50`  
-Domain controller :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.local`  
+Domain controller :&nbsp;&nbsp;&nbsp;&nbsp; `dw.learn.lan`  
 Servers name:  
 `freeradius.dw.learn.lan`  
 `dns1.ol26modk.com`  
@@ -39,7 +39,7 @@ The dns of Active Directory will be redirected to dns1.
 Your domain controller server should be ready to continue.  
   
 ## 7.3 Dns1.  
-Domain ol26modk.local redirect.  
+Domain dw.learn.lan  redirect.  
 Open a terminal console in root on dns1.  
 `vi /etc/pdns-recursor/recursor.conf`  
 ```  
