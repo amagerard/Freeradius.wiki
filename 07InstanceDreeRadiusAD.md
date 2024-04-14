@@ -11,7 +11,7 @@
 ## 7.1 Principle.  
 Freeradius needs a domain controller (dc1) for user authentication.  
 Freeradius must be joined to dw.learn.lan.  
-Domain controller (dc1) is samba ad server  for dw.learn.lan.  
+Domain controller (dc1) is `samba ad server`  for dw.learn.lan.  
   
 Reminder :  
 This procedure is based on this example.  
