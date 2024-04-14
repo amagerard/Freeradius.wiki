@@ -344,7 +344,7 @@ Edit the file hosts.
 `vi /etc/hosts`  
 ```  
 #127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
-127.0.0.1  freeradius.dw.learn.lan  freeradius.ol26modk.com freeradius localhost  
+127.0.0.1     localhost  
 192.168.50.41   freeradius.dw.learn.lan  freeradius.ol26modk.com freeradius
 ```  
 ### 7.8.7 Firewall.  
@@ -448,7 +448,7 @@ kdestroy - -> list empty.
   
   
 Authenticates users using NT/LM authentication.  
-ntlm_auth --request-nt-key --domain=DW.LEARN  --username=teacher --password=Anibal2!  
+ntlm_auth --request-nt-key --domain=DW.LEARN  --username=teacher --password=Anibal2\!  
 ```  
 NT_STATUS_OK: The operation completed successfully. (0x0)  
 ```  
