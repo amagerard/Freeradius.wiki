@@ -403,7 +403,21 @@ Join freeradius in the dw.learn.lan  domain.
 Password for [DW.LEARN\administrator]:  
 Using short domain name -- DW.LEARN  
 Joined 'FREERADIUS' to dns domain 'dw.learn.lan'  
+You have an error message.  
+```
+DNS update failed: NT_STATUS_UNSUCCESSFUL  
 ```  
+My solution is manually created freeradius in the samba-ad dns.  
+`samba-tool dns add dc1 dw.learn.lan  freeradius  A 192.168.50.41  -Uadministrator`  
+
+Now:  
+`net ads join - U Administrator`  
+```  
+Password for [DW.LEARN\administrator]:
+Using short domain name -- DW.LEARN
+Joined 'FREERADIUS' to dns domain 'dw.learn.lan'
+```  
+
 Winbind allows a Linux machine with installed samba to make a link between them and an active directory controller.  
 `systemctl enable --now  winbind`  
   
