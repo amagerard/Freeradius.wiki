@@ -23,9 +23,7 @@ Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
 Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41`  
 Domain controller :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.local`  
 Servers name:  
-`freeradius.ol26modk.com`  
-`freeradius.ol26modk.local`  
-`dc1.ol26modk.local`  
+`freeradius.dw.learn.lan`  
 `dns1.ol26modk.com`  
 `mail.ol26modk.com`  
 See [AD synoptic](./301ADserver).  
