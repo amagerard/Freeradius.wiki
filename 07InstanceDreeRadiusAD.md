@@ -351,7 +351,7 @@ Edit the file hosts.
 ```  
 #127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
 127.0.0.1  freeradius.dw.learn.lan  freeradius.ol26modk.com freeradius localhost  
-192.168.50.41   freeradius.dw.learn.lan  freeradius.ol26modk.com localhost  
+192.168.50.41   freeradius.dw.learn.lan  freeradius.ol26modk.com freeradius
 ```  
 ### 7.8.7 Firewall.  
 `ufw allow OUT CIFS`  
