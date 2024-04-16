@@ -393,9 +393,10 @@ To                         Action      From
   
 Restart the server.  
 `reboot` or `init 6`  
-### 7.8.7 Join to domain.  
+### 7.8.8 Join to domain.  
 Before you begin, please check the DNS resolution of the domain controller.  
 `nslookup dc1.dw.learn.lan`  
+`cat /etc/resolv.conf`   
 
 Join freeradius in the dw.learn.lan  domain.  
 - domain : dw.learn.lan
