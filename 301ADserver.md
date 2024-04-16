@@ -29,7 +29,7 @@
                  Linksys DD-WRT        |              
                                        | ----  DNS  ----- Dns1 -------- 192.168.90.41/24  ---- dns1.ol26modk.com  
                                                                                       Redirect to ol26modk.com port 8669 to localhost  
-                                                                                      Redirect to ol26modk.local port 53 to dc1    
+                                                                                      Redirect to dw.learn.lan  port 53 to dc1    
                                                                                       Redirect default port 53  to 1.1.1.1  
                              |----------------------------- Hypervisor ----------------------------------------------------|  
    
