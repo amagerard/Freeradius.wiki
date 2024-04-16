@@ -399,6 +399,7 @@ Before you begin, please check the DNS resolution of the domain controller.
 `cat /etc/resolv.conf`   
 
 Join freeradius in the dw.learn.lan  domain.  
+- samba ad server ( it's not Microsoft)   
 - domain : dw.learn.lan
 - user: administrator
  
