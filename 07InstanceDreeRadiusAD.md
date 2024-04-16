@@ -400,7 +400,7 @@ Before you begin, please check the DNS resolution of the domain controller.
 Join freeradius in the dw.learn.lan  domain.  
 `net ads join - U Administrator`  
 
-You have an error message.  
+You have an error message if you have installed bind dlz for redirection.  
 ```
 DNS update failed: NT_STATUS_UNSUCCESSFUL  
 ```  
