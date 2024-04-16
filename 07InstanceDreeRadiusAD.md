@@ -398,11 +398,10 @@ Before you begin, please check the DNS resolution of the domain controller.
 `nslookup dc1.dw.learn.lan`  
 
 Join freeradius in the dw.learn.lan  domain.  
-- server : dc1.dw.learn.lan 
 - domain : dw.learn.lan
 - user: administrator
  
-` net join ads "dc1.dw.learn.lan" -w dw.learn.lan  -U administrator`  
+` net join ads  -w dw.learn.lan  -U administrator`  
 
 You have an error message if you have installed bind dlz for redirection.  
 ```
@@ -412,7 +411,7 @@ My solution is manually created freeradius in the samba-ad dns.
 `samba-tool dns add dc1 dw.learn.lan  freeradius  A 192.168.50.41  -Uadministrator`  
 
 Now:  
-` net join ads "dc1.dw.learn.lan" -w dw.learn.lan  -U administrator`  
+` net join ads  -w dw.learn.lan  -U administrator`  
 ```  
 Password for [DW.LEARN\administrator]:
 Using short domain name -- DW.LEARN
