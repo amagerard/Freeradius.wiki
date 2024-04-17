@@ -103,7 +103,7 @@ Check the useful packages to install.
 ## 3.1 Repository.  
 The installation made by `samba.tranquil.it`.  
 It's version 4.19 January 8, 2024.  
-`https://samba.tranquil.it/doc/fr/samba_config_server/redhat8/server_install_samba_redhat.html`  
+`https://samba.tranquil.it/doc/en/samba_config_server/redhat8/server_install_samba_redhat.html`  
   
 `wget -O /etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9 https://samba.tranquil.it/RPM-GPG-KEY-TISSAMBA-9`  
 ` rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9`  
