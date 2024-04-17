@@ -258,9 +258,7 @@ Replace defaults by "defaults,acl,user_xattr,barrier=1"
 ```  
 /dev/mapper/vgl0-root   /        ext4     defaults,acl,user_xattr,barrier=1      1 1  
 /dev/mapper/vgl0-var    /var     ext4    defaults,acl,user_xattr,barrier=1       1 2  
-/dev/mapper/vgl0-varlog /var/log                ext4     defaults,acl,user_xattr,barrier=1      1 2  
-UID=79ac5fb9-656b-4311-a001-4f4f3da8e6b6    /home/share             ext4    defaults,acl,user_xattr,barrier=1  1 2  
-UUID=9de982e5-596f-40f0-b87a-7824e664f8b4    /home/software          ext4    defaults,acl,user_xattr,barrier=1  1 2  
+/dev/mapper/vgl0-varlog /var/log  ext4     defaults,acl,user_xattr,barrier=1      1 2  
 ```  
   
 ## 5.3 Rsyslog Samba AD.  
