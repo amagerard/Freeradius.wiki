@@ -457,7 +457,7 @@ Windows settings
 ## 5.8 Samba-tool.  
 List command samba-tool.  
 `samba-tool --help`  
-after to see the other options.  
+To see the other options.  
 `samba-tool <options>   --help`  
 Example.  
 `samba-tool group add --help`  
