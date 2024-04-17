@@ -1,7 +1,7 @@
 [Almalinux](../../TemplateVM/wiki/home)  
 ### Almalinux/SambaAd  
   
-|[01-  Synoptic](./301ADserver)|02-  ActiveDirectory|[02- Samba-AD](./302SambaAD)|[4-  PdnsRcursor](./304PdnsRcursor)|  
+|[01-  Synoptic](./301ADserver)|02-  ActiveDirectory|[02- Samba-AD](./302SambaAD)|[4-  PdnsRecursor](./304PdnsRecursor)|  
 |:---|:---|:---|:---|  
 |[5- Maintenance](./305Maintenance)|[6- Selinux](./306Selinuxl)| | |  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)|  |  
