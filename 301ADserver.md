@@ -1,22 +1,19 @@
+[Almalinux](../../TemplateVM/wiki/home)  
+### Almalinux/SambaAd  
   
-  
-[Almalinux](../../TemplateVM/wiki/home)   
-### Almalinux/ADserver   
-|01 Synoptic|[02 ActiveDirectory](./302ActiveDirectory)| |  
-|:---|:---|:---|  
-|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|  
-
-- Soon installation of samba-ad
-
+|01-  Synoptic|[02-  ActiveDirectory](./302ActiveDirectory)|[02- Samba-AD](./302SambaAD)|[4-  PdnsRcursor](./304PdnsRcursor)|  
+|:---|:---|:---|:---|  
+|[5- Maintenance](./305Maintenance)|[6- Selinux](./306Selinuxl)| | |  
+|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)|  |  
 # 1 Sypnotic.  
   
 ```  
-|
+|  
                                        | ---- SRVAD  ----[Dc1]--------- 192.168.40.41/24  ---- dc1.dw.learn.lan  
-         |------|          |-------|   | ---- MYSQL  ---- Daloradius -- 192.168.70.41/24  ---- daloradius.ol26modk.com      
- --Wan-- |Router| ---LAN---|Pfsense|---| ---- RADIUS ---- Freeradius -- 192.168.50.41/24  ---- freeradius.ol26modk.com 
+         |------|          |-------|   | ---- MYSQL  ---- Daloradius -- 192.168.70.41/24  ---- daloradius.ol26modk.com  
+ --Wan-- |Router| ---LAN---|Pfsense|---| ---- RADIUS ---- Freeradius -- 192.168.50.41/24  ---- freeradius.ol26modk.com  
          |------|     |    |-------|   | ---- USERS|----- Station1  --  192.168.80.1/24   ---- station1.ol26modk.com  
-                      |                |           |----- Station2  --  192.168.80.2/24   ---- station2.dw.learn.lan
+                      |                |           |----- Station2  --  192.168.80.2/24   ---- station2.dw.learn.lan  
                       |                |  
                       |                | ---- SRV  |----- Mail -------  192.168.60.41/24  ---- mail.ol26modk.com  
                |-----------------|     |           |                                      ---- smtp.ol26modk.com  
@@ -26,11 +23,11 @@
                | ldapradius 2812 |     |           |                                      ---- relaysmtp to any  
                | adradius  3812  |     |           | ----- Wikijs ----- 192.168.60.50/24  ---- wikijs.ol26modk.com  
                |---------------- |     |           | ----- Openldap --- 192.168.60.70/24  ---- openldap.ol26modk.com  
-                 Linksys DD-WRT        |              
+                 Linksys DD-WRT        |  
                                        | ----  DNS  ----- Dns1 -------- 192.168.90.41/24  ---- dns1.ol26modk.com  
                                                                                       Redirect to ol26modk.com port 8669 to localhost  
-                                                                                      Redirect to dw.learn.lan  port 53 to dc1    
+                                                                                      Redirect to dw.learn.lan  port 53 to dc1  
                                                                                       Redirect default port 53  to 1.1.1.1  
                              |----------------------------- Hypervisor ----------------------------------------------------|  
-   
+  
 ```  
