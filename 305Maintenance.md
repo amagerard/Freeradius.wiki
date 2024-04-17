@@ -275,7 +275,7 @@ Add to the file `/etc/samba/smb.conf`:
 [global]  
 # rsyslog samba ad  
 log level = 1 auth_json_audit:3@/var/log/samba/log.audit_samba\  
-             kerberos:3@/var/log/samba/kerberos.log  
+             kerberos:3@/var/log/samba/log.audit_kerberos   
 ```  
 `systemctl restart samba`  
 `systemctl restart rsyslog`  
