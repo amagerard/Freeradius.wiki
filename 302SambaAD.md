@@ -253,11 +253,11 @@ Add these settings.
 # Windows computer synchronization  
 ntpsigndsocket  /var/lib/samba/ntp_signd  
 ```  
-The chrony time daemon listens on the localhost interface on UDP port 323.  
+The chrony time daemon listens on the localhost interface on UDP port 123.  
 `vi /etc/chrony.conf`  
 Add these line  
 ```  
-#Not daemon listens on the localhost interface on UDP port 323  
+#Not daemon listens on the localhost interface on UDP port 123  
 cmdport 0  
 ```  
 Add subnet authorization.  
