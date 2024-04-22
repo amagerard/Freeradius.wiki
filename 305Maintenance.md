@@ -280,7 +280,7 @@ log level = 1 auth_json_audit:3@/var/log/samba/log.audit_samba\
  create  log rotation for log.audit_samba.  
  Before, sign out session and sign in session for generate logs.  
  `logrotate /etc/logrotate.d/samba  --verbose --force`  
- `ls -l /var/log/samba/old/log.audit_samba*`  
+ `ls -l /var/log/samba/old/log.audit_*`  
   
  ## 5.4 Configuring Fail2ban for Samba-AD.  
   
