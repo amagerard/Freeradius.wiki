@@ -79,7 +79,7 @@ Add rules for firewall.
 [SRVADS]  
 title=SRVADS  
 description=Firewall access srvads  
-ports=88,135,389,445,464,636,3268,3269,5000:51000,49152:65535/tcp|88,389,464/udp  
+ports=88,135,389,445,464,636,3268,3269,50000:51000,49152:65535/tcp|88,389,464/udp  
 ```  
 `ufw reload`  
   
