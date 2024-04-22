@@ -147,7 +147,17 @@ Edit krb5.conf.
   kdc = 127.0.0.1  
   }  
   ```  
-### 3.1.2 Settings Samba.  
+### 3.1.2 Settings nsswicht.  
+ `vi /etc/nsswitch.conf`  
+Change "files windind" for theses lines.  
+ ```  
+ passwd:     files  winbind  
+ shadow:     files  winbind  
+ group:      files  winbind  
+ ``` 
+
+
+### 3.1.3 Settings Samba.  
   
 Make a backup of samba  
   `cp /etc/samba/smb.conf  /etc/samba/smb.conf_ori`  
