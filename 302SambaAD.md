@@ -194,16 +194,7 @@ The Samba Domain Creation Script creates a `/var/lib/samba/private/krb5.conf` us
 It must be deleted and replaced by a symbolic link to the /etc/krb5.conf file.  
 `rm -f /var/lib/samba/private/krb5.conf`  
 `ln -s /etc/krb5.conf /var/lib/samba/private/krb5.conf`  
-  
-Restrict the range of Dynamic Port.  
-edit smb.conf  
-`vi /etc/samba/smb.conf`  
-Add these lines in `[Global]`.  
-```  
- #limit dynamic  range  
- rpc server dynamic port range = 50000-50500  
-```  
-  
+ 
 Enable Samba so that it starts automatically at the next reboot.  
 `systemctl enable --now samba`  
   
