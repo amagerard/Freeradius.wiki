@@ -422,12 +422,17 @@ full_audit:facility = local7
 full_audit:priority = NOTICE  
 ```  
 Then in the sections `[sysvol]` and `[netlogon]`, add:  
+`vfs objects = dfs_samba4, acl_xattr, full_audit`  
 ```  
 [sysvol]  
+path = /var/lib/samba/sysvol  
 vfs objects = dfs_samba4, acl_xattr, full_audit  
+read only = No
   
 [netlogon]  
+path = /var/lib/samba/sysvol/dw.test.lan/scripts  
 vfs objects = dfs_samba4, acl_xattr, full_audit  
+read only = No
 ```  
 `systemctl restart samba`  
   
