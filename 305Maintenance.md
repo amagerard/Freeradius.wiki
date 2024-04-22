@@ -128,7 +128,7 @@ Reconfigure the firewall
 [SRVADS]  
 title=SRVADS  
 description=Firewall access Educpedia  
-ports=88,135,389,445,464,636,3268,3269,5000:50500/tcp|88,389,464/udp  
+ports=88,135,389,445,464,636,3268,3269,50000:50500/tcp|88,389,464/udp  
 ```  
 Delete SRVADS and add again.  
 `ufw reload`  
