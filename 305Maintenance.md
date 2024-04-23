@@ -26,7 +26,7 @@ samba-tool ntacl sysvolcheck
 samba-tool dbcheck --cross-ncs  
 samba-tool dbcheck --cross-ncs --fix --yes  (if there are errors)  
 systemctl stop samba  
-rsync  -avAX  /var/lib/samba/ /root/backup_samba_20240417/  
+rsync  -avAX  /var/lib/samba /root/backup_samba_20240417/  
 systemctl start samba  
 ```  
 Check again  Samba-AD.  
