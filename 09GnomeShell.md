@@ -17,4 +17,4 @@ Restart without the graphical interface.
   
 `dnf groupremove  "Server with GUI"`  
 - Reinstall the missing packages.  
-`dnf install setroubleshoot wget`  
+`dnf install setroubleshoot wget open-vm-tools`  
