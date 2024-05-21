@@ -7,8 +7,10 @@
 |[05 Selinux](./205Selinux)|[06 GnomeShell](./206GnomeShell)|07 Troubleshoots|[08 Backup](./208Backup)|  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
 # 7. Troubleshootings.  
+## sssd service failed (May 21, 2024).   
+The solution is: `systemctl disable sssd`  
   
-`systemctl status slapd`  
+## `systemctl status slapd`  
 ```  
 daemon: IPv6 socket() failed errno=97 (Address family not supported by protocol)  
 ```  
