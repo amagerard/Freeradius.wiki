@@ -28,8 +28,8 @@ PHP installation from the remi repository.
 Choose php version 8.3.  
 PHP module flow reset.  
 `dnf module reset php`  
-Enable PHP module stream: REMI-8.3.  
-`dnf module enable php:remi-8.3`  
+Enable PHP module stream: REMI-8.1.  
+`dnf module enable php:remi-8.1`  
   
 ## 4.3 phpldapadmin.  
 `dnf install phpldapadmin`  
