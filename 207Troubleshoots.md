@@ -37,7 +37,7 @@ Everything must be ok.
 Block update.  
 `vi /etc/yum.conf` 
 ``` 
-exclude=openldap* phpldapadmin  
+exclude=phpldapadmin  openldap* 
 ``` 
 ## sssd service failed (May 21, 2024).   
 The solution is: `systemctl disable sssd`  
