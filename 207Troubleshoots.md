@@ -9,24 +9,33 @@
 # 7. Troubleshootings.  
 
 ## Upgrade from openldap-servers-2.6.2-2  to openldap-2.6.6-3 (May 22, 2024).  
+Stop the OpenLDAP service.  
 `systemctl stop slapd`  
+Check yum.conf.  
 `vi /etc/yum.conf`  
 Nothing for exclude.  
 ```  
 exclude= 
 ```  
-Do update.  
+Update.  
 `dnf update`  
-Answers "y".   
-Do one test.  
+Answer "y".   
+Do a test.  
 `slaptest -u `  
 ```  
 config file testing succeeded
 ``` 
 `mv /usr/share/openldap-servers/UPGRADE_INSTRUCTIONS  /root`  
 `systemctl  start slapd`  
-
-
+Check.  
+`ldapsearch -x -h localhost -p 389 -LL -b "dc=ol26modk,dc=com"`  
+`ldapsearch -xv -ZZZ -LLL -h localhost -p 389 -b "dc=ol26modk,dc=com"`  
+`ldapsearch -x -H ldaps://localhost  -b "dc=ol26modk,dc=com"`  
+Everything must be ok.  
+`vi /etc/yum.conf` 
+``` 
+exclude=openldap* phpldapadmin  
+``` 
 ## sssd service failed (May 21, 2024).   
 The solution is: `systemctl disable sssd`  
   
