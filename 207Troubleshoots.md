@@ -27,11 +27,14 @@ config file testing succeeded
 ``` 
 `mv /usr/share/openldap-servers/UPGRADE_INSTRUCTIONS  /root`  
 `systemctl  start slapd`  
+
 Check.  
 `ldapsearch -x -h localhost -p 389 -LL -b "dc=ol26modk,dc=com"`  
 `ldapsearch -xv -ZZZ -LLL -h localhost -p 389 -b "dc=ol26modk,dc=com"`  
 `ldapsearch -x -H ldaps://localhost  -b "dc=ol26modk,dc=com"`  
 Everything must be ok.  
+
+
 `vi /etc/yum.conf` 
 ``` 
 exclude=openldap* phpldapadmin  
