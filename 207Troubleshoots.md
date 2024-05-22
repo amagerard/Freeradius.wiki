@@ -17,7 +17,7 @@ exclude=
 ```  
 Do update.  
 `dnf update`  
-Answers "y". 
+Answers "y".   
 Do one test.  
 `slaptest -u `  
 ```  
