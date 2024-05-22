@@ -7,6 +7,26 @@
 |[05 Selinux](./205Selinux)|[06 GnomeShell](./206GnomeShell)|07 Troubleshoots|[08 Backup](./208Backup)|  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
 # 7. Troubleshootings.  
+
+## Upgrade from openldap-servers-2.6.2-2  to openldap-2.6.6-3 (May 22, 2024).  
+`systemctl stop slapd`  
+`vi /etc/yum.conf`  
+Nothing for exclude.  
+```  
+exclude= 
+```  
+Do update.  
+`dnf update`  
+Answers "y". 
+Do one test.  
+`slaptest -u `  
+```  
+config file testing succeeded
+``` 
+`mv /usr/share/openldap-servers/UPGRADE_INSTRUCTIONS  /root`  
+`systemctl  start slapd`  
+
+
 ## sssd service failed (May 21, 2024).   
 The solution is: `systemctl disable sssd`  
   
