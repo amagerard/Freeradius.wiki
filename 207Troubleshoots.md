@@ -8,6 +8,13 @@
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
 # 7. Troubleshootings.  
 
+## Upgrade php8.0 to 8.1(May 22, 2024) .  
+Before  making a backup `/etc/phpldapadmin/config.php`.  
+`cp /etc/phpldapadmin/config.php  /etc/phpldapadmin/config.php-24240522`  
+`dnf module reset php`  
+`dnf module enable php:remi-8.1`  
+`dnf update`  
+
 ## Upgrade from openldap-servers-2.6.2-2  to openldap-2.6.6-3 (May 22, 2024).  
 Stop the OpenLDAP service.  
 `systemctl stop slapd`  
