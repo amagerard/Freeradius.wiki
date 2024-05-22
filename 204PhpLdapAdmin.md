@@ -25,11 +25,11 @@ It will be Localhost Port 389 with certificates.
 ## 4.2 Php.  
 PHP installation from the remi repository.  
 `dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.4.rpm`  
-Choose php version 8.  
+Choose php version 8.3.  
 PHP module flow reset.  
 `dnf module reset php`  
-Enable PHP module stream: REMI-8.0.  
-`dnf module enable php:remi-8.0`  
+Enable PHP module stream: REMI-8.3.  
+`dnf module enable php:remi-8.3`  
   
 ## 4.3 phpldapadmin.  
 `dnf install phpldapadmin`  
