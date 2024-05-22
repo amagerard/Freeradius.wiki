@@ -34,7 +34,7 @@ Check.
 `ldapsearch -x -H ldaps://localhost  -b "dc=ol26modk,dc=com"`  
 Everything must be ok.  
 
-
+Block update.  
 `vi /etc/yum.conf` 
 ``` 
 exclude=openldap* phpldapadmin  
