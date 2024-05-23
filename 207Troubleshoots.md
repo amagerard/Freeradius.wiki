@@ -8,6 +8,8 @@
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
 # 7. Troubleshootings.  
 
+## Apache replacement by nginx on May 23, 2024.  
+
 ## Upgrade php8.0 to 8.1(May 22, 2024) .  
 Before  making a backup `/etc/phpldapadmin/config.php`.  
 `cp /etc/phpldapadmin/config.php  /etc/phpldapadmin/config.php-24240522`  
