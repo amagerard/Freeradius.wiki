@@ -115,13 +115,13 @@ Replace by this.
 ### $servers->setValue('login','attr','uid');  
 ```  
 
-### 4.4.4 NGINX.  
-#### 4.4.4.1 Installation nginx.  
+## 4.4 NGINX.  
+### 4.4.1 Installation nginx.  
   
 Add nginx to group  dovecot.  
 `gpasswd -a nginx dovecot`  
 
-#### 4.4.4.2 Certificats.  
+### 4.4.2 Certificats.  
 Certificates are already created.  
 See [Dovecot - Create certificates](./03Dovecot) chapter 3.2   
 ```  
@@ -137,7 +137,7 @@ setfacl  -m u:nginx:r  /etc/pki/tls/private/hermes.key
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/hermes.crt  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt 
 ```   
-#### 4.4.4.3 Configure nginx.  
+### 4.4.3 Configure nginx.  
   
 Apache custom reconfiguration.  
   - Site configuration folder.  
@@ -292,7 +292,7 @@ Create the link of the postfixadmin.conf file in the sites-enabled folder.
   
 `systemctl enable --now nginx`  
   
-###  4.4.5 Url postfixadmin.  
+###  4.4.4 Url postfixadmin.  
 Reminder:  
 Server name : `mail.ol26modk.com`  
 IP : `192.168.60.41`  
