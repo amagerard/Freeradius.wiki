@@ -120,23 +120,21 @@ Replace by this.
 `dnf install nginx `  
 ### 4.4.2 Certificats.  
 Certificates are already created.  
-See [Dovecot - Create certificates](./03Dovecot) chapter 3.2   
+See [openldap - Create certificates](./203OpenLdap) chapter 3.4.1. 
 ```  
 /etc/ssl/certs/openldap.crt  
 /etc/ssl/private/openldap.key  
 /etc/ssl/certs/CA.crt  
 ```  
-Add permission nginx.  
+Give permissions for nginx.  
 ```  
-chmod 400 /etc/pki/tls/private/*
-chmod 400 /etc/pki/tls/certs/*
 setfacl  -m u:nginx:r  /etc/pki/tls/private/hermes.key  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/hermes.crt  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt 
 ```   
 ### 4.4.3 Configure nginx.  
   
-Apache custom reconfiguration.  
+Nginx custom reconfiguration.  
   - Site configuration folder.  
 `mkdir /etc/nginx/sites-available`  
 - Folder of sites taken into account by nginx.  
@@ -218,8 +216,8 @@ http {
     include /etc/nginx/sites-enabled/*;  
 }  
 ```  
-Edit postfixadmin.conf.  
-` vi /etc/nginx/sites-available/postfixadmin.conf`  
+Edit phpldapadmin.conf.  
+` vi /etc/nginx/sites-available/phpldapadmin.conf`  
  Be careful,only the subnets `127.0.0.1  , 192.168.20.0/24 and 192.168.80.0/24` are allowed.   
 ```  
 server {  
