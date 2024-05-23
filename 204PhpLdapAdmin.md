@@ -313,7 +313,7 @@ memory_limit = 512M
 ```  
   
 `systemctl enable --now nginx`  
-`systemectl enable --now php-fpm`  
+`systemctl enable --now php-fpm`  
 `systemctl restart slapd`  
   
 ### 4.4.5 First access to phpldapadmin.  
