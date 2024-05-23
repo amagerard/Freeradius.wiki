@@ -115,7 +115,7 @@ Replace by this.
 ### $servers->setValue('login','attr','uid');  
 ```  
 
-## 4.4 NGINX.  
+## 4.4. NGINX.  
 ### 4.4.1 Installation nginx.  
   
 Add nginx to group  dovecot.  
