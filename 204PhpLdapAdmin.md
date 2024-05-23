@@ -300,6 +300,9 @@ Change apache group by nginx .
 `chgrp -R nginx  session`  
 `chgrp -R nginx wsdlcache`  
 
+`cd /etc/phpldapadmin/`  
+`chgrp nginx config.php`  
+
 Edit file /etc/php.ini.  
 Change memory_limit to 512M.  
 `vi /etc/php.ini`  
