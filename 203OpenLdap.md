@@ -164,8 +164,10 @@ openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/openldap.crt -in /et
 `chmod 400 /etc/ssl/private/*`  
   
 Give permissions for ldap.  
-`setfacl -R -m u:ldap:r /etc/pki/tls/certs/*`  
-`setfacl -R -m u:ldap:r /etc/pki/tls/private/*`  
+`setfacl  -m u:ldap:r /etc/pki/tls/certs/CA.crt`  
+`setfacl  -m u:ldap:r /etc/pki/tls/certs/openldap.crt`  
+`setfacl  -m u:ldap:r /etc/pki/tls/private/openldap.key`  
+
 ### 3.4.2 Configuration.  
 Generate an ldapssl.ldif file.  
 `vi /root/ldif/ldapssl.ldif`  
