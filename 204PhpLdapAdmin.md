@@ -175,7 +175,7 @@ http {
 # -- nginx paranoia--  
   
     client_body_buffer_size 1k;  
-    client_max_body_size    1k;  
+    client_max_body_size    2m;  
     large_client_header_buffers 2 1k;  
   
   
