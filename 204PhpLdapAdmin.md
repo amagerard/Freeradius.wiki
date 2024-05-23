@@ -128,8 +128,8 @@ See [openldap - Create certificates](./203OpenLdap) chapter 3.4.1.
 ```  
 Give permissions for nginx.  
 ```  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/hermes.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/hermes.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/openldap.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/openldap.crt  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt 
 ```   
 ### 4.4.3 Configure nginx.  
