@@ -175,7 +175,7 @@ http {
 # -- nginx paranoia--  
   
     client_body_buffer_size 1k;  
-    # if you have 413 -Rquest Entity Too Large
+    # if you have 413 -Request Entity Too Large
     # change the client_max_body_size value to larger
     client_max_body_size    5k;  
     large_client_header_buffers 2 1k;  
