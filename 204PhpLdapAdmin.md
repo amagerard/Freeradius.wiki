@@ -115,7 +115,7 @@ Replace by this.
 ### $servers->setValue('login','attr','uid');  
 ```  
 
-## 4.4. NGINX.  
+## 4.4 NGINX.  
 ### 4.4.1 Installation nginx.  
 `dnf install nginx `  
 ### 4.4.2 Certificats.  
@@ -285,126 +285,21 @@ server {
         charset utf8;  
  }  
 ```  
-Create the link of the postfixadmin.conf file in the sites-enabled folder.  
-`ln -s /etc/nginx/sites-available/postfixadmin.conf /etc/nginx/sites-enabled/postfixadmin.conf`  
-  
-`systemctl enable --now nginx`  
-  
-###  4.4.4 Url postfixadmin.  
-Reminder:  
-Server name : `mail.ol26modk.com`  
-IP : `192.168.60.41`  
-
-## 4.4 Nginx(s).  
-### 4.4.1 Installation apache(s).  
-`dnf install httpd`  
-`dnf install httpd mod_ssl`  
-### 4.4.2 Certificats.  
-Certificates are already created.  
-See [openldap - Create certificates](./203OpenLdap) chapter 3.4.1.  
-```  
-/etc/ssl/certs/openldap.crt  
-/etc/ssl/private/openldap.key  
-/etc/ssl/certs/CA.crt  
-```  
-Give permissions for Apache.  
-`setfacl  -m u:nginx:r /etc/pki/tls/certs/CA.crt`  
-`setfacl -m u:nginx:r /etc/pki/tls/certs/openldap.crt`  
-`setfacl -R -m u:nginx:r /etc/pki/tls/private/openldap.key`  
-  
-### 4.4.3 nginx(s).  
-  
-Apache custom reconfiguration.  
-  - Site configuration folder.  
-`mkdir /etc/httpd/sites-available`  
-- Folder of sites taken into account by apache.  
-`mkdir /etc/httpd/sites-enabled`  
-- Moved the default ssl.conf  and phpldapadmin.conf files.  
-`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available/ssl_ori.conf`  
-`mv  /etc/httpd/conf.d/phpldapadmin.conf /etc/httpd/sites-available/phpldapadmin_ori.conf`  
-```  
-Be careful after update httpd or phpldapadmin.  
-Update httpd restore `/etc/httpd/conf.d/ssl.conf`.  
-mv  /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl_ori.conf  
-Update phpldapadmin restore `/etc/httpd/conf.d/phpldapadmin.conf`  
-mv  /etc/httpd/conf.d/phpldapadmin.conf /etc/httpd/sites-available/phpldapadmin_ori.conf  
-```  
-- Configure httpd.conf.  
-`vi /etc/httpd/conf/httpd.conf`  
-```  
-#Add the line "Listen 443  after "Listen 80".   
-Listen 80  
-Listen 443  
-# Add at the end of the file.  
-Include /etc/httpd/sites-enabled  
-```  
-### 4.4.4 Phpldapadmin.  
-`vi /etc/httpd/sites-available/phpldapadmin.conf`  
-```  
-   Virtualhost écoutant sur le port 80  
-    <VirtualHost *:80>  
-                     ## Name of the server to which the VHOST must answer  
-        ServerName openldap.ol26modk.com  
-                     ## Redirection to https  
-        redirect permanent  /  https://openldap.ol26modk.com/  
-    </VirtualHost>  
-  
-    <VirtualHost *:443>  
-                         # Name of the server to which the VHOST must answer  
-        ServerName openldap.ol26modk.com  
-                         ## Webmaster's email  
-        ServerAdmin support@ol26modk.com  
-                        ## Site file root  
-        DocumentRoot /usr/share/phpldapadmin/htdocs  
-                         ## Site launch files  
-        DirectoryIndex index.php index.htm index.html  
-  
-                         # Logs files for Apache  
-        CustomLog "/var/log/httpd/phpldapadmin-access_log" combined  
-        ErrorLog  "/var/log/httpd/phpldapadmin-error_log"  
-  
-                         # strongest security  
-        SSLProtocol all -SSLv2 -SSLv3  
-        SSLCipherSuite HIGH:MEDIUM:!aNULL:!MD5:!SEED:!IDEA:!RC4  
-        SSLHonorCipherOrder on  
-  
-                         # files or are your certificates  
-                          # /etc/ssl link to  vers /etc/pki/tls/  
-        SSLCertificateFile   /etc/ssl/certs/openldap.crt  
-        SSLCertificateKeyFile  /etc/ssl/private/openldap.key  
-                           # SSLCertificateChainFile  
-        SSLCACertificateFile     /etc/ssl/certs/CA.crt  
-  ## add from phpldapadmin origin  
-              Alias /phpldapadmin /usr/share/phpldapadmin/htdocs  
-              Alias /ldapadmin /usr/share/phpldapadmin/htdocs  
-  
-                         ## Definition of rights on the file  
-         <Directory /usr/share/phpldapadmin/htdocs/>  
-                         ##  Options chosen  
-         Options +FollowSymLinks -Indexes  -ExecCGI  
-                         ## The none option does not allow htaccess in a site  
-         AllowOverride   all  
-                        ## We allow everyone  
-                        # Require all granted  
-                       ##  Order for prohibitions, authorizations  
-        Order deny,allow  
-                       ## total prohibition  
-         Deny from all  
-                      ## authorizes everything  
-         Allow from all  
-                     ## Authorizes Group Apache  
-                     #Allow  from group teacher  
-                      ## Authorizes subnets  
-         Require ip  192.168.20.0/29 192.168.80.0/24 192.168.90.0/24 192.168.60.0/24  
-                     ## Ensure the higher security parameter of the files  
-         Satisfy all  
-                     ## Find of rights definitions  
-         </Directory>  
-                     ## End of the definition of VHOST  
-</VirtualHost>  
-```  
 Create the link of the phpldapadmin.conf file in the sites-enabled folder.  
-`ln -s /etc/httpd/sites-available/phpldapadmin.conf /etc/httpd/sites-enabled/phpldapadmin.conf`  
+`ln -s /etc/nginx/sites-available/phpldapadmin.conf /etc/nginx/sites-enabled/phpldapadmin.conf`  
+
+### 4.4.4  Give permissions nginx for php-fpm. 
+`vi /etc/php-fpm.d/www.conf`  
+```  
+user : nginx
+group : nginx
+```  
+`cd /var/lib/php`  
+Change apache group by nginx .  
+`chgrp -R nginx opcache`  
+`chgrp -R nginx  session`  
+`chgrp -R nginx wsdlcache`  
+
 Edit file /etc/php.ini.  
 Change memory_limit to 512M.  
 `vi /etc/php.ini`  
@@ -414,17 +309,18 @@ Change memory_limit to 512M.
 memory_limit = 512M  
 ```  
   
-`systemctl enable --now httpd`  
+`systemctl enable --now nginx`  
 `systemectl enable --now php-fpm`  
 `systemctl restart slapd`  
   
-First access to phpldapadmin.  
+### 4.4.5 First access to phpldapadmin.  
 `http ://openldap.ol26modk.com/phpldapadmin`  
 ```  
 login : cn=Manager,dc=ol26modk.com,dc=com  
 password : X2m56AB50!  
 ```  
-  
+
+
   
   
   
