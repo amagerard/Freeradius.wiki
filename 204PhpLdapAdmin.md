@@ -122,8 +122,8 @@ Replace by this.
 Certificates are already created.  
 See [Dovecot - Create certificates](./03Dovecot) chapter 3.2   
 ```  
-/etc/ssl/certs/hermes.crt  
-/etc/ssl/private/hermes.key  
+/etc/ssl/certs/openldap.crt  
+/etc/ssl/private/openldap.key  
 /etc/ssl/certs/CA.crt  
 ```  
 Add permission nginx.  
@@ -294,7 +294,7 @@ Reminder:
 Server name : `mail.ol26modk.com`  
 IP : `192.168.60.41`  
 
-## 4.4 Apache(s).  
+## 4.4 Nginx(s).  
 ### 4.4.1 Installation apache(s).  
 `dnf install httpd`  
 `dnf install httpd mod_ssl`  
@@ -307,10 +307,11 @@ See [openldap - Create certificates](./203OpenLdap) chapter 3.4.1.
 /etc/ssl/certs/CA.crt  
 ```  
 Give permissions for Apache.  
-`setfacl -R -m u:apache:r /etc/pki/tls/certs/*`  
-`setfacl -R -m u:apache:r /etc/pki/tls/private/*`  
+`setfacl  -m u:nginx:r /etc/pki/tls/certs/CA.crt`  
+`setfacl -m u:nginx:r /etc/pki/tls/certs/openldap.crt`  
+`setfacl -R -m u:nginx:r /etc/pki/tls/private/openldap.key`  
   
-### 4.4.3 Apache(s).  
+### 4.4.3 nginx(s).  
   
 Apache custom reconfiguration.  
   - Site configuration folder.  
