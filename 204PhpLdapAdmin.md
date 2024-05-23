@@ -220,7 +220,7 @@ Edit phpldapadmin.conf.
 ` vi /etc/nginx/sites-available/phpldapadmin.conf`  
  Be careful,only the subnets `127.0.0.1  , 192.168.20.0/24 and 192.168.80.0/24` are allowed.   
 ```  
-server {  
+ server {  
         listen       80;  
 #        listen       [::]:80;  
         server_name  _;  
@@ -234,41 +234,44 @@ server {
          listen       443 ssl http2;  
 #        listen       [::]:443 ssl http2;  
          server_name  _;  
-         root         /var/www/postfixadmin/public;  
+         
+         location /phpldapadmin {
+        alias /usr/share/phpldapadmin/htdocs;    
          index  index.php index.html;  
-#  
-         ssl_certificate "/etc/ssl/certs/hermes.crt";  
-         ssl_certificate_key "/etc/ssl/private/hermes.key";  
-         ssl_session_cache shared:SSL:1m;  
-         ssl_session_timeout  10m;  
-         ssl_ciphers PROFILE=SYSTEM;  
-         ssl_prefer_server_ciphers on;  
-#        # Load configuration files for the default server block.  
-         include /etc/nginx/default.d/*.conf;  
-#
-# Be careful,only the subnets below are allowed.  
-# restrictions access  postfixadmin  
-        location / {  
-        try_files $uri $uri/ /index.php;  
+       
+       # Be careful,only the subnets below are allowed.  
+       # restrictions access  postfixadmin  
+        location ~ ^/phpldapadmin/(.+\.php)$ {  
+        try_files $uri =404;  
+        root /usr/share/;
+         if ($request_filename !~* htdocs) {
+         rewrite ^/phpldapadmin(/.*)?$ /phpldapadmin/htdocs$1;
+            }
+        fastcgi_pass unix:/run/php-fpm/www.sock;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include /etc/nginx/fastcgi_params;
         allow 127.0.0.1;  
         allow 192.168.20.0/24;  
         allow 192.168.80.0/24;
         deny all;  
         }  
+        } 
+         ssl_certificate "/etc/ssl/certs/openldap.crt";
+         ssl_certificate_key "/etc/ssl/private/openldap.key";
+         ssl_session_cache shared:SSL:1m;
+         ssl_session_timeout  10m;
+         ssl_ciphers PROFILE=SYSTEM;
+         ssl_prefer_server_ciphers on;
 
-### Connecting NGINX to PHP FPM  
-               location ~ ^/(.+\.php)$ { 
-               try_files $uri =404; 
-               fastcgi_pass unix:/run/php-fpm/www.sock;  
-               fastcgi_index index.php;   
-               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;   
-               include /etc/nginx/fastcgi_params; 
-                } 
+#        # Load configuration files for the default server block.  
+         include /etc/nginx/default.d/*.conf;
 
-   # block access to files starting with.  
-             location ~ /\. {  
-             deny all; access_log off;  
-             log_not_found off;  
+
+          # block access to files starting with.  
+           location ~ /\. {  
+            deny all; access_log off;  
+            log_not_found off;  
               }  
   
         error_page 404 /404.html;  
