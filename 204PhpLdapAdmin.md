@@ -115,7 +115,7 @@ Replace by this.
 ### $servers->setValue('login','attr','uid');  
 ```  
 
-## 4.4 NGINX.  
+## 4.4 Nginx.  
 ### 4.4.1 Installation nginx.  
 `dnf install nginx `  
 ### 4.4.2 Certificats.  
