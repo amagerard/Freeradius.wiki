@@ -117,10 +117,7 @@ Replace by this.
 
 ## 4.4. NGINX.  
 ### 4.4.1 Installation nginx.  
-  
-Add nginx to group  dovecot.  
-`gpasswd -a nginx dovecot`  
-
+`dnf install nginx `  
 ### 4.4.2 Certificats.  
 Certificates are already created.  
 See [Dovecot - Create certificates](./03Dovecot) chapter 3.2   
