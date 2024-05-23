@@ -114,6 +114,189 @@ Replace by this.
 ```  
 ### $servers->setValue('login','attr','uid');  
 ```  
+
+### 4.4.4 NGINX.  
+#### 4.4.4.1 Installation nginx.  
+  
+Add nginx to group  dovecot.  
+`gpasswd -a nginx dovecot`  
+
+#### 4.4.4.2 Certificats.  
+Certificates are already created.  
+See [Dovecot - Create certificates](./03Dovecot) chapter 3.2   
+```  
+/etc/ssl/certs/hermes.crt  
+/etc/ssl/private/hermes.key  
+/etc/ssl/certs/CA.crt  
+```  
+Add permission nginx.  
+```  
+chmod 400 /etc/pki/tls/private/*
+chmod 400 /etc/pki/tls/certs/*
+setfacl  -m u:nginx:r  /etc/pki/tls/private/hermes.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/hermes.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt 
+```   
+#### 4.4.4.3 Configure nginx.  
+  
+Apache custom reconfiguration.  
+  - Site configuration folder.  
+`mkdir /etc/nginx/sites-available`  
+- Folder of sites taken into account by nginx.  
+`mkdir /etc/nginx/sites-enabled`  
+
+- Configure nginx.conf.  
+Edit nginx.conf  
+Before making a backup of your nginx.conf.  
+` cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf_backup`  
+Erase nginx.conf.  
+` > /etc/nginx/nginx.conf`  
+Edit nginx.conf.  
+`vi /etc/nginx/nginx.conf`  
+```  
+# For more information on configuration, see:  
+#   * Official English Documentation: http://nginx.org/en/docs/  
+#   * Official Russian Documentation: http://nginx.org/ru/docs/  
+  
+user nginx;  
+worker_processes auto;  
+error_log /var/log/nginx/error.log;  
+pid /run/nginx.pid;  
+  
+# Load dynamic modules. See /usr/share/doc/nginx/README.dynamic.  
+include /usr/share/nginx/modules/*.conf;  
+  
+events {  
+    worker_connections 1024;  
+}  
+  
+http {  
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '  
+                      '$status $body_bytes_sent "$http_referer" '  
+                      '"$http_user_agent" "$http_x_forwarded_for"';  
+  
+    access_log  /var/log/nginx/access.log  main;  
+  
+# -- nginx paranoia--  
+  
+    client_body_buffer_size 1k;  
+    client_max_body_size    1k;  
+    large_client_header_buffers 2 1k;  
+  
+  
+    # Prevent clickjacking attacks  
+    add_header X-Frame-Options "SAMEORIGIN" always;  
+  
+    # Add an HSTS header to your nginx server  
+    add_header Strict-Transport-Security "max-age=31536000; includeSubdomains; always";  
+  
+    # Cross-site scripting protection  
+    add_header X-XSS-Protection "1; mode=block";  
+  
+    # Prevention of MIME confusion-based attacks  
+    add_header X-Content-Type-Options "nosniff" always;  
+  
+    #  Hide X-Powered-By header  
+    proxy_hide_header X-Powered-By;  
+  
+    # Referrer policy  
+    add_header Referrer-Policy "origin-when-cross-origin" always;  
+  
+    #--End  nginx paranoia --  
+  
+    server_tokens      off;  
+    sendfile            on;  
+    tcp_nopush          on;  
+    tcp_nodelay         on;  
+    keepalive_timeout   65;  
+    types_hash_max_size 4096;  
+  
+    include             /etc/nginx/mime.types;  
+    default_type        application/octet-stream;  
+  
+    # Load modular configuration files from the /etc/nginx/conf.d directory.  
+    # See http://nginx.org/en/docs/ngx_core_module.html#include  
+    # for more information.  
+    include /etc/nginx/conf.d/*.conf;  
+    include /etc/nginx/sites-enabled/*;  
+}  
+```  
+Edit postfixadmin.conf.  
+` vi /etc/nginx/sites-available/postfixadmin.conf`  
+ Be careful,only the subnets `127.0.0.1  , 192.168.20.0/24 and 192.168.80.0/24` are allowed.   
+```  
+server {  
+        listen       80;  
+#        listen       [::]:80;  
+        server_name  _;  
+  
+         # redirect to https  
+         return 301 https://$host$request_uri;  
+        }  
+## Settings for a TLS enabled server.  
+#  
+server {  
+         listen       443 ssl http2;  
+#        listen       [::]:443 ssl http2;  
+         server_name  _;  
+         root         /var/www/postfixadmin/public;  
+         index  index.php index.html;  
+#  
+         ssl_certificate "/etc/ssl/certs/hermes.crt";  
+         ssl_certificate_key "/etc/ssl/private/hermes.key";  
+         ssl_session_cache shared:SSL:1m;  
+         ssl_session_timeout  10m;  
+         ssl_ciphers PROFILE=SYSTEM;  
+         ssl_prefer_server_ciphers on;  
+#        # Load configuration files for the default server block.  
+         include /etc/nginx/default.d/*.conf;  
+#
+# Be careful,only the subnets below are allowed.  
+# restrictions access  postfixadmin  
+        location / {  
+        try_files $uri $uri/ /index.php;  
+        allow 127.0.0.1;  
+        allow 192.168.20.0/24;  
+        allow 192.168.80.0/24;
+        deny all;  
+        }  
+
+### Connecting NGINX to PHP FPM  
+               location ~ ^/(.+\.php)$ { 
+               try_files $uri =404; 
+               fastcgi_pass unix:/run/php-fpm/www.sock;  
+               fastcgi_index index.php;   
+               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;   
+               include /etc/nginx/fastcgi_params; 
+                } 
+
+   # block access to files starting with.  
+             location ~ /\. {  
+             deny all; access_log off;  
+             log_not_found off;  
+              }  
+  
+        error_page 404 /404.html;  
+        location = /40x.html {  
+        }  
+#  
+        error_page 500 502 503 504 /50x.html;  
+        location = /50x.html {  
+        }  
+  
+        charset utf8;  
+ }  
+```  
+Create the link of the postfixadmin.conf file in the sites-enabled folder.  
+`ln -s /etc/nginx/sites-available/postfixadmin.conf /etc/nginx/sites-enabled/postfixadmin.conf`  
+  
+`systemctl enable --now nginx`  
+  
+###  4.4.5 Url postfixadmin.  
+Reminder:  
+Server name : `mail.ol26modk.com`  
+IP : `192.168.60.41`  
+
 ## 4.4 Apache(s).  
 ### 4.4.1 Installation apache(s).  
 `dnf install httpd`  
