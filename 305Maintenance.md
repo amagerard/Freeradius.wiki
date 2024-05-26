@@ -20,37 +20,37 @@ Example Redhat 9
 Make a backup before update.  
 ```  
 samba -V  
-samba-tool ntacl sysvolcheck  
-samba-tool ntacl sysvolreset  (if there are errors)  
-samba-tool ntacl sysvolcheck  
-samba-tool dbcheck --cross-ncs  
-samba-tool dbcheck --cross-ncs --fix --yes  (if there are errors)  
 systemctl stop samba  
-rsync  -avAX  /var/lib/samba /root/backup_samba_20240417/  
-systemctl start samba  
-```  
-Check again  Samba-AD.  
-```  
-samba -V  
-systemctl restart samba  
+samba-tool dbcheck  
 samba-tool ntacl sysvolcheck  
-samba-tool ntacl sysvolreset  (if there are errors)  
-samba-tool ntacl sysvolcheck  
-samba-tool dbcheck --cross-ncs  
-samba-tool dbcheck --cross-ncs --fix --yes  (if there are errors)  
+If you have errors. 
+samba-tool dbcheck --cross-ncs --fix --yes  
+samba-tool ntacl sysvolreset 
+samba-tool dbcheck  
+samba-tool ntacl sysvolcheck 
 ```  
+rsync  -avAX  /var/lib/samba /root/backup_samba_20240526/  
+ 
+`systemctl start samba`  
 `dnf update`  
-Updating 4.19 to 4.19.5 has no problem.  
-Check again  Samba-AD.  
+
+Updating from 4.19 to 4.20 does not work with tis-sysvolsync (may 26, 2024).  
+You will not be able to synchronize Sysvol between the 2 controllers.  
+
+Re-check Samba-AD  
 ```  
+systemctl start samba  
 samba -V  
-systemctl restart samba  
+systemctl stop samba  
+samba-tool dbcheck  
 samba-tool ntacl sysvolcheck  
-samba-tool ntacl sysvolreset  (if there are errors)  
+If you have errors. 
+samba-tool dbcheck --cross-ncs --fix --yes  
+samba-tool ntacl sysvolreset 
+samba-tool dbcheck  
 samba-tool ntacl sysvolcheck  
-samba-tool dbcheck --cross-ncs  
-samba-tool dbcheck --cross-ncs --fix --yes  (if there are errors)  
-```  
+systemctl start samba  
+``` 
 ## 5.2 Security.  
 `https://samba.tranquil.it/doc/en/samba_advanced_methods/samba_active_directory_higher_security_tips.html`  
 ### 5.2.1 Disable null session connections.  
