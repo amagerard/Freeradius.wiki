@@ -100,6 +100,9 @@ Check the useful packages to install.
 ` dnf install   epel-release  wget sudo screen nmap telnet tcpdump rsync net-tools bind-utils htop `  
   
 # 3. Samba-AD  Install.  
+Updating from 4.19 to 4.20 does not work with tis-sysvolsync (may 26, 2024).  
+You will not be able to synchronize Sysvol between the 2 controllers. 
+
 ## 3.1 Repository.  
 The installation made by `samba.tranquil.it`.  
 It's version 4.19 January 8, 2024.  
