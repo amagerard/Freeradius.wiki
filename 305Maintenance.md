@@ -303,7 +303,7 @@ dnf install fail2ban
 ```  
 Disable the firewalld  because it is ufw for me.  
 `systemctl stop firewalld`  
-`systemctl disable firewalld`  
+`systemctl mask firewalld`  
   
 Edit the file 00-firewalld.conf.  
 ` cp /etc/fail2ban/jail.d/00-firewalld.conf  /etc/fail2ban/jail.d/00-firewalld.conf_ori`  
