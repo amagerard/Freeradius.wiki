@@ -293,7 +293,8 @@ log level = 1 auth_json_audit:3@/var/log/samba/log.audit_samba\
  ```  
  [global]  
  # rsyslog samba ad  
- log level = 1 auth_json_audit:3@/var/log/samba/log.audit_samba  
+ log level = 1 auth_json_audit:3@/var/log/samba/log.audit_samba\  
+             kerberos:3@/var/log/samba/log.audit_kerberos   
  ```  
  Install the utility fail2ban:  
 ```  
