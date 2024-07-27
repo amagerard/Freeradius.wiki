@@ -137,21 +137,6 @@ Delete SRVADS and add again.
 `ufw allow IN SRVADS`  
 `ufw allow OUT SRVADS`  
 `ufw status verbose`  
-### 5.2.9 Limit subnets that can do DNS recursion.  
-Only if you have installed Bind-DLZ.  
-  
-In the named configuration, replace the line:  
-`vi /etc/named.conf`  
-```  
-allow-query { any; };  
-```  
-…with the list of authorized subnets:  
-```  
-allow-query { 192.168.80.0/24;  
-              192.168.40.0/24;  
-               };  
-```  
-`systemctl restart named`  
   
 ### 5.2.10 Limiting kerberos cipher suites.  
 Edit krb5.conf.  
@@ -242,8 +227,8 @@ Before changing the password, check that the replication works with all DCs:
 Getting the KRBTGT password change script:  
 `cd /root`  
 ```  
-# Samba 4.19  
-wget https://gitlab.com/samba-team/samba/raw/v4-19-stable/source4/scripting/devel/chgkrbtgtpass  
+# Samba 4.20  
+wget https://gitlab.com/samba-team/samba/raw/v4-20-stable/source4/scripting/devel/chgkrbtgtpass  
 ```  
 Then run the script that was previously retrieved:  
 `python3 chgkrbtgtpass`  
@@ -350,66 +335,9 @@ To unlock an IP address:
   
 Display blocked IP addresses:  
 `fail2ban-client status samba`  
-  
-  
-## 5.5 Backup and restore Samba AD.  
-  
-### 5.5.1 Backing up and restoring a Samba domain.  
-`https://samba.tranquil.it/doc/en/samba_advanced_methods/samba_backup_restore_rename.html`  
-To date, I have not tested the restoration.  
-  
-First we launch a samba-tool domain backup rename which will perform an online backup  
-while modifying the domain name on each of the objects:  
-```  
-samba-tool ntacl sysvolcheck  
-samba-tool dbcheck --cross-ncs  
-samba-tool domain backup rename thot2 dw.test.lan --server=thot.dw.learn.lan  --targetdir=/root/backup_rename_20240317/ -Uadministrator  
-```  
-If there are errors with `samba-tool ntacl sysvolcheck` then make `samba-tool ntacl sysvolreset`  
-and redo again `samba-tool ntacl sysvolcheck`  
-  
-Then the domain is restored with a samba-tool domain backup restore on a machine that has been  
-configured with the new DNS suffix:  
-```  
-samba-tool domain backup restore --backup-file=/root/backup_rename_20240317/samba-backup-dw.test.lan-2024-03-17T16-52-11.437506.tar.bz2   --targetdir=/var/lib/samba --newservername=thot2.dw.test.lan  --site="Default-First-Site-Name" --host-ip=192.168.40.48`  -Uadministrator  
-```  
-### 5.5.2 Backing up and restoring a Samba domain (Github).  
-`https://github.com/hobby-labs/samba-ad-container/issues/1`  
-To date, I have not tested the restoration.  
-  
-First we launch a samba-tool domain backup rename which will perform an online backup  
-while modifying the domain name on each of the objects:  
-```  
-samba-tool ntacl sysvolcheck  
-samba-tool dbcheck --cross-ncs  
-samba-tool domain backup online --targetdir=/root/backup_rename_20240310_github  --server=thot.dw.learn.lan  -UAdministrator  
-```  
-If there are errors with `samba-tool ntacl sysvolcheck` then make `samba-tool ntacl sysvolreset`  
-and redo again `samba-tool ntacl sysvolcheck`  
-  
-Known limitation of the restore.  
-  
-There are some limitations of the restore.  
-  
-* Having to use a different directory to the default installation location.  
-* Having to specify a different DC server-name to what was previously in your network.  
-  
-To minimize these annoyances, these method we can use.  
-  
-* Restore the backup-file onto the temporary DC and start Samba.  
-* Rejoin the original DCs to the temporary DC one at a time. You can re-use the same server-name and default installation location during the join.  
-* Once all the original DCs have joined the restored domain, you can remove the temporary DC (i.e. using 'samba-tool domain demote').  
-  Your network of DCs should now be exactly the same as it was previously (except hopefully now in a valid working state!).  
-  
-Restore.  
-`thot2.dw.test.lan` is your temporary DC.  
-```  
-samba-tool domain backup restore --backup-file=/root/backup_rename_20240310_github/samba-backup-dw.learn.lan-2024-03-17T16-56-18.148653.tar.bz2  --newservername=thot2.dw.test.lan  --targetdir=  
-/var/lib/samba --newservername=thot2.dw.test.lan  --site="Default-First-Site-Name" --host-ip=192.168.40.48`  -Uadministrator  
-```  
+ 
   
 ## 5.6 Auditing access to SYSVOL and NetLogon directories.  
-Already done if you have installed bind-dlz.  
   
 Add in `/etc/samba/smb.conf`:  
 `vi /etc/samba/smb.conf`  
@@ -436,30 +364,7 @@ vfs objects = dfs_samba4, acl_xattr, full_audit
 read only = No
 ```  
 `systemctl restart samba`  
-  
-## 5.7 Default GPO for Domain users.  
-```  
-Computer configuration  
-Policies  
-Windows settings  
-  Security Settings  
-  Account Policies/Password Policy  
-      Enforce password history 24 passwords remembered  
-       Maximum password age 31 days  
-       Minimum password age 1 days  
-       Minimum password length 8 characters  
-       Password must meet complexity requirements Enabled  
- Local Policies/security Options  
-   Accounts  
-   Accounts: Guest account status  disable  
-   Network Access  
-   Network access: Do not allow anonymous enumeration of SAM accounts and shares   enabled  
-  
-   Network Security  
-          Network security: Do not store LAN Manager hash value on next password change  enabled  
-  
-  
- ```  
+
 ## 5.8 Samba-tool.  
 List command samba-tool.  
 `samba-tool --help`  
