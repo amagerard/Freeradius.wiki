@@ -36,6 +36,8 @@ rsync  -avAX  /var/lib/samba /root/backup_samba_20240526/
 
 Updating from 4.19 to 4.20 does not work with tis-sysvolsync (may 26, 2024).  
 You will not be able to synchronize Sysvol between the 2 controllers.  
+I think it is possible with modifications but I will not give you the procedure.  
+That will be for later.  
 
 Re-check Samba-AD  
 ```  
