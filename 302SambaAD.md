@@ -102,6 +102,8 @@ Check the useful packages to install.
 # 3. Samba-AD  Install.  
 Updating from 4.19 to 4.20 does not work with tis-sysvolsync (may 26, 2024).  
 You will not be able to synchronize Sysvol between the 2 controllers. 
+I think it is possible with modifications but I will not give you the procedure.  
+That will be for later.  
 
 ## 3.1 Repository.  
 The installation made by `samba.tranquil.it`.  
@@ -124,6 +126,8 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9
 `dnf update`  
   
 ## 3.2 Installation of Samba Ad.  
+The samba-gpupdate package disappeared with version 4.20.  
+It is only at samba.tranquil.it.  
   
 `dnf install samba samba-dc samba-winbind samba-winbind-clients krb5-workstation ldb-tools bind chrony bind-utils samba-client `  
   
