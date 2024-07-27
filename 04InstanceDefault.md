@@ -14,8 +14,8 @@
   
 You will find the latest version `https://github.com/FreeRADIUS/freeradius-server/`.  
   
-`wget -P /opt https://github.com/FreeRADIUS/freeradius-server/archive/release_3_2_3.tar.gz`  
-`tar -xvf  /opt/release_3_2_3.tar.gz  -C /opt --one-top-level=freeradius --strip-components 1`  
+`wget -P /opt https://github.com/FreeRADIUS/freeradius-server/archive/release_3_2_5.tar.gz`  
+`tar -xvf  /opt/release_3_2_5.tar.gz  -C /opt --one-top-level=freeradius --strip-components 1`  
   
 `cd /opt/freeradius`  
 `./configure --prefix=/usr  --sysconfdir=/etc`  
