@@ -105,7 +105,7 @@ You will not be able to synchronize Sysvol between the 2 controllers.
 
 ## 3.1 Repository.  
 The installation made by `samba.tranquil.it`.  
-It's version 4.19 January 8, 2024.  
+It's version 4.20 July 27, 2024.  
 `https://samba.tranquil.it/doc/en/samba_config_server/redhat8/server_install_samba_redhat.html`  
   
 `wget -O /etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9 https://samba.tranquil.it/RPM-GPG-KEY-TISSAMBA-9`  
@@ -117,7 +117,7 @@ Add these lines.
 ```  
 [tis-samba]  
 name=tis-samba  
-baseurl=https://samba.tranquil.it/redhat9/samba-4.19/  
+baseurl=https://samba.tranquil.it/redhat9/samba-4.20/  
 gpgcheck=1  
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9  
 ```  
@@ -125,7 +125,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9
   
 ## 3.2 Installation of Samba Ad.  
   
-`dnf install samba samba-dc samba-winbind samba-winbind-clients krb5-workstation ldb-tools bind chrony bind-utils samba-client samba-gpupdate`  
+`dnf install samba samba-dc samba-winbind samba-winbind-clients krb5-workstation ldb-tools bind chrony bind-utils samba-client `  
   
   
 ### 3.1.1 Krb5.  
