@@ -21,12 +21,7 @@ You will find the latest version `https://github.com/FreeRADIUS/freeradius-serve
 `./configure --prefix=/usr  --sysconfdir=/etc`  
 `make`  
 `make install`   
-  
-Remarks:  
-Installing freeradius from source only requires mysql-devel.  
-The mysql-devel package contains `libmysqlclient.so`.    
-As of March 9, 2023, mariadb-devel or MariaDB-devel does not contain `libmysqlclient.so`.  
-  
+
 ## 4.2 Disable IPv6.  
 `Radiusd -X` gives ipv6 error because I disabled it.  
 ```  
