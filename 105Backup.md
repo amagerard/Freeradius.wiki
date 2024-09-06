@@ -10,4 +10,3 @@
 `mariadb-dump -u root -p sqlradius > backup_sqlradius.sql`  
 ## 5.2 Restore the sqlradius base.  
 `mariadb -u root sqlradius < backup_sqlradius.sql`  
-test
