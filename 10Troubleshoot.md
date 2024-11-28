@@ -11,7 +11,7 @@
 
 https://forums.rockylinux.org/t/rocky-linux-and-openssl-3-2-2/16622  
 
-You have updated almalinux 9.5.  
+You have updated almalinux to 9.5.  
 The freeradius service does not start anymore.  
 You have this message:  
 `libssl version mismatch. built: 30000070 linked: 30200020`  
