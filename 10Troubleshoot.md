@@ -8,6 +8,9 @@
 
 # 10. Troubleshoot.  
 ## 10.1 Critical freeradius service (november 28, 2024).  
+
+https://forums.rockylinux.org/t/rocky-linux-and-openssl-3-2-2/16622  
+
 You have updated almalinux 9.5.  
 The freeradius service does not start anymore.  
 You have this message:  
