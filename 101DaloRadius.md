@@ -26,7 +26,7 @@
                  Linksys DD-WRT        |  
                                        | ----  DNS  ----- Dns1 -------- 192.168.90.41/24  ---- dns1.ol26modk.com  
                                                                                       Redirect to ol26modk.com port 8669  
-                                                                                      Redirect to dw.learn.lan Thot  
+                                                                                      Redirect to dw.learn.lan to Thot  
                                                                                       Redirect default  to 1.1.1.1  
                              |----------------------------- Hypervisor ----------------------------------------------------|  
  Update February 23, 2025  
