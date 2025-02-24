@@ -11,13 +11,13 @@ Installation will be from source.
 `https://freeradius.org/releases/`  
   
 We will install several freeradius instances.  
-- 4. instance by default.  
+- `4`. instance by default.  
     This instance will be used for updates.  
-- 5. instance "freeradius-sql".  
+- `5`. instance "freeradius-sql".  
    Requires daloradius server installation.  
-- 6. instance "freeradius-ldap".  
+-`6`. instance "freeradius-ldap".  
    Requires the Openldap server installation.  
-- 7. instance "freeradius-ad".  
+- `7`. instance "freeradius-ad".  
    Requires the installation of a domain controller.  
   
   
