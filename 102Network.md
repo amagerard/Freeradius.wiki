@@ -16,8 +16,6 @@ The status of selinux is 'permissive'.
 ```  
 @reboot root setenforce 0  
 ```  
-Auditd service is disable.  
-`systemctl disable auditd`  
 ` reboot`  
   
 There are 4 subnets.  
