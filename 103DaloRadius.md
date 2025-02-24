@@ -238,9 +238,6 @@ Maybe this problem will be resolved in future versions.
 openssl genrsa  -out /etc/ssl/private/daloradius.key 4096  
 openssl req -new  -days 365 -key /etc/ssl/private/daloradius.key -out /etc/ssl/certs/daloradius.csr  
 openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/daloradius.crt -in /etc/ssl/certs/daloradius.csr  
-  
-chmod 400 /etc/pki/tls/private/daloradius.key  
-chmod 400 /etc/pki/tls/certs/daloradius.crt  
 ```  
 Add permission nginx.  
 ```  
