@@ -1,7 +1,5 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/FreeRadius  
+[HOME](../../TemplateVM/wiki/home)  
+### RedHat/FreeRadius  
 |[01 Sypnoptic](./01FreeRadius)|[02 Network](./02Network)|[03 FreeRadius](./03FreeRadius)|[04 InstanceDefault](./04InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
 |[05 InstanceSql](./05InstanceFreeRadiusSql)|[06 InstanceLdap](./06InstanceFreeRadiusLdap)|07 InstanceAD|[08 Selinux](./08Selinux)|[09 GnomeShell](./09GnomeShell)|  
@@ -9,16 +7,16 @@
 # 7. Instance Freeradius-ad.  
   
 ## 7.1 Principle.  
-Freeradius needs a domain controller (dc1) for user authentication.  
+Freeradius needs a domain controller (thot) for user authentication.  
 Freeradius must be joined to dw.learn.lan.  
-Domain controller (dc1) is `samba ad server`  for dw.learn.lan.  
+Domain controller (thot) is `samba ad server`  for dw.learn.lan.  
   
 Reminder :  
 This procedure is based on this example.  
 Ip freeradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.50.41`  
-Ip dc1   :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.40.41`  
+Ip SambaAD thot   :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.40.47`  
 Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
-Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.50`  
+Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.50`  
 Domain controller :&nbsp;&nbsp;&nbsp;&nbsp; `dw.learn.lan`  
 Servers name:  
 `freeradius.ol26modk.com`  
@@ -27,33 +25,68 @@ Servers name:
 See [AD synoptic](./301ADserver).  
   
   
-## 7.2 Active Directory.  
-I don't give you an Active Directory server tutorial.  
-See `https://www.ittsystems.com/active-directory-setup-guide/`.  
-Domain controller must have the same time as freeradius.  
+## 7.2 SambaAD.  
+Samba-AD is a GPLv3 licensed opensource software that  
+reproduces the behavior of Microsoft Active Directory (2012R2 schemas and 2008R2 functional level).  
+(`https://samba.tranquil.it/doc/en/`).  
+  
+SambaAD must have the same time as freeradius.  
 Time server pool:`systemctl status chronyd | grep source`  
 Time zone: `timedatectl`  
-The dns of Active Directory will be redirected to dns1.  
-Your domain controller server should be ready to continue.  
+The dns of SambaAD will be redirected to dns1.  
+__Your domain controller server should be ready to continue__.  
+[Read install SambaAD](./302SambaAD)  
   
-## 7.3 Dns1.  
-Domain dw.learn.lan  redirect.  
+## 7.3 Redirector thot.learn.lan from DNS1.  
+Pdns-recursor is a service that redirects DNS requests for:  
+- `ol26modk.com` domain  to the DNS1 server.  
+- The `dw.Learn.lan` domain to the SambaAD server.  
+- Other domain to 1.1.1.1.  
+  
+The pdns-recursor service is on DNS1.  
+[Read install Powerdns ](../../Powerdns/wiki/01Network)  
+[Read install Pdns-Recursor](../../Powerdns/wiki/05PdnsRecursor)  
+  
+Open a terminal console on DNS1.  
+Stop the pdns and pdns-recursor services.  
+`systemctl stop pdns`  
+`systemctl stop pdns-recursor`  
+  
 Open a terminal console in root on dns1.  
 `vi /etc/pdns-recursor/recursor.conf`  
+Add this line:`forward-zones +=dw.learn.lan=192.168.40.47:53`.  
 ```  
-#forward-zones Zones for which  we forward queries ....  
-## add the line  
-forward-zones += dw.learn.lan=192.168.40.41:53  
+# forward-zones Zones for which we forward queries, comma separated domain=ip pairs  
+forward-zones=ol26modk.com=127.0.0.1:8669, 50.168.192.in-addr.arpa=127.0.0.1:8669, 90.168.192.in-addr.arpa=127.0.0.1:8669  
+## If you have AD domain server.  
+forward-zones +=dw.learn.lan=192.168.40.47:53  
 ```  
-`systemctl restart pdns-recursor`  
+Start the pdns and pdns-recursor services.  
+`systemctl start pdns`  
+`systemctl start pdns-recursor`  
+  
+Check from the DNS1 server the name of `thot.dw.learn.lan`.  
+```  
+nslookup thot.dw.learn.lan  
+  
+Server:         192.168.90.41  
+Address:        192.168.90.41#53  
+  
+Non-authoritative answer:  
+Name:   thot.dw.learn.lan  
+Address: 192.168.40.47  
+```  
   
 ## 7.4 Add user system dadrad.  
 `groupadd dadrad`  
 `useradd  -g dadrad  -s /bin/false  -d /etc/freeradius-ad dadrad`  
   
 Give permissions for dadrad.  
-`setfacl -R -m u:dadrad:rx /etc/pki/tls/private/*`  
-`setfacl -R -m u:dadrad:rx /etc/pki/tls/certs/*`  
+`setfacl  -m u:dadrad:rx /etc/pki/tls/private/freeradius.key`  
+`setfacl  -m u:dadrad:rx /etc/pki/tls/certs/freeradius.crt`  
+`setfacl  -m u:dadrad:rx /etc/pki/tls/private/CA.key`  
+`setfacl  -m u:dadrad:rx /etc/pki/tls/certs/CA.crt`  
+  
 ## 7.5 Freeradius-ad installation.  
 Copy  /etc/raddb    to  /etc/freeradius-ad.  
 `cp -R /etc/raddb/* /etc/freeradius-ad/`  
@@ -90,7 +123,7 @@ d /run/freeradius-ad   0775       root     dadrad    -        -
 You must restart to activate  
 "/usr/lib/tmpfiles.d/freeradius-ad.conf"  
 `reboot`  
-
+  
 Copy the service radiusd.service to freeradius-ad.service.  
 See [InstanceDefault chapter 4.1](./04InstanceDefault).  
 `cp /opt/freeradius/redhat/radiusd.service /usr/lib/systemd/system/freeradius-ad.service`  
@@ -115,7 +148,7 @@ EnvironmentFile=-/etc/sysconfig/radiusd
 # a leak somewhere.  
 MemoryLimit=2G  
   
-RuntimeDirectory=radiusd  
+RuntimeDirectory=radiusd  radiusd/tmp  
 RuntimeDirectoryMode=0775  
 User=dadrad  
 Group=dadrad  
@@ -170,27 +203,32 @@ listen {
        type = auth  
             ipaddr = *  
             port = 3812  
-        }    
-           
-  #  This second "listen" section is for listening on the accounting    
+        }  
+  
+  #  This second "listen" section is for listening on the accounting  
 listen {  
-       type = auth  
              ipaddr = *  
+#            ipv6addr = ::  
              port = 3813  
-        }   
-
-....
- #  The ldap module reads passwords from the LDAP database.
-        #-ldap
-....
- #  See "Accounting queries" in mods-available/sql
-#       -sql
-....
- #  See "Authentication Logging Queries" in mods-available/sql
-#       -sql
-....
+             type = acct  
+             limit {  
+        }  
+}  
+....  
+ #  The ldap module reads passwords from the LDAP database.  
+        #-ldap  
+....  
+ #  See "Authorization Queries" in mods-available/sql  
+#        -sql  
+....  
+ #  See "Accounting queries" in mods-available/sql  
+#       -sql  
+....  
+ #  See "Authentication Logging Queries" in mods-available/sql  
+#       -sql  
+....  
   # log failed authentications in SQL, too.  
-        #       -sql
+        #       -sql  
 ```  
 ### 7.7.3 Change port of  `sites-available/inner-tunnel`.  
 `vi /etc/freeradius-ad/sites-available/inner-tunnel`  
@@ -198,26 +236,26 @@ Replace the port 18120  by 38120.
 Replace all "-ldap" by "#-ldap" and  "-sql" by "#-sql".  
 Instead of "use_tunneled_reply", change this "if (0)" to an  "if (1)".  
 ```  
-           
+  
 server inner-tunnel {  
 listen {  
        ipaddr = 127.0.0.1  
        port = 38120  
        type = auth  
        }  
-....
-#  The ldap module reads passwords from the LDAP database.
-#       -ldap
-....
-#  See "Authorization Queries" in `mods-config/sql/main/$driver/queries.conf`
-#       -sql
-....
-#  See "Authentication Logging Queries" in `mods-config/sql/main/$driver/queries.conf`
-#       -sql
-....
- # log failed authentications in SQL, too.
-        #       -sql
-....
+....  
+#  The ldap module reads passwords from the LDAP database.  
+#       -ldap  
+....  
+#  See "Authorization Queries" in `mods-config/sql/main/$driver/queries.conf`  
+#       -sql  
+....  
+#  See "Authentication Logging Queries" in `mods-config/sql/main/$driver/queries.conf`  
+#       -sql  
+....  
+ # log failed authentications in SQL, too.  
+        #       -sql  
+....  
 #  Instead of "use_tunneled_reply", change this "if (0)" to an  
         #  "if (1)".  
         #  
@@ -228,6 +266,50 @@ listen {
  `reboot` or `init 6`  
   
 ## 7.8 Join to domain controller.  
+The prerequisite to join a server in an AD domain is to put the AD server in DNS.  
+This is not possible because there are 3 MySQL, LDAP and AD instances on the freeradius server.  
+The domain by default is `ol26modk.com` manage by the dns1 server.  
+The pdns-recursor service on the dns1 server attributes the good server for every domain.  
+- `dw.learn.lan` is the SambaAd server `192.168.40.47`,  
+- `ol26modk.com`  is the dns1 server `192.168.90.41`,  
+- the other domain  is the Cloudflare `1.1.1.1`.  
+  
+From the freeradius server.  
+  
+`cat /etc/resolv.conf`  
+```  
+# Generated by NetworkManager  
+search ol26modk.com  
+nameserver 192.168.90.41  
+```  
+`nslookup dns1.ol26modk.com`  
+```  
+Server:         192.168.90.41  
+Address:        192.168.90.41#53  
+  
+Non-authoritative answer:  
+Name:   dns1.ol26modk.com  
+Address: 192.168.90.41  
+```  
+`nslookup thot.dw.learn.lan`  
+```  
+Server:         192.168.90.41  
+Address:        192.168.90.41#53  
+  
+Non-authoritative answer:  
+Name:   thot.dw.learn.lan  
+Address: 192.168.40.47  
+````  
+`nslookup cloudflare.com`  
+```  
+Server:         192.168.90.41  
+Address:        192.168.90.41#53  
+  
+Non-authoritative answer:  
+Name:   cloudflare.com  
+Address: 104.16.132.229  
+```  
+  
 ### 7.8.1 Installation.  
 `dnf install krb5-workstation samba samba-winbind-clients  samba-winbind  samba-client`  
   
@@ -256,7 +338,7 @@ Modify or add only the lines.
 ##================ Share Definitions =============  
   
 winbind use default domain = no  
-password server = dc1.dw.learn.lan 
+password server = thot.dw.learn.lan  
 realm = dw.learn.lan  
   
 [homes]  
@@ -273,7 +355,7 @@ Edit the file krb5.conf.
 Modify or add only the lines.  
 Respect capital and tiny.  
 `vi  /etc/krb5.conf`  
-```        
+```  
 [libdefaults]  
     dns_lookup_realm = false  
     ticket_lifetime = 24h  
@@ -284,13 +366,13 @@ Respect capital and tiny.
     spake_preauth_groups = edwards25519  
     dns_canonicalize_hostname = fallback  
     qualify_shortname = ""  
-    default_realm = DW.LEARN.LAN
+    default_realm = DW.LEARN.LAN  
     default_ccache_name = KEYRING:persistent:%{uid}  
   
 [realms]  
 DW.LEARN.LAN = {  
-      kdc = dc1.dw.learn.lan:88  
-      admin_server = dc1.dw.learn.lan:749  
+      kdc = thot.dw.learn.lan:88  
+      admin_server = thot.dw.learn.lan:749  
       default_domain = dw.learn.lan  
   }  
   
@@ -345,7 +427,7 @@ Edit the file hosts.
 ```  
 #127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
 127.0.0.1     localhost  
-192.168.50.41   freeradius.dw.learn.lan  freeradius.ol26modk.com freeradius
+192.168.50.41   freeradius.dw.learn.lan  freeradius.ol26modk.com freeradius  
 ```  
 ### 7.8.7 Firewall.  
 `ufw allow OUT CIFS`  
@@ -360,7 +442,7 @@ New profiles: skip
   
 To                         Action      From  
 --                         ------      ----  
-22                         ALLOW IN    192.168.20.0/29         
+22                         ALLOW IN    192.168.20.0/29  
 1812,1813/tcp (RADIUS 1812) ALLOW IN    Anywhere  
 1812,1813/udp (RADIUS 1812) ALLOW IN    Anywhere  
 2812,2813/tcp (RADIUS 2812) ALLOW IN    Anywhere  
@@ -395,46 +477,60 @@ Restart the server.
 `reboot` or `init 6`  
 ### 7.8.8 Join to domain.  
 Before you begin, please check the DNS resolution of the domain controller.  
-`nslookup dc1.dw.learn.lan`  
-`cat /etc/resolv.conf`   
-
+`nslookup thot.dw.learn.lan`  
+  
 Join freeradius in the dw.learn.lan  domain.  
-- samba ad server ( it's not Microsoft)   
-- domain : dw.learn.lan
-- user: administrator
- 
-` net join ads  -w dw.learn.lan  -U administrator`  
-
-You have an error message if you have installed bind dlz for redirection.  
-```
+- samba ad server ( it's not Microsoft)  
+- domain : dw.learn.lan  
+- user: administrator  
+  
+`net join -U administrator`  
+  
+```  
+Using short domain name -- DW.LEARN  
+Joined 'FREERADIUS' to dns domain 'dw.learn.lan'  
+```  
+If you have an error message.  
+```  
 DNS update failed: NT_STATUS_UNSUCCESSFUL  
 ```  
 My solution is manually created freeradius in the samba-ad dns.  
-`samba-tool dns add dc1 dw.learn.lan  freeradius  A 192.168.50.41  -Uadministrator`  
-
+`samba-tool dns add thot dw.learn.lan  freeradius  A 192.168.50.41  -Uadministrator`  
+  
 Now:  
-` net join ads  -w dw.learn.lan  -U administrator`  
+` net join -U administrator`  
 ```  
-Password for [DW.LEARN\administrator]:
-Using short domain name -- DW.LEARN
-Joined 'FREERADIUS' to dns domain 'dw.learn.lan'
+Password for [DW.LEARN\administrator]:  
+Using short domain name -- DW.LEARN  
+Joined 'FREERADIUS' to dns domain 'dw.learn.lan'  
 ```  
-
+  
 Winbind allows a Linux machine with installed samba to make a link between them and an active directory controller.  
 `systemctl enable --now  winbind`  
   
+From a __computer joined to the domain dw.learn.lan__.  
+Open `Active Directory Users and Computers`.  
+Search `OU Computers`.  
+You have `FREERADIUS`.  
+  
+Open `DNS`.  
+Search in `thot.dw.learn.lan` and `Forward Lookup Zones` `dw.learn.lan`.  
+You have `freeradius  Host(A) 192.168.40.41`.  
+That means everything is ok.  
+  
+  
 ## 7.9 Verification after joining the domain.  
-The first time.  
-For a reason that I do not know, the verifications that follow  
-are fully operational after some time.  
-Sometimes I restart the Freeradius server.  
-Take a 15 -minute break.  
-  
 The wbinfo program queries and returns information created and used by the winbindd.  
-Check users list.  
+Check users and groups  list.  
 `wbinfo -u`  
-The answer takes a while.  
+`wbinfo -g`  
   
+From a __computer joined to the domain dw.learn.lan__.  
+Open `Active Directory Users and Computers`.  
+Add a user.  
+Username : teacher password :Anibal2!  
+  
+From __Freeradius server__.  
 Check users.  
 Username : teacher password :Anibal2!  
 Watch out for special characters like this  "!" .  
@@ -451,9 +547,8 @@ kinit -f --> user reminder.
 klist  --> list the tickets.  
 kdestroy - -> list empty.  
   
-  
 Authenticates users using NT/LM authentication.  
-ntlm_auth --request-nt-key --domain=DW.LEARN  --username=teacher --password=Anibal2\!  
+`ntlm_auth --request-nt-key --domain=DW.LEARN  --username=teacher --password=Anibal2\!`  
 ```  
 . (0x0)  
 ```  
@@ -495,11 +590,16 @@ ca_path = /etc/pki/tls/certs
 Edit the mschap file.  
 Authorized users must belong to the freeradius group.  
 You need to know the SID of group freeradius.  
-The command on the server dc1 to find the SID of the freeradius group is:  
-`wmic group where name="freeradius" get sid`  
+From a __computer joined to the domain dw.learn.lan__.  
+Open `Active Directory Users and Computers`.  
+Add a goup `freeradius`.  
+Add member `freeradius` for `teacher user`.  
+Username : teacher password :Anibal2!  
+Open administrator `powershell`.  
+The command  to find the SID of the freeradius group is:  
+`Get-WmiObject -Query "SELECT * FROM Win32_group where name  = 'freeradius'"|foreach-object { $_.sid}`  
 ```  
-SID  
-S-1-5-21-478456708-1277852467-2979584765-1108  
+S-1-5-21-420514156-3432241956-2849451653-1107  
 ```  
 `vi /etc/freeradius-ad/mods-available/mschap`  
 ```  
@@ -513,7 +613,7 @@ require_strong = yes
 with_ntdomain_hack = yes  
   
 ## It's only one line  
- ntlm_auth = "/usr/bin/ntlm_auth --request-nt-key --allow-mschapv2 --username=%{%{Stripped-User-Name}:-%{%{User-Name}:-None}} --challenge=%{%{mschap:Challenge}:-00} --nt-response=%{%{mschap:NT-Response}:-00}  --require-membership-of='S-1-5-21-478456708-1277852467-2979584765-1108'"  
+ ntlm_auth = "/usr/bin/ntlm_auth --request-nt-key --allow-mschapv2 --username=%{%{Stripped-User-Name}:-%{%{User-Name}:-None}} --challenge=%{%{mschap:Challenge}:-00} --nt-response=%{%{mschap:NT-Response}:-00}  --require-membership-of='S-1-5-21-420514156-3432241956-2849451653-1107'"  
 ```  
   
 ## 7.11  Check if there are any other errors.  
@@ -543,15 +643,15 @@ We need a secret key shared between nas and freeradius.
   
 First change all "secret" by another password.  
 `cat /etc/freeradius-ad/clients.conf| grep secret`  
-Example: new secret  = 3bd45df3  
-`sed -i -e "s/testing123/3bd45df3/g" /etc/freeradius-ad/clients.conf`  
+Example: new secret  = 3bd45df3-3bd45df3  
+`sed -i -e "s/testing123/3bd45df3-3bd45df3/g" /etc/freeradius-ad/clients.conf`  
 Put a "#" in front of the Ipv6 configurations.  
 `vi /etc/freeradius-ad/clients.conf`  
 ```  
 # IPv6 Client  
 ##client localhost_ipv6 {  
 ##   ipv6addr  = ::1  
-##    secret = 3bd45df3  
+##    secret = 3bd45df3-3bd45df3  
 ##}  
 ```  
 Add a new "nas" at the end of the file.  
@@ -567,8 +667,8 @@ client linksys2 {
 ## 7.13 Proxy.  
 First change all "secret" by another password.  
 `cat /etc/freeradius-ad/proxy.conf| grep secret`  
-Example: new secret  = 3bd45df3  
-`sed -i -e "s/testing123/3bd45df3/g" /etc/freeradius-ad/proxy.conf`  
+Example: new secret  = 3bd45df3-3bd45df3  
+`sed -i -e "s/testing123/3bd45df3-3bd45df3/g" /etc/freeradius-ad/proxy.conf`  
   
 Replace port 1812 by 3812.  
 `vi /etc/freeradius-ad/proxy.conf`  
@@ -607,6 +707,7 @@ auth_badpass = yes
 auth_goodpass = yes  
 }  
 ```  
+Read the logs under conditions of opening a wifi session.  
 `tail -200 /var/log/freeradius-ad/radius.log`  
 ```  
 Auth: (2) Login OK: [teacher/<via Auth-Type = mschap>] (from client localhost port 3812)  
@@ -614,7 +715,7 @@ Auth: (2) Login OK: [teacher/<via Auth-Type = mschap>] (from client localhost po
   
 ## 7.15 Check user AD  connection.  
 - dc1.  
-Active Directory.    
+Active Directory.  
 User: teacher  
 Password: Anibal2!  
 Group: freeradius  
@@ -624,7 +725,7 @@ Group: freeradius
 `systemctl stop freeradius-ad`  
 `radiusd -d /etc/freeradius-ad -l /var/log/freeradius-ad/radius.log -X`  
 2-Open another terminal console.  
-`radtest -t mschap  teacher  "Anibal2!" localhost:3812 0 3bd45df3`  
+`radtest -t mschap  teacher  "Anibal2!" localhost:3812 0 3bd45df3-3bd45df3`  
 ```  
 Sent Access-Request Id 119 from 0.0.0.0:44386 to 127.0.0.1:3812 length 133  
         User-Name = "teacher"  
