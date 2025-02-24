@@ -55,7 +55,7 @@ Change Network.
 Example:  
 IP: `192.168.70.41/24`  
 Gateway: `192.168.70.254`  
-Name Server: 192.168.90.41`  
+Name Server: `192.168.90.41`  
 Search domain: `ol26modk.com`  
 `nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.70.41/24`  
 `nmcli con mod eth0 ipv4.gateway 192.168.70.254`  
