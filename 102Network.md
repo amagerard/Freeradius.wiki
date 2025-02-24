@@ -17,15 +17,10 @@ The status of selinux is permissive.
 @reboot root setenforce 0  
 ```  
 ` reboot`  
-  
-There are 4 subnets.  
-RADIUS:&nbsp;&nbsp;  `192.168.50.0/24`  
-MYSQL:&nbsp;&nbsp;  `192.168.70.0/24`  
-DNS:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.90.0/24`  
-  
-See [Daloradius synoptic](./101DaloRadius).  
-  
+ 
 ## 2.2 Network configuration.  
+See [Daloradius synoptic](./101DaloRadius).  
+
 This procedure is based on this example.  
 Ip daloradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.70.41`  
 Gateway daloradius :&nbsp;&nbsp;`192.168.70.254`  
