@@ -1,8 +1,6 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)    
-### Almalinux/FreeRadius    
-|[01 Sypnoptic](./01FreeRadius)|02 Network|[03 FreeRadius](./03FreeRadius)|[04 InstanceDefault](./04InstanceDefault)|  |    
+ [HOME](../../TemplateVM/wiki/home)  
+### RedHat/FreeRadius  
+|[01 Sypnoptic](./01FreeRadius)|02 Network|[03 FreeRadius](./03FreeRadius)|[04 InstanceDefault](./04InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
 |[05 InstanceSql](./05InstanceFreeRadiusSql)|[06 InstanceLdap](./06InstanceFreeRadiusLdap)|[07 InstanceAD](./07InstanceDreeRadiusAD)|[08 Selinux](./08Selinux)|[09 GnomeShell](./09GnomeShell)|  
 |[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|[SambaAD](./301ADserver)|  |  |  
@@ -11,6 +9,17 @@
 - VM Freeradius is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
 - A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
 - A mail server is recommended. See [Mail-Installation](../../Mail/wiki/01Network).  
+  
+```  
+february 10 ,2025.  
+This is  the RedHat version 9.5  
+OpenSSL 3.0.7-27 from live CD  Almalinux 9.4 to generate only the Certification  Authority.  
+MariaDB-server-11.6.2  
+php 8.4  
+Freeradius 3.2.7  
+It's not apache but nginx  
+  
+```  
   
 The status of selinux is 'permissive'.  
 `vi /etc/crontab`  
@@ -21,19 +30,15 @@ The 5 subnets were created by pfsense.
 AD:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `192.168.40.0/24`  
 RADIUS:&nbsp;&nbsp;  `192.168.50.0/24`  
 SRV:&nbsp;&nbsp;  `192.168.60.0/24`  
-MYSQL:&nbsp;&nbsp;  `192.168.70.0/24`    
+MYSQL:&nbsp;&nbsp;  `192.168.70.0/24`  
 DNS:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.90.0/24`  
   
 See [Synoptic Freeradius](./01FreeRadius).  
   
-If you are an apprentice, you can put all the servers in the same subnet.    
-  
-Uninstall msmtp if you are using a mail server.  
-`dnf remove msmtp`  
   
 ## 2.2 Network configuration.  
 This procedure is based on this example.  
-Ip freeradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.50.41`    
+Ip freeradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.50.41`  
 Gateway freeradius :&nbsp;&nbsp;`192.168.50.254`  
 Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
 Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41`  
@@ -62,40 +67,36 @@ This file is consulted before access to the Internet.
  networking=yes  
  HOSTNAME=freeradius.ol26modk.com  
 ```  
-`vi /etc/sysconfig/network-scripts/ifcfg-eth0`  
-Put a “#” in front of the line to deactivate the dhcp and  
-remove the “#” for the static IP.  
-```  
-# config ethernet card -------  
-NAME=eth0  
-DEVICE=eth0  
-HWADDR="00:0C:29:F7:26:15"  
-ONBOOT="yes  
-#  
-### mode dhcp ------  
-#BOOTPROTO="dhcp"  
-#  
-### mode static -------  
-BOOTPROTO="none"  
-IPADDR=192.168.50.41  
-# prefix CIDR as netmask  
-PREFIX=24  
-GATEWAY=192.168.50.254  
-#  
-###  DNS  
-DNS1=192.168.90.41  
-#DNS2=  
-DOMAIN="ol26modk.com"  
-```  
-Do not forget to change the mac address of the network card.  
+Change Network.  
+Example:  
+IP: 192.168.50.41/24  
+Gateway: 192.168.50.254  
+Name Server: 192.168.90.41  
+Search domain: `ol26modk.com`  
+`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.50.41/24`  
+`nmcli con mod eth0 ipv4.gateway 192.168.50.254`  
+`nmcli con mod eth0 ipv4.dns  192.168.90.41`  
+`nmcli con mod eth0 ipv4.dns-search  ol26modk.com`  
   
-Reset the network card.  
-`ifconfig eth0 0.0.0.0`  
-`systemctl restart NetworkManager`  
-`ifconfig`  
-    
+Read the new network configuration.  
+`more /etc/NetworkManager/system-connections/eth0.nmconnection`  
+  
+Apply the new network configuration.  
+  
+ `ifconfig eth0 0.0.0.0`  
+ `systemctl restart NetworkManager`  
+ `ifconfig eth0`  
+  
+  
 Update :  
+  
+RedHat may ask you to make a new subscription.  
+`subscription-manager register --username <username> --password <password> --auto-attach  --force`  
+  
 `dnf  update`  
+  
+Uninstall msmtp if you are using a mail server.  
+`dnf remove msmtp`  
 ## 2.3 Firewall.  
   Take over the rules of the TemplateVM firewall.  
   See [Firewall Configuration](../../TemplateVM/wiki/03Firewall).  
@@ -126,17 +127,17 @@ ports=3306/tcp
 `ufw reload`  
 ### 2.3.2 Add the rules.  
 ```  
-ufw allow 'RADIUS 1812'      
-ufw allow 'RADIUS 2812'    
-ufw allow 'RADIUS 3812'    
-ufw allow OUT 'RADIUS 1812'      
-ufw allow OUT 'RADIUS 2812'    
+ufw allow 'RADIUS 1812'  
+ufw allow 'RADIUS 2812'  
+ufw allow 'RADIUS 3812'  
+ufw allow OUT 'RADIUS 1812'  
+ufw allow OUT 'RADIUS 2812'  
 ufw allow OUT 'RADIUS 3812'  
 ufw allow OUT MYSQL  
 ufw allow OUT ldap  
 ```  
 `ufw status verbose`  
-```    
+```  
 Status: active  
 Logging: on (medium)  
 Default: deny (incoming), deny (outgoing), disabled (routed)  
@@ -151,7 +152,7 @@ To                         Action      From
 3812,3813/tcp (RADIUS 3812) ALLOW IN    Anywhere  
 3812,3813/udp (RADIUS 3812) ALLOW IN    Anywhere  
   
-80,443/tcp (WWW Full)      ALLOW OUT   Anywhere   
+80,443/tcp (WWW Full)      ALLOW OUT   Anywhere  
 25/tcp (SMTP)              ALLOW OUT   Anywhere  
 53 (DNS)                   ALLOW OUT   Anywhere  
 67,68/udp (DHCP)           ALLOW OUT   Anywhere  
@@ -167,6 +168,8 @@ To                         Action      From
 1812,1813/tcp (RADIUS 1812) ALLOW OUT   Anywhere  
 1812,1813/udp (RADIUS 1812) ALLOW OUT   Anywhere  
 2812,2813/tcp (RADIUS 2812) ALLOW OUT   Anywhere  
-2812,2813/udp (RADIUS 2812) ALLOW OUT   Anywhere   
+2812,2813/udp (RADIUS 2812) ALLOW OUT   Anywhere  
 ```  
+  
+  
   
