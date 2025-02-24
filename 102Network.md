@@ -39,7 +39,6 @@ daloradius
 ```  
 Au prompt vous aurez : `<username>@daloradius`.  
   
-This file is consulted before access to the Internet.  
 `vi /etc/hosts`  
 ```  
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
