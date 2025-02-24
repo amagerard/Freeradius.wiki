@@ -11,7 +11,7 @@
 - A dns server is required. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
 - A mail server is recommended. See [Mail-Installation](../../Mail/wiki/01Network).  
   
-The status of selinux is 'permissive'.  
+The status of selinux is permissive.  
 `vi /etc/crontab`  
 ```  
 @reboot root setenforce 0  
