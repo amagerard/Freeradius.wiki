@@ -1,25 +1,17 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/Daloradius  
-|[01 Synoptic](./101DaloRadius)|[02 Network](./102Network)|03 Daloradius|[04 Selinux](./104Selinux)|[05 Backup](./105Backup)|[06 GnomeShell](./106GnomeShell)| [7 Accounting](./107Accounting)|  
-|:---|:---|:---|:---|:---|:---|:---|    
-|[FreeRadius](./01FreeRadius)|[OpenLdap](./201OpenLdap)|[ADserver](./301ADserver)|  |  |  | 
+[HOME](../../TemplateVM/wiki/home)  
+### RedHat/Daloradius  
+|[01- Synoptic](./101DaloRadius)|[02 Network](./102Network)|03 Daloradius|[04 Selinux](./104Selinux)|  
+|:---|:---|:---|:---|  
+|[05 Backup](./105Backup)|[06 GnomeShell](./106GnomeShell)|[07 Accounting](./107Accounting)||  
+|[FreeRadius](./01FreeRadius)|[OpenLdap](./201OpenLdap)|[ADserver](./301ADserver)||  
 # 3. Daloradius.  
-## 3.1 Apache.  
-`dnf install httpd`  
-`systemctl enable --now httpd`  
-##   3.2 MariaDB.  
+##   3.1 MariaDB.  
 Mariadb update in addition to deposits.  
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
 `dnf update`  
 `dnf install  MariaDB-server`  
 `systemctl enable --now mariadb`  
-```
-It is the version MariaDB 11.0.2.  
-The mysql command is replaced by mariadb.  
-If you want to use the MySQL command, you must install MariaDB-client-compat.  
-```    
+  
  Secure mariadb.  
  `mariadb-secure-installation`  
  ```  
@@ -47,17 +39,17 @@ Reload privilege tables now? [Y/n] y
 Cleaning up...  
 All done!  
 ```  
-## 3.3 Php.  
+## 3.2 Php.  
 PHP installation from the remi repository.  
-`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.1.rpm`  
+`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.5.rpm`  
 Choose php version 8.  
 PHP module flow reset.  
 `dnf module reset php`  
-Enable PHP module stream: REMI-8.0.  
-`dnf module enable php:remi-8.0`  
-`dnf install -y php-fpm  php-mbstring php-mysqlnd php-gd php-opcache php-json php-curl php-zip php-xml php-bz2 php-intl php-gmp php-pgsql php-pear`    
+Enable PHP module stream: REMI-8.4.  
+`dnf module enable php:remi-8.4`  
+`dnf install -y php-fpm  php-mbstring php-mysqlnd php-gd php-opcache php-json php-curl php-zip php-xml php-bz2 php-intl php-gmp php-pgsql php-pear`  
 `systemctl enable --now php-fpm`  
-## 3.4 Pear.  
+## 3.3 Pear.  
 PEAR (for PHP Extension and Application Repository) is a  collection of PHP libraries.  
 `https://github.com/lirantal/daloradius`.  
   
@@ -71,16 +63,13 @@ To install them, execute at the command line:
 `pear install -a Mail_Mime`  
   
   
-## 3.5 Freeradius.  
+## 3.4 Freeradius.  
 We need to retrieve sql files from freeradius.  
-`dnf install freeradius  freeradius-msql`  
-
-Remarks.  
-Almalinux for reasons i don't know, put the freeradius-mysql package in the Devel.  
-`wget -P /tmp https://mirror.chpc.utah.edu/pub/almalinux/9/devel/x86_64/os/Packages/freeradius-mysql-xxx.x86_64.rpm`  
-`rpm -ivh /tmp/freeradius-mysql-xxx.x86_64.rpm`  
+We need to temporarily install the freeradius packages.  
+`subscription-manager repos --enable codeready-builder-for-rhel-9-x86_64-rpms`  
+`dnf install freeradius  freeradius-mysql`  
   
-## 3.6 Database.  
+## 3.5 Database.  
 Create the sqlradius  database and its administrator sqlradius.  
 Example, the sqlradius password is `D51mAB59!`.  
 `mariadb -u root -p`  
@@ -112,19 +101,239 @@ MariaDB [sqlradius]> show tables;
 | radusergroup        |  
 +---------------------+  
 ```  
-## 3.7 Remove Freeradius.  
+## 3.6 Remove Freeradius.  
 `dnf remove freeradius-mysql freeradius`  
   
-## 3.8 Daloradius.  
+## 3.7 Nginx (SSL).  
+  
+`dnf install nginx`  
+Delete IPv6 and change root.  
+`vi /etc/nginx/nginx.conf`  
+```  
+  listen 80;  
+  # listen       [::]:80;  
+  root         /var/www/html;  
+ ```  
+`systemctl enable --now   nginx`  
+`systemctl status nginx`  
+  
+Change apache group by nginx.  
+`cd /var/lib/php`  
+`chgrp -R nginx opcache`  
+`chgrp -R nginx  session`  
+`chgrp -R nginx wsdlcache`  
+  
+  
+Change user and group by nginx.  
+`vi /etc/php-fpm.d/www.conf`  
+```  
+user : nginx  
+group : nginx  
+```  
+Restart php-fpm and nginx services.  
+`systemctl restart php-fpm`  
+`systemctl restart nginx`  
+  
+Nginx custom reconfiguration.  
+  - Site configuration folder.  
+`mkdir /etc/nginx/sites-available`  
+- Folder of sites taken into account by nginx.  
+`mkdir /etc/nginx/sites-enabled`  
+  
+- Configure nginx.conf.  
+Edit nginx.conf  
+Before making a backup of your nginx.conf.  
+` cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf_backup`  
+Erase nginx.conf.  
+` > /etc/nginx/nginx.conf`  
+Edit nginx.conf.  
+`vi /etc/nginx/nginx.conf`  
+```  
+# For more information on configuration, see:  
+#   * Official English Documentation: http://nginx.org/en/docs/  
+#   * Official Russian Documentation: http://nginx.org/ru/docs/  
+  
+user nginx;  
+worker_processes auto;  
+error_log /var/log/nginx/error.log;  
+pid /run/nginx.pid;  
+  
+# Load dynamic modules. See /usr/share/doc/nginx/README.dynamic.  
+include /usr/share/nginx/modules/*.conf;  
+  
+events {  
+    worker_connections 1024;  
+}  
+  
+http {  
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '  
+                      '$status $body_bytes_sent "$http_referer" '  
+                      '"$http_user_agent" "$http_x_forwarded_for"';  
+  
+    access_log  /var/log/nginx/access.log  main;  
+  
+# -- nginx paranoia--  
+    #The values below may generate 403 errors  
+    client_body_buffer_size 1m;  
+    client_max_body_size    1m;  
+    large_client_header_buffers 4 8k;  
+  
+    # Prevent clickjacking attacks  
+    add_header X-Frame-Options "SAMEORIGIN" always;  
+  
+    # Add an HSTS header to your nginx server  
+    add_header Strict-Transport-Security "max-age=31536000; includeSubdomains; always";  
+  
+    # Cross-site scripting protection  
+    add_header X-XSS-Protection "1; mode=block";  
+  
+    # Prevention of MIME confusion-based attacks  
+    add_header X-Content-Type-Options "nosniff" always;  
+  
+    #  Hide X-Powered-By header  
+    proxy_hide_header X-Powered-By;  
+  
+    # Referrer policy  
+    add_header Referrer-Policy "origin-when-cross-origin" always;  
+  
+    #--End  nginx paranoia --  
+  
+    server_tokens      off;  
+    sendfile            on;  
+    tcp_nopush          on;  
+    tcp_nodelay         on;  
+    keepalive_timeout   65;  
+    types_hash_max_size 4096;  
+  
+    include             /etc/nginx/mime.types;  
+    default_type        application/octet-stream;  
+  
+    # Load modular configuration files from the /etc/nginx/conf.d directory.  
+    # See http://nginx.org/en/docs/ngx_core_module.html#include  
+    # for more information.  
+    include /etc/nginx/conf.d/*.conf;  
+    include /etc/nginx/sites-enabled/*;  
+}  
+```  
+`systemctl restart nginx`  
+  
+ - Certificat.  
+I need:  
+/etc/ssl/certs/daloradius.crt (to be created).  
+/etc/ssl/certs/CA.crt (already exists).  
+/etc/ssl/private/daloradius.key (to be created).  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create daloradius.key and daloradius.crt.  
+  
+__IMPORTANT__ The CA.crt and CA.key of the Daloradius server must be the __same__ as the CA.crt and CA.key of the freeradius server.  
+  
+__Very important__.  
+The driver = "RLM_SQL_MYSQL" needs to have the same CA as Freeradius and Daloradius.  
+On February 10, 2025, this driver does not work with a CA generated by OpenSSL from Redhat 9.5.  
+It is necessary to create the certificate of authority (CA) with a live CD Alamlinux 9.4.  
+And then import the CA.CRT and CA.KEY from Live CD Almalinux to freeradius and daloradius.  
+Maybe this problem will be resolved in future versions.  
+  
+  
+```  
+openssl genrsa  -out /etc/ssl/private/daloradius.key 4096  
+openssl req -new  -days 365 -key /etc/ssl/private/daloradius.key -out /etc/ssl/certs/daloradius.csr  
+openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/daloradius.crt -in /etc/ssl/certs/daloradius.csr  
+  
+chmod 400 /etc/pki/tls/private/daloradius.key  
+chmod 400 /etc/pki/tls/certs/daloradius.crt  
+```  
+Add permission nginx.  
+```  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/daloradius.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/daloradius.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
+```  
+- daloradius.conf  
+  
+Edit daloradius.conf.  
+` vi /etc/nginx/sites-available/daloradius.conf`  
+ Be careful,only the subnets `127.0.0.1  , 192.168.20.0/24 and 192.168.80.0/24` are allowed.  
+```  
+server {  
+        listen       80;  
+#        listen       [::]:80;  
+        server_name  _;  
+  
+         # redirect to https  
+         return 301 https://$host$request_uri;  
+        }  
+## Settings for a TLS enabled server.  
+#  
+server {  
+         listen       443 ssl http2;  
+#        listen       [::]:443 ssl http2;  
+         server_name  _;  
+         root         /var/www/html;  
+         index  index.php index.html;  
+#  
+         ssl_certificate "/etc/ssl/certs/daloradius.crt";  
+         ssl_certificate_key "/etc/ssl/private/daloradius.key";  
+         ssl_session_cache shared:SSL:1m;  
+         ssl_session_timeout  10m;  
+         ssl_ciphers PROFILE=SYSTEM;  
+         ssl_prefer_server_ciphers on;  
+#        # Load configuration files for the default server block.  
+         include /etc/nginx/default.d/*.conf;  
+#  
+# Be careful,only the subnets below are allowed.  
+# restrictions access  daloradius  
+        location / {  
+        try_files $uri $uri/ /index.php;  
+        allow 127.0.0.1;  
+        allow 192.168.70.41;  
+        allow 192.168.20.0/24;  
+        allow 192.168.80.0/24;  
+        deny all;  
+        }  
+  
+### Connecting NGINX to PHP FPM  
+               location ~ ^/(.+\.php)$ {  
+               try_files $uri =404;  
+               fastcgi_pass unix:/run/php-fpm/www.sock;    
+               fastcgi_index index.php;     
+               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;     
+               include /etc/nginx/fastcgi_params;  
+                }  
+  
+   # block access to files starting with.  
+             location ~ /\. {  
+             deny all; access_log off;  
+             log_not_found off;  
+              }  
+  
+        error_page 404 /404.html;  
+        location = /40x.html {  
+        }  
+#  
+        error_page 500 502 503 504 /50x.html;  
+        location = /50x.html {  
+        }  
+  
+        charset utf8;  
+ }  
+```  
+Create the link of the postfixadmin.conf file in the sites-enabled folder.  
+`ln -s /etc/nginx/sites-available/daloradius.conf /etc/nginx/sites-enabled/daloradius.conf`  
+  
+`systemctl restart nginx`  
+  
+  
+### 3.8 Daloradius.  
+This version has not been updated since 2021.  
 `wget -P /opt https://github.com/lirantal/daloradius/archive/refs/tags/1.3.tar.gz`  
   
 `tar -xvf  /opt/1.3.tar.gz -C /var/www/html --one-top-level=daloradius --strip-components 1`  
   
-`chown -R apache:apache /var/www/html/daloradius`  
+`chown -R nginx:nginx /var/www/html/daloradius`  
   
 `cp /var/www/html/daloradius/library/daloradius.conf.php.sample /var/www/html/daloradius/library/daloradius.conf.php`  
   
-`chown apache:apache /var/www/html/daloradius/library/daloradius.conf.php`  
+`chown nginx:nginx /var/www/html/daloradius/library/daloradius.conf.php`  
   
 `chmod 664 /var/www/html/daloradius/library/daloradius.conf.php`  
   
@@ -144,133 +353,20 @@ $configValues['CONFIG_DB_NAME'] = 'sqlradius';
 ```  
   
 ## 3.9 First daloradius acces.  
-`systemctl restart httpd`  
+`systemctl restart nginx`  
   
 `http://daloradius.ol26modk.com/daloradius`  
 Login : administrator  
 Password : radius  
   
-## 3.10 Apache(s).  
-### 3.10.1 Create certificates.  
-I need:  
-/etc/ssl/certs/daloradius.crt (to be created).  
-/etc/ssl/certs/CA.crt  (already exists).  
-/etc/ssl/private/daloradius.key (to be created).  
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create daloradius.key and daloradius.crt.  
-```  
-openssl genrsa  -out /etc/ssl/private/daloradius.key 4096  
-openssl req -new  -days 365 -key /etc/ssl/private/daloradius.key -out /etc/ssl/certs/daloradius.csr  
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/daloradius.crt -in /etc/ssl/certs/daloradius.csr  
-```  
-`chmod 400 /etc/ssl/certs/*`  
-`chmod 400 /etc/ssl/private/*`  
   
-### 3.10.2 SSL module for apache.  
-`dnf install mod_ssl`  
-### 3.10.3 Configure apache(s).  
-Apache custom reconfiguration.  
-  
-- Site configuration folder.  
-`mkdir /etc/httpd/sites-available`  
-- Folder of sites taken into account by apache.  
-`mkdir /etc/httpd/sites-enabled`  
-- Moved the default ssl.conf file.  
-`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available/ssl_ori.conf`  
-```  
-Be careful after update httpd.  
-Update httpd restore `/etc/httpd/conf.d/ssl.conf`.  
-mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites_available/ssl_ori.conf_new  
-```  
-- Configure httpd.conf.  
-`vi /etc/httpd/conf/httpd.conf`  
-```  
-#Add the line "Listen 443  after "Listen 80".  
-Listen 80  
-Listen 443  
-# Add at the end of the file.  
-Include /etc/httpd/sites-enabled  
-```  
-## 3.10.4 daloradius(s).  
-`vi /etc/httpd/sites-available/daloradius.conf`  
-```  
-                 ##  Virtualhost listening to port 80  
-       <VirtualHost *:80>  
-                 ## Server name to which the VHOST must answer  
-       ServerName daloradius.ol26modk.com  
-                 ## redirection to https  
-       redirect permanent  /  https://daloradius.ol26modk.com/  
-       </VirtualHost>  
-  
-       <VirtualHost *:443>  
-                 ## Server name to which the VHOST must answer  
-       ServerName daloradius.ol26modk.com  
-                 ## mail du webmaster  
-       ServerAdmin support@ol26modk.com  
-                 ## Site file root  
-       DocumentRoot /var/www/html/  
-                 ## Site launch files  
-       DirectoryIndex index.php index.htm index.html  
-  
-                  # Logs files for Apache  
-       CustomLog "/var/log/httpd/daloradius-access_log" combined  
-       ErrorLog  "/var/log/httpd/daloradius-error_log"  
-  
-                  # strongest security  
-       SSLProtocol all -SSLv2 -SSLv3  
-       SSLCipherSuite HIGH:MEDIUM:!aNULL:!MD5:!SEED:!IDEA:!RC4  
-       SSLHonorCipherOrder on  
-  
-                  # files where the certificates are  
-                  # /etc/ssl link to /etc/pki/tls/  
-       SSLCertificateFile   /etc/ssl/certs/daloradius.crt  
-       SSLCertificateKeyFile  /etc/ssl/private/daloradius.key  
-                  #SSLCertificateChainFile  
-       SSLCACertificateFile     /etc/ssl/certs/CA.crt  
-  
-                 ## Definition of rights on the file  
-       <Directory /var/www/html/daloradius>  
-                 ## Options chosen  
-       Options +FollowSymLinks -Indexes  -ExecCGI  
-                 ## The none option does not allow htaccess in a site  
-       AllowOverride   all  
-                  ## we allow everyone  
-                  # Require all granted  
-                  ## order for prohibitions, authorizations  
-       Order deny,allow  
-                 ## total prohibition  
-       Deny from all  
-                 ## authorizes everything  
-       Allow from all  
-                 ## Authorizes the Group Apache  
-                 #Allow  from group teacher  
-                 ## authorizes subnets  
-       Require ip  192.168.20.0/29 192.168.80.0/24 192.168.90.0/24 192.168.70.0/24  
-                 ## Ensure the upper file safety settings  
-       Satisfy all  
-                 ## Find of rights definitions  
-       </Directory>  
-                 ##End of the definition of VHOST  
-    </VirtualHost>  
-  
-```  
-Create the link of the daloradius.conf file in the sites-enabled folder.  
-`ln -s /etc/httpd/sites-available/daloradius.conf /etc/httpd/sites-enabled/daloradius.conf`  
-  
-`systemctl restart  httpd`  
-`systemctl status   httpd`  
-  
-`https://daloradius.ol26modk.com/daloradius`  
-Login : administrator  
-Password : radius  
-  
-## 3.11 Mysql(s).  
-### 3.11.1 Principle.  
+## 3.1O Freeradius mysql connection.  
+### 3.1O.1 Principle.  
 Mysql exchanges between freeradius and daloradius are not encrypted.  
 The user and password accounts are in clear text.  
-I didn't quite understand the procedures to encrypt mysql from my colleagues on the internet.  
-Unless I'm mistaken, it works fine with the following.  
 IMPORTANT : The Authority Certificate (CA) is the same for freeradius and daloradius.  
-## 3.11.2 Create the remote user.  
+  
+## 3.10.2 Create the remote user.  
 User admsql is the account used by freeradius (Ip 192.168.50.41) to connect to the sqlradius database hosted on the daloradius server (192.168.70.41).  
   
 `mariadb -u root -p`  
@@ -291,14 +387,14 @@ MariaDB [sqlradius]> select user,host from mysql.user;
 +-------------+---------------+  
 MariaDB [sqlradius]>exit  
 ```  
-## 3.11.3 MySQL SSL.  
+## 3.10.3 MySQL SSL.  
 Take over the certificates already created.  
 `/etc/pki/tls/certs/daloradius.crt`.  
 `/etc/pki/tls/certs/CA.crt`.  
 `/etc/pki/tls/private/daloradius.key`.  
   
-`vi /etc/mysql/my.cnf`  
-Add or modify.  
+`vi /etc/my.cnf.d/my.cnf`  
+Add these lines.  
 ```  
 [mysqld]  
 ssl-ca=/etc/pki/tls/certs/CA.crt  
@@ -306,12 +402,10 @@ ssl-cert=/etc/pki/tls/certs/daloradius.crt
 ssl-key=/etc/pki/tls/private/daloradius.key  
 ```  
 Give permissions for mysql.  
-`chmod 400 /etc/pki/tls/private/*`  
-`chmod 400 /etc/pki/tls/certs/*`  
   
-`setfacl -R -m u:mysql:r /etc/pki/tls/private/*`  
-`setfacl -R -m u:mysql:r /etc/pki/tls/certs/*`  
-  
+`setfacl  -m g:mysql:r /etc/pki/tls/private/daloradius.key`  
+`setfacl  -m g:mysql:r /etc/pki/tls/certs/daloradius.crt`  
+`setfacl  -m g:mysql:r /etc/pki/tls/certs/CA.crt`  
 `systemctl  restart mariadb `  
   
 Check.  
@@ -330,7 +424,7 @@ MariaDB [mysql]> show variables LIKE "%ssl%";
 | ssl_crl             |                                     |  
 | ssl_crlpath         |                                     |  
 | ssl_key             | /etc/pki/tls/private/daloradius.key |  
-| version_ssl_library | OpenSSL 3.0.1 14 Dec 2021           |  
+| version_ssl_library | OpenSSL 3.2.2 4 Jun 2024           |  
 +---------------------+-------------------------------------+  
 ```  
 Require ssl connection for `admsql@192.168.50.41`.  
@@ -355,30 +449,12 @@ SELECT USER,host,ssl_type FROM mysql.user;
 +-------------+---------------+----------+  
 ```  
   
-## 3.12 Test connection from freeradius server.  
+## 3.11 Test connection from freeradius server.  
+The MariaDB-client package must be installed on the freeradius server.  
+  
 [<username>@freeradius]$`mariadb -u admsql  -p -h daloradius.ol26modk.com`  
 ```  
 MariaDB [(none)]> \s  
 Current user:           admsql@freeradius.ol26modk.com  
 SSL:                    Cipher in use is TLS_AES_256_GCM_SHA384  
 ```  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
