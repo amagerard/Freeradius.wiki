@@ -1,31 +1,26 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)    
-### Almalinux/FreeRadius    
-|[01 Sypnoptic](./01FreeRadius)|[02 Network](./02Network)|03 FreeRadius|[04 InstanceDefault](./04InstanceDefault)|  |    
+[HOME](../../TemplateVM/wiki/home)  
+### RedHat/FreeRadius  
+|[01 Sypnoptic](./01FreeRadius)|[02 Network](./02Network)|03 FreeRadius|[04 InstanceDefault](./04InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
 |[05 InstanceSql](./05InstanceFreeRadiusSql)|[06 InstanceLdap](./06InstanceFreeRadiusLdap)|[07 InstanceAD](./07InstanceDreeRadiusAD)|[08 Selinux](./08Selinux)|[09 GnomeShell](./09GnomeShell)|  
 |[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|[SambaAD](./301ADserver)|  |  |  
 # FreeRadius.  
-The freeradius version is 3.2.3 (2023/03/10).  
-This version does not exist in the Almalinux repositories.  
+The freeradius version is 3.2.7 (2025/01/31).  
+This version does not exist in the RedHat repositories.  
 Installation will be from source.  
 `https://freeradius.org/releases/`  
-   
+  
 We will install several freeradius instances.  
-- 1st instance by default.  
+- 4. instance by default.  
     This instance will be used for updates.  
-- 2nd instance "freeradius-sql".  
+- 5. instance "freeradius-sql".  
    Requires daloradius server installation.  
-- 3rd instance "freeradius-ldap".  
-   Requires the Openldap server installation.    
-- 4th instance "freeradius-ad".  
+- 6. instance "freeradius-ldap".  
+   Requires the Openldap server installation.  
+- 7. instance "freeradius-ad".  
    Requires the installation of a domain controller.  
-   
-If you dont want to install the Freeradius version from sources,  
-Almalinux 9.3  has in its depots the freeradius 3.0.21  version.  
-The missing freradius packages for Almalinux 9.3 are:  
-`https://repo.almalinux.org/almalinux/9.3/AppStream/x86_64/os/Packages/`  
-
-
+  
+  
+  
+  
   
