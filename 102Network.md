@@ -22,7 +22,6 @@ There are 4 subnets.
 RADIUS:&nbsp;&nbsp;  `192.168.50.0/24`  
 MYSQL:&nbsp;&nbsp;  `192.168.70.0/24`  
 DNS:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.90.0/24`  
-SRV(Mail):`192.168.60.0/24`  
   
 See [Daloradius synoptic](./101DaloRadius).  
   
@@ -32,7 +31,7 @@ Ip daloradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Gateway daloradius :&nbsp;&nbsp;`192.168.70.254`  
 IP freeradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.50.41`  
 Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
-Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41`  
+
 Domain :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.com`  
 Servers name:  
 `daloradius.ol26modk.com`  
