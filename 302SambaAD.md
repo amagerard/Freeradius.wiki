@@ -51,9 +51,9 @@ HOSTNAME=thot.dw.learn.lan
   
 Change Network.  
 Example:  
-IP: 192.168.40.47/24  
-Gateway: 192.168.40.254  
-Name Server: 1.1.1.1  
+IP: `192.168.40.47/24`  
+Gateway: `192.168.40.254`  
+Name Server: `1.1.1.1`  
 Search domain: `dw.learn.lan`  
 `nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.40.47/24`  
 `nmcli con mod eth0 ipv4.gateway 192.168.40.254`  
