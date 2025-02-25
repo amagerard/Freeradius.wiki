@@ -9,7 +9,6 @@
 - VM Openldap is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
 - A freeradius server is required. See [Freeradius-Installation](.01Network).  
 - A dns server is required. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
-- A mail server is recommended. See [Mail-Installation](../../Mail/wiki/01Network).  
   
 The status of selinux is 'permissive'.  
 `vi /etc/crontab`  
@@ -20,8 +19,7 @@ There are 4 subnets.
 RADIUS:&nbsp;&nbsp;  `192.168.50.0/24`  
 SRV:&nbsp;&nbsp;  `192.168.60.0/24`  
 DNS:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.90.0/24`  
- SRV(Mail):`192.168.60.0/24`  
-  
+   
  See [Openldap sypnotic](./201OpenLdap).  
   
   
@@ -31,13 +29,13 @@ Ip Openldap:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n
 Gateway Openldap :&nbsp;&nbsp;`192.168.60.254`  
 IP Freeradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.50.41`  
 Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
-Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41`  
+
 Domain :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.com`  
 Servers name:  
 `openldap.ol26modk.com`  
 `freeradius.ol26modk.com`  
 `dns1.ol26modk.com`  
-`mail.ol26modk.com`  
+
   
 `vi /etc/hostname`  
 ```  
