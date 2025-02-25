@@ -376,6 +376,10 @@ But it is good to know that these scripts exist.
 ### 3.4.1  Users and groups.  
   
 `https://sleeplessbeastie.eu/2022/05/16/how-to-manage-unix-groups-and-users-in-samba-active-directory/`  
+Example:  
+group: cats  
+user: octo , bigcatop  
+domain: OCTOCAT  
   
 Create groups.  
 `samba-tool group add cats --gid-number 8000 --nis-domain OCTOCAT --description "Cats group"`  
@@ -410,7 +414,7 @@ Define password expiration.
 `samba-tool user setexpiry --noexpiry bigcatop`  
   
 Add user to group.  
-`samba-tool group addmembers cats bigcatop,toto`  
+`samba-tool group addmembers cats bigcatop,octo`  
   
 List groups.  
 `samba-tool group list`  
@@ -419,7 +423,7 @@ List group members.
 `samba-tool group listmembers cats`  
   
 Remove user from a group.  
-`samba-tool group removemembers cats bidcatop`  
+`samba-tool group removemembers cats bigcatop`  
   
 Delete group.  
 `samba-tool group delete cats`  
