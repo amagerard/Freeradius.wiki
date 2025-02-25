@@ -1,36 +1,23 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/OpenLdap  
+[HOME](../../TemplateVM/wiki/home)  
+### RedHat/OpenLdap  
 |[01 Synoptic](./201OpenLdap)|[02 Network](./202Network)|[03 Openldap](./203OpenLdap)|04 PhpLdapAdmin|  
 |:---|:---|:---|:---|  
 |[05 Selinux](./205Selinux)|[06 GnomeShell](./206GnomeShell)|[07 Troubleshoots](./207Troubleshoots)|[08 Backup](./208Backup)|  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
 # 4 Phpldapadmin.  
 ## 4.1 Prerequisite.  
-Necessary deposits.  
-`dnf repolist`  
-```  
-crb      AlmaLinux 9 - CRB  
-epel      Extra Packages for Enterprise Linux 9 - x86_64  
-epel-next Extra Packages for Enterprise Linux 9 - Next - x86_64  
-```  
-If the depot is not installed follow below.  
-`dnf config-manager --set-enabled crb`  
-`dnf install epel-release epel-next-release`  
-  
 Noticed:  
 Phpldapadmin only uses TLS to connect to OpenLDAD.  
 It will be Localhost Port 389 with certificates.  
 ## 4.2 Php.  
 PHP installation from the remi repository.  
-`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.4.rpm`  
+`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.5.rpm`  
 Choose php version 8.1.  
 Do not use a PHP version superior to 8.1.  
 PHP module flow reset.  
 `dnf module reset php`  
 Enable PHP module stream: REMI-8.1.  
-`dnf module enable php:remi-8.1`  
+`dnf module enable php:remi-8.3`  
   
 ## 4.3 phpldapadmin.  
 `dnf install phpldapadmin`  
@@ -114,13 +101,17 @@ Replace by this.
 ```  
 ### $servers->setValue('login','attr','uid');  
 ```  
-
+  
 ## 4.4 Nginx.  
 ### 4.4.1 Installation nginx.  
 `dnf install nginx `  
 ### 4.4.2 Certificats.  
 Certificates are already created.  
-See [openldap - Create certificates](./203OpenLdap) chapter 3.4.1. 
+See [openldap - Create certificates](./203OpenLdap) chapter 3.4.1.  
+  
+__IMPORTANT__ The CA.crt and CA.key of the openldap server must be the __same__ as the CA.crt and CA.key of the freeradius server.  
+  
+  
 ```  
 /etc/ssl/certs/openldap.crt  
 /etc/ssl/private/openldap.key  
@@ -130,8 +121,22 @@ Give permissions for nginx.
 ```  
 setfacl  -m u:nginx:r  /etc/pki/tls/private/openldap.key  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/openldap.crt  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt 
-```   
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
+```  
+  
+Change apache group by nginx.  
+`cd /var/lib/php`  
+`chgrp -R nginx opcache`  
+`chgrp -R nginx  session`  
+`chgrp -R nginx wsdlcache`  
+  
+  
+Change user and group by nginx.  
+`vi /etc/php-fpm.d/www.conf`  
+```  
+user : nginx  
+group : nginx  
+```  
 ### 4.4.3 Configure nginx.  
   
 Nginx custom reconfiguration.  
@@ -139,7 +144,7 @@ Nginx custom reconfiguration.
 `mkdir /etc/nginx/sites-available`  
 - Folder of sites taken into account by nginx.  
 `mkdir /etc/nginx/sites-enabled`  
-
+  
 - Configure nginx.conf.  
 Edit nginx.conf  
 Before making a backup of your nginx.conf.  
@@ -174,11 +179,11 @@ http {
   
 # -- nginx paranoia--  
   
-    client_body_buffer_size 1k;  
-    # if you have 413 -Request Entity Too Large
-    # change the client_max_body_size value to larger
-    client_max_body_size    5k;  
-    large_client_header_buffers 2 1k;  
+    client_body_buffer_size 1m;  
+    # if you have 413 -Request Entity Too Large  
+    # change the client_max_body_size value to larger  
+    client_max_body_size    1m;  
+    large_client_header_buffers 4 8k;  
   
   
     # Prevent clickjacking attacks  
@@ -220,7 +225,7 @@ http {
 ```  
 Edit phpldapadmin.conf.  
 ` vi /etc/nginx/sites-available/phpldapadmin.conf`  
- Be careful,only the subnets `127.0.0.1  , 192.168.20.0/24 and 192.168.80.0/24` are allowed.   
+ Be careful,only the subnets `127.0.0.1  , 192.168.20.0/24 and 192.168.80.0/24` are allowed.  
 ```  
  server {  
         listen       80;  
@@ -236,40 +241,41 @@ server {
          listen       443 ssl http2;  
 #        listen       [::]:443 ssl http2;  
          server_name  _;  
-         
-         location /phpldapadmin {
-        alias /usr/share/phpldapadmin/htdocs;    
+  
+         location /phpldapadmin {  
+        alias /usr/share/phpldapadmin/htdocs;  
          index  index.php index.html;  
-       
+  
        # Be careful,only the subnets below are allowed.  
        # restrictions access  postfixadmin  
         location ~ ^/phpldapadmin/(.+\.php)$ {  
         try_files $uri =404;  
-        root /usr/share/;
-         if ($request_filename !~* htdocs) {
-         rewrite ^/phpldapadmin(/.*)?$ /phpldapadmin/htdocs$1;
-            }
-        fastcgi_pass unix:/run/php-fpm/www.sock;
-        fastcgi_index index.php;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        include /etc/nginx/fastcgi_params;
+        root /usr/share/;  
+         if ($request_filename !~* htdocs) {  
+         rewrite ^/phpldapadmin(/.*)?$ /phpldapadmin/htdocs$1;  
+            }  
+        fastcgi_pass unix:/run/php-fpm/www.sock;  
+        fastcgi_index index.php;  
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;  
+        include /etc/nginx/fastcgi_params;  
         allow 127.0.0.1;  
+        allow 192.168.60.70;  
         allow 192.168.20.0/24;  
-        allow 192.168.80.0/24;
+        allow 192.168.80.0/24;  
         deny all;  
         }  
-        } 
-         ssl_certificate "/etc/ssl/certs/openldap.crt";
-         ssl_certificate_key "/etc/ssl/private/openldap.key";
-         ssl_session_cache shared:SSL:1m;
-         ssl_session_timeout  10m;
-         ssl_ciphers PROFILE=SYSTEM;
-         ssl_prefer_server_ciphers on;
-
+        }  
+         ssl_certificate "/etc/ssl/certs/openldap.crt";  
+         ssl_certificate_key "/etc/ssl/private/openldap.key";  
+         ssl_session_cache shared:SSL:1m;  
+         ssl_session_timeout  10m;  
+         ssl_ciphers PROFILE=SYSTEM;  
+         ssl_prefer_server_ciphers on;  
+  
 #        # Load configuration files for the default server block.  
-         include /etc/nginx/default.d/*.conf;
-
-
+         include /etc/nginx/default.d/*.conf;  
+  
+  
           # block access to files starting with.  
            location ~ /\. {  
             deny all; access_log off;  
@@ -289,22 +295,11 @@ server {
 ```  
 Create the link of the phpldapadmin.conf file in the sites-enabled folder.  
 `ln -s /etc/nginx/sites-available/phpldapadmin.conf /etc/nginx/sites-enabled/phpldapadmin.conf`  
-
-### 4.4.4  Give permissions nginx for php-fpm. 
-`vi /etc/php-fpm.d/www.conf`  
-```  
-user : nginx
-group : nginx
-```  
-`cd /var/lib/php`  
-Change apache group by nginx .  
-`chgrp -R nginx opcache`  
-`chgrp -R nginx  session`  
-`chgrp -R nginx wsdlcache`  
-
+  
+### 4.4.4  Give permissions nginx for php-fpm.  
 `cd /etc/phpldapadmin/`  
 `chgrp nginx config.php`  
-
+  
 Edit file /etc/php.ini.  
 Change memory_limit to 512M.  
 `vi /etc/php.ini`  
@@ -324,8 +319,3 @@ memory_limit = 512M
 login : cn=Manager,dc=ol26modk.com,dc=com  
 password : X2m56AB50!  
 ```  
-
-
-  
-  
-  
