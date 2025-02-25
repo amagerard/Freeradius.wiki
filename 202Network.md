@@ -15,7 +15,7 @@ The status of selinux is 'permissive'.
 ```  
 @reboot root setenforce 0  
 ```  
-There are 4 subnets.  
+There are 3 subnets.  
 RADIUS:&nbsp;&nbsp;  `192.168.50.0/24`  
 SRV:&nbsp;&nbsp;  `192.168.60.0/24`  
 DNS:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.90.0/24`  
