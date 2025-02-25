@@ -1,10 +1,10 @@
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/SambaAd  
+[HOME](../../TemplateVM/wiki/home)  
+### RedHat/SambaAd  
   
-|[01-  Synoptic](./301ADserver)|[02-  ActiveDirectory](./302ActiveDirectory)|02- Samba-AD|[4-  PdnsRecursor](./304PdnsRecursor)|  
+|[01-  Synoptic](./301ADserver)|02- SambaAD|[03- PdnsRecursor](./303PdnsRecursor)|[04- Settings](./304Settings)|  
 |:---|:---|:---|:---|  
-|[5- Maintenance](./305Maintenance)|[6- Selinux](./306Selinux)| | |  
-|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)|  |  
+|[05- Maintenance](./305Maintenance)|[06- Selinux](./306Selinux)|[07- GnomeShell](./307Gnomeshell) | |  
+|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|  |  
   
   
   
@@ -19,6 +19,12 @@ Selinux must be and will always be  "permissive".
 ```  
 @reboot root setenforce 0  
 ```  
+  
+__Important__.  
+You need a Windows 11 Pro computer to administer SambaAD.  
+This computer must be integrated into the domain.  
+  
+  
 For this example.  
 Name AD server: `thot.dw.learn.lan`  
 Ip AD server: `192.168.40.47/24`  
@@ -43,36 +49,40 @@ networking=yes
 HOSTNAME=thot.dw.learn.lan  
 ```  
   
-## 2.3 Ethernet Card.  
+Change Network.  
+Example:  
+IP: 192.168.40.47/24  
+Gateway: 192.168.40.254  
+Name Server: 1.1.1.1  
+Search domain: `dw.learn.lan`  
+`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.40.47/24`  
+`nmcli con mod eth0 ipv4.gateway 192.168.40.254`  
+`nmcli con mod eth0 ipv4.dns  1.1.1.1`  
+`nmcli con mod eth0 ipv4.dns-search  dw.learn.lan`  
   
-`vi /etc/sysconfig/network-scripts/ifcfg-eth0`  
-```  
-## config ethernet card  
-NAME=eth0  
-DEVICE=eth0  
-HWADDR="00:50:56:39:11:E0"  # Mettre votre Addr Mac  
-ONBOOT="yes"  
-#  
-### mode dhcp ###  
-#BOOTPROTO="dhcp"  
-#  
-### mode static ###  
-BOOTPROTO="none"  
-IPADDR=192.168.40.47  
-#Prefix = cidr as netmask  
-PREFIX=24  
-GATEWAY=192.168.40.254  
-#  
-###  DNS ###  
-DNS1=1.1.1.1  
-#DNS2=8.8.8.8  
-DOMAIN="dw.learn.lan"  
-```  
+Read the new network configuration.  
+`more /etc/NetworkManager/system-connections/eth0.nmconnection`  
+  
+Apply the new network configuration.  
+  
+ `ifconfig eth0 0.0.0.0`  
+ `systemctl restart NetworkManager`  
+ `ifconfig eth0`  
+  
+Update.  
+  
+RedHat may ask you to make a new subscription.  
+`subscription-manager register --username <username> --password <password> --auto-attach  --force`  
+  
+`dnf  update`  
+  
+Uninstall rmstp (if installed).  
+`dnf remove msmtp`  
   
 Restart.  
 `reboot`  
   
-## 2.4 Firewall.  
+## 2.3 Firewall.  
 Add rules for firewall.  
 `vi /etc/ufw/applications.d/ufw-custom`  
 ```  
@@ -86,7 +96,7 @@ ports=88,135,389,445,464,636,3268,3269,50000:51000,49152:65535/tcp|88,389,464/ud
 `ufw allow IN SRVADS`  
 `ufw allow OUT SRVADS`  
   
-## 2.5 Others.  
+## 2.4 Others.  
 Disable Avahi-Daemon (mDNS / Hello protocol).  
 `systemctl stop avahi-daemon.service avahi-daemon.socket`  
 `systemctl disable avahi-daemon.service avahi-daemon.socket`  
@@ -100,17 +110,16 @@ Check the useful packages to install.
 ` dnf install   epel-release  wget sudo screen nmap telnet tcpdump rsync net-tools bind-utils htop `  
   
 # 3. Samba-AD  Install.  
-Updating from 4.19 to 4.20 does not work with tis-sysvolsync (may 26, 2024).  
-You will not be able to synchronize Sysvol between the 2 controllers. 
-I think it is possible with modifications but I will not give you the procedure.  
-That will be for later.  
-
+  
 ## 3.1 Repository.  
 The installation made by `samba.tranquil.it`.  
-It's version 4.20 July 27, 2024.  
+It's version 4.21 February 16, 2025.  
+`https://samba.tranquil.it/redhat9/`  
+The documentation is on the site.  
 `https://samba.tranquil.it/doc/en/samba_config_server/redhat8/server_install_samba_redhat.html`  
   
-`wget -O /etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9 https://samba.tranquil.it/RPM-GPG-KEY-TISSAMBA-9`  
+ Retrieve the RPM signature key and configure a YUM repository (sic):  
+ `wget -O /etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9 https://samba.tranquil.it/RPM-GPG-KEY-TISSAMBA-9`  
 ` rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9`  
   
 Edit tissamba.repo.  
@@ -119,15 +128,13 @@ Add these lines.
 ```  
 [tis-samba]  
 name=tis-samba  
-baseurl=https://samba.tranquil.it/redhat9/samba-4.20/  
+baseurl=https://samba.tranquil.it/redhat9/samba-4.21/  
 gpgcheck=1  
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9  
 ```  
-`dnf update`  
+`dnf update --allowerasing`  
   
 ## 3.2 Installation of Samba Ad.  
-The samba-gpupdate package disappeared with version 4.20.  
-It is only at samba.tranquil.it.  
   
 `dnf install samba samba-dc samba-winbind samba-winbind-clients krb5-workstation ldb-tools bind chrony bind-utils samba-client `  
   
@@ -161,9 +168,9 @@ Change "files windind" for theses lines.
  passwd:     files  winbind  
  shadow:     files  winbind  
  group:      files  winbind  
- ``` 
-
-
+ ```  
+  
+  
 ### 3.1.3 Settings Samba.  
   
 Make a backup of samba  
@@ -186,22 +193,21 @@ It must point to a valid DNS server.
 Example `dns forwarder = 1.1.1.1 `  
   
 Change DNS resolution for the local machine.  
-`cd /etc/sysconfig/network-scripts`  
-Edit Network interface.  
-`vi ifcfg-eth0`  
-```  
-###  DNS ###  
-DNS1=127.0.0.1  
-DOMAIN="dw.learn.lan"  
-```  
-Restart Network service.  
-`systemctl restart NetworkManager`  
+`nmcli con mod eth0 ipv4.dns  127.0.0.1`  
+`nmcli con mod eth0 ipv4.dns-search  dw.learn.lan`  
+  
+Read the new network configuration.  
+`more /etc/NetworkManager/system-connections/eth0.nmconnection`  
+  
+Apply the new network configuration.  
+  `systemctl restart NetworkManager`  
+  `cat /etc/resolv.conf`  
   
 The Samba Domain Creation Script creates a `/var/lib/samba/private/krb5.conf` useless file.  
 It must be deleted and replaced by a symbolic link to the /etc/krb5.conf file.  
 `rm -f /var/lib/samba/private/krb5.conf`  
 `ln -s /etc/krb5.conf /var/lib/samba/private/krb5.conf`  
- 
+  
 Enable Samba so that it starts automatically at the next reboot.  
 `systemctl enable --now samba`  
   
@@ -252,7 +258,7 @@ DW.LEARN\krbtgt
 `kdestroy`  to empty klist.  
 `klist`  
   
-Be careful the account is administrator and not admininistrateur.  
+Be careful the account is administrator.  
   
 ## 3.2  Chrony.  
 `vi /etc/chrony.conf`  
@@ -269,10 +275,21 @@ Add these line
 cmdport 0  
 ```  
 Add subnet authorization.  
+In this example the authorized subnets are:  
+`192.168.80.0/24`  
+`192.168.60.0/24`  
+`192.168.40.0/24`  
+`192.168.90.0/24`  
+  
 `vi /etc/chrony.conf`  
 ```  
 #authorization  
-allow <your subnet>/24  
+allow 192.168.80.0/24  
+allow 192.168.60.0/24  
+allow 192.168.40.0/24  
+allow 192.168.49.0/24  
+#listen only host  
+allow 127.0.0.0/8  
 ```  
 `chown root:chrony /var/lib/samba/ntp_signd/`  
 `chmod 750 /var/lib/samba/ntp_signd/`  
@@ -282,7 +299,18 @@ Add rule ntp and dns on firewall.
 `ufw allow IN dns`  
   
   
-From a computer attached to the domain dw.learn.lan.  
+From a __computer joined to the domain dw.learn.lan__.  
+  
+__Information__ (Microsoft):  
+To join a computer to a domain :  
+    - On the Desktop, click the Start button, type Control Panel, and then press ENTER.  
+    -  Navigate to System and Security, and then click System.  
+    - Under Computer name, domain, and workgroup settings, click Change settings.  
+    - Under the Computer Name tab, click Change.  
+    - Under Member of, click Domain, type the name of the domain that you wish this computer to join, and then click OK.  
+    - Click OK in the Computer Name/Domain Changes dialog box, and then restart the computer.  
+  
+  
 On the Windows Administrator computer.  
 Open administrator console.  
 ```  
@@ -293,7 +321,7 @@ w32tm /resync /nowait
 All is OK.  
   
 Find the bug about  NTP  on Windows .  
-From a computer attached to the domain dw.learn.lan.  
+From a __computer joined to the domain dw.learn.lan__.  
 On the Windows Administrator computer.  
 Open regedit .  
 ```  
@@ -303,7 +331,7 @@ Open regedit .
 "FileLogEntries"="0-300"  (REG_SZ --> string)  
 ```  
 Operation in NTP mode named.  
-From a computer attached to the domain dw.learn.lan.  
+From a __computer joined to the domain dw.learn.lan__.  
 On the Windows Administrator computer.  
 Open regedit.  
 ```  
@@ -314,7 +342,7 @@ Open regedit.
 ```  
   
 Stop and start time service.  
-From a computer attached to the domain dw.learn.lan.  
+From a __computer joined to the domain dw.learn.lan__.  
 On the Windows Administrator computer.  
 Open administrator console.  
 `net stop w32time`  
@@ -324,7 +352,7 @@ Check synchronization.
 `w32tm /monitor`  
   
 ## 3.3 Install RSAT  
-From a computer attached to the domain dw.learn.lan.  
+From a __computer joined to the domain dw.learn.lan__.  
 Open session with administrator.  
 Go to settings.  
 ```   
@@ -334,10 +362,16 @@ Apps  or System
          RSAT: Active Directory Domain Services and Lightweight Directory Services Tools.  
          RSAT: Group Policy Management Tools.  
          RSAT: DNS Server tools.  
+  
 ```  
+The RSAT install is very long. Maybe more than an hour.  
 After install go to "All apps" and "Windows Tools" (Windows 11).  
-
+  
 ## 3.4 Samba-tool.  
+Samba-tool from Server SambaAd are scripts to create users and groups and other utilities.  
+It is not very easy to manage users and groups.  
+I recommend using RSAT from a Windows administrator account to create users and groups.  
+But it is good to know that these scripts exist.  
   
 ### 3.4.1  Users and groups.  
   
@@ -399,6 +433,8 @@ Change user password.
   
   
 ### 3.4.2 DCs.  
+Samba-tool is the only way to manage a secondary SambaAd server.  
+A prerequisite on Microsoft's AD server training is recommended.  
   
 View FSMO role owners.  
 `samba-tool fsmo show`  
@@ -414,14 +450,3 @@ Removing a domain controller.
 The execution must be done on the domain controller that is removed from the domain  
 with a local account (not from the domain).  
 `samba-tool domain demote -U administrator`  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
