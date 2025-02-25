@@ -66,5 +66,7 @@ The tar --acls command keeps the ACLS if the restore is on the server
 but does not keep the ACLS if the restore is on another server.  
   
 The tar --acls command keeps the ACLS for another server  if  the server is stopped .  
-You have to start and save from a live DVD. Example Almalinux Live KDE DVD.  
-  
+You must start the server from a Live CD Almalinux.  
+Then mount the server partitions and use the Tar --acl command for backups.  
+
+
