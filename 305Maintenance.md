@@ -67,6 +67,6 @@ but does not keep the ACLS if the restore is on another server.
   
 The tar --acls command keeps the ACLS for another server  if  the server is stopped .  
 You must start the server from a Live CD Almalinux.  
-Then mount the server partitions and use the tar --acl command for backups.  
+Then mount the server partitions and use the tar --acls command for backups.  
 
 
