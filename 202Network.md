@@ -17,6 +17,7 @@ The status of selinux is 'permissive'.
 ```  
 ## 2.2 Network configuration.  
 See [Openldap sypnotic](./201OpenLdap).  
+
 This procedure is based on this example.  
 Ip Openldap:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.60.70`  
 Gateway Openldap :&nbsp;&nbsp;`192.168.60.254`  
