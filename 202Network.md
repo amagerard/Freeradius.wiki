@@ -1,7 +1,5 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/OpenLdap  
+[HOME](../../TemplateVM/wiki/home)  
+### RedHat/OpenLdap  
 |[01 Synoptic](./201OpenLdap)|02 Network|[03 Openldap](./203OpenLdap)|[04 PhpLdapAdmin](./204PhpLdapAdmin)|  
 |:---|:---|:---|:---|  
 |[05 Selinux](./205Selinux)|[06 GnomeShell](./206GnomeShell)|[07 Troubleshoots](./207Troubleshoots)|[08 Backup](./208Backup)|  
@@ -18,20 +16,14 @@ The status of selinux is 'permissive'.
 ```  
 @reboot root setenforce 0  
 ```  
-The 5 subnets were created by pfsense.  
-AD:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `192.168.40.0/24`  
+There are 4 subnets.  
 RADIUS:&nbsp;&nbsp;  `192.168.50.0/24`  
 SRV:&nbsp;&nbsp;  `192.168.60.0/24`  
-MYSQL:&nbsp;&nbsp;  `192.168.70.0/24`  
 DNS:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.90.0/24`  
+ SRV(Mail):`192.168.60.0/24`  
   
  See [Openldap sypnotic](./201OpenLdap).  
   
-  
-If you are an apprentice, you can put all the servers in the same subnet.  
-  
-Uninstall msmtp if you are using a mail server.  
-`dnf remove msmtp`  
   
 ## 2.2 Network configuration.  
 This procedure is based on this example.  
@@ -66,40 +58,36 @@ This file is consulted before access to the Internet.
  networking=yes  
  HOSTNAME=openldap.ol26modk.com  
 ```  
-`vi /etc/sysconfig/network-scripts/ifcfg-eth0`  
-Put a “#” in front of the line to deactivate the dhcp and  
-remove the “#” for the static IP.  
-```  
-# config ethernet card -------  
-NAME=eth0  
-DEVICE=eth0  
-HWADDR="00:0C:29:F7:26:15"  
-ONBOOT="yes  
-#  
-### mode dhcp ------  
-#BOOTPROTO="dhcp"  
-#  
-### mode static -------  
-BOOTPROTO="none"  
-IPADDR=192.168.60.70  
-# prefix CIDR as netmask  
-PREFIX=24  
-GATEWAY=192.168.60.254  
-#  
-###  DNS  
-DNS1=192.168.90.41  
-#DNS2=  
-DOMAIN="ol26modk.com"  
-```  
-Do not forget to change the mac address of the network card.  
+Change Network.  
+Example:  
+IP: 192.168.60.70/24  
+Gateway: 192.168.60.254  
+Name Server: 192.168.90.41  
+Search domain: `ol26modk.com`  
+`nmcli con mod eth0 ipv4.method "manual"  ipv4.addresses 192.168.60.70/24`  
+`nmcli con mod eth0 ipv4.gateway 192.168.60.254`  
+`nmcli con mod eth0 ipv4.dns  192.168.90.41`  
+`nmcli con mod eth0 ipv4.dns-search  ol26modk.com`  
   
-Reset the network card.  
-`ifconfig eth0 0.0.0.0`  
-`systemctl restart NetworkManager`  
-`ifconfig`  
+Read the new network configuration.  
+`more /etc/NetworkManager/system-connections/eth0.nmconnection`  
+  
+Apply the new network configuration.  
+  
+ `ifconfig eth0 0.0.0.0`  
+ `systemctl restart NetworkManager`  
+ `ifconfig eth0`  
   
 Update :  
+  
+RedHat may ask you to make a new subscription.  
+`subscription-manager register --username <username> --password <password> --auto-attach  --force`  
+  
 `dnf  update`  
+  
+Uninstall msmtp if you are using a mail server.  
+`dnf remove msmtp`  
+  
 ## 2.3 Firewall.  
   Take over the rules of the TemplateVM firewall.  
   See [Firewall Configuration](../../TemplateVM/wiki/03Firewall).  
@@ -131,4 +119,5 @@ To                         Action      From
 993/tcp (IMAP SSL)         ALLOW OUT   Anywhere  
 143/tcp (IMAP TLS)         ALLOW OUT   Anywhere  
 ```  
+  
   
