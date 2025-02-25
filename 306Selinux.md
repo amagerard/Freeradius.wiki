@@ -1,66 +1,60 @@
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/SambaAd  
+[HOME](../../TemplateVM/wiki/home)  
+### RedHat/SambaAd  
   
-|[01-  Synoptic](./301ADserver)|[02-  ActiveDirectory](./302ActiveDirectory)|[02- Samba-AD](./302SambaAD)|[4-  PdnsRecursor](./304PdnsRecursor)|  
+|[01-  Synoptic](./301ADserver)|[02- SambaAD](./302SambaAD)|[03- PdnsRecursor](./303PdnsRecursor)|[04- Settings](./304Settings)|  
 |:---|:---|:---|:---|  
-|[5- Maintenance](./305Maintenance)|6- Selinux| | |  
-|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)|  |  
+|[05- Maintenance](./305Maintenance)|06- Selinux|[07- GnomeShell](./307Gnomeshell) | |  
+|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|  |  
   
   
+|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
+# 6. Selinux.  
+  
+See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
+  
+On a Server SambaAd Selinux is permissive.  
+  
+As the selinux  errors are only displayed in permissive mode,  
+you can delete them.  
   
   
+|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
   
-# 6. SELINUX.  
+See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
   
-## 6.1 Disable selinux.  
+## 6.1 Selinux permissive.  
+Check that setroubleshoot is present.  
+`rpm -qa| grep setroubleshoot`  
+`rpm -qa| grep setools-console`  
+If not present, it will have to be installed.  
+`dnf install setroubleshoot setools-console`  
   
-  
-“Permissive” temporary deactivation  `setenforce 0`.  
-Temporary "enforcing” activation`setenforce 1` .  
-View status : `getenforce` ou   `sestatus`  
-  
-  
-I advise against permanently disabling selinux.  
-`more  /etc/selinux/config`  
-`SELINUX=disabled`  
-Always `SELINUX=enforcing` (**IMPORTANT**).  
+ selinux is permissive.  
+`getenforce`  
 ```  
-The passage in Selinux = Enforcing after a long period with the status Selinux = Disabled "could crash"   
-at start -up the session openings of your machine.  
+Permissive  
 ```  
-I offer you this solution.  
-Selinux stay  "enforcing" but "permissive" on startup.  
+Stop services.  
+`systemctl stop samba`  
+`systemctl stop fail2ban`  
   
-`vi /etc/crontab`  
-```  
-# add to the end  
-# passage selinux permissive  
-reboot root setenforce 0  
-```  
+ ## 6.2 Troubleshooting alerts.  
   
-## 6.2 Selinux permissive.  
-I remind you that selinux status permissive displays errors without stopping services.  
+Open a console as root.  
+`journalctl -f`  
+or  
+`journalctl -t setroubleshoot`  
+or  
+`journalctl | grep ausearch`  
   
-I have completed and validated all my installations.  
-All services are active and no error detected.  
-Before checking the errors of selinux, I stop all services and also on startup.  
-`systemctl stop <service>`  
-`systemctl disable <service>`  
   
-Check the presence of setroubleshoot which will warn you of selinux errors and will offer you one or more solutions.  
-`rpm -qa | grep setroubleshoot`  
-`dnf install setroubleshoot`  
-Restart the server.  
-`reboot`  
+Open another console as root.  
   
-After startup, open 2 linux terminals as root.  
-1 linux terminal with the visualization of the logs : `journalctl -f`  
-1 linux terminal to restart the services.  
-Restart a service.  
-`systemctl enable --now <service>`  
+## 6.3 Troubleshooting alerts.  
+The log shows selinux errors and offers solution(s).  
+`systemctl start  <service>`  
 `systemctl status <service>`  
-View messages from `journalctl -f` and apply solutions to correct errors.  
-Repeat with the next service.  
+  
 Example:  
 ```  
 When you should report this as a bug.  
@@ -84,25 +78,45 @@ semodule -i my-phpfpm.pp
 Type the answer.  
 `semodule -i my-phpfpm.pp`  
   
-## 6.3 Selinux enforcing.  
+Restart the service as many times until you no longer have selinux alert messages.  
   
-Exceptionally Selinux will remain `permissive`  with Samba AD.  
   
-Switching to selinux "permissive"  
+After fixing all selinux alerts.  
+Check services.  
+  
+```  
+`systemctl start samba`  
+`systemctl status samba`  
+`systemctl start fail2ban`  
+`systemctl status fail2ban`  
+```  
+  
+But this is not enough.  
+Selinux blocks access to rsat  applications.  
+You must redo exactly all operations on the rsat applications  and check for selinux errors in the log.  
+  
+  
+## 6.4  Selinux enforcing.  
+  
+__It is not recommended with SambaAD__.  
+  
+If you managed to delete all the selinux messages, I say congratulations.  
+  
+Switching to selinux "enforcing".  
 `vi /etc/crontab`  
-  
 ```  
-# passage selinux permissive  
-@reboot root setenforce 0  
+# enable selinux enforcing  
+#@reboot root setenforce 0  
 ```  
-`reboot`  
+restart your server.  
+`reboot` ou `init 6`  
+  
+## 6.5 Selinux garbage files.  
+Selinux creates files that start with `my-<..> .pp`.  
+I didn't find the reason why and whose fault it is.  
+I delete all these files.  
+`cd /`  
+`find . -name my-"*".pp -exec rm {} \;`  
   
   
-## 6.4 Crash session  "enforcing".  
-If this happens to you, from an almalinux live cd, modify the file.  
-`vi /ect/selinux/config`  
-`SELINUX=disable`, without the "d" at the end.  
-Add .autorelabel.  
-`touch /.autorelabel`  
-The error on startup will force selinux to repair.  
-and you will have access to the administration of your machine.  
+  
