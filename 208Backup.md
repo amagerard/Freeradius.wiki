@@ -1,8 +1,6 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)   
-### Almalinux/OpenLdap  
-|[01 Synoptic](./201OpenLdap)|[02 Network](./202Network)|[03 Openldap](./203OpenLdap)|[04 PhpLdapAdmin](./204PhpLdapAdmin)|    
+[HOME](../../TemplateVM/wiki/home)  
+### RedHat/OpenLdap  
+|[01 Synoptic](./201OpenLdap)|[02 Network](./202Network)|[03 Openldap](./203OpenLdap)|[04 PhpLdapAdmin](./204PhpLdapAdmin)|  
 |:---|:---|:---|:---|  
 |[05 Selinux](./205Selinux)|[06 GnomeShell](./206GnomeShell)|[07 Troubleshoots](./207Troubleshoots)|08 Backup|  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)|  |  
@@ -35,10 +33,10 @@ Stop the slapd service.
 `systemctl stop slapd`  
   
 `cd /etc`  
-`tar -cvzf /root/backup/openldap.tar  openldap`  
+`tar --acls -cvzf /root/backup/openldap.tar  openldap`  
   
 `cd /var/lib`  
-`tar -cvzf /root/backup/ldap.tar ldap`  
+`tar --acls -cvzf /root/backup/ldap.tar ldap`  
   
 The packages to be preserved.  
 `dnf  install yum-utils`  
@@ -51,7 +49,7 @@ I sincerely I have not tested a restoration.
 ```  
 systemctl stop slapd  
 slapcat -n 0 > /root/backup/config.ldif  
-slapcat -n 2 > /root/backup/users.ldif   
+slapcat -n 2 > /root/backup/users.ldif  
 systemctl start  slapd  
 ```  
 The first use of the SLAPCAT utility makes it possible to save the "database" to index 0,  
