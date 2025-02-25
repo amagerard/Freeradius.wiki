@@ -1,15 +1,15 @@
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/SambaAd  
+[HOME](../../TemplateVM/wiki/home)  
+### RedHat/SambaAd  
   
-|01-  Synoptic|[02-  ActiveDirectory](./302ActiveDirectory)|[02- Samba-AD](./302SambaAD)|[4-  PdnsRecursor](./304PdnsRecursor)|  
+|01-  Synoptic|[02- SambaAD](./302SambaAD)|[03- PdnsRecursor](./303PdnsRecursor)|[04- Settings](./304Settings)|  
 |:---|:---|:---|:---|  
-|[5- Maintenance](./305Maintenance)|[6- Selinux](./306Selinuxl)| | |  
-|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)|  |  
+|[05- Maintenance](./305Maintenance)|[06- Selinux](./306Selinuxl)|[07- GnomeShell](./307Gnomeshell) | |  
+|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|  |  
 # 1 Sypnotic.  
   
 ```  
 |  
-                                       | ---- SRVAD  ----[Dc1]--------- 192.168.40.41/24  ---- dc1.dw.learn.lan  
+                                       | ---- SRVAD  ----[Thot]-------- 192.168.40.47/24  ---- thot.dw.learn.lan  
          |------|          |-------|   | ---- MYSQL  ---- Daloradius -- 192.168.70.41/24  ---- daloradius.ol26modk.com  
  --Wan-- |Router| ---LAN---|Pfsense|---| ---- RADIUS ---- Freeradius -- 192.168.50.41/24  ---- freeradius.ol26modk.com  
          |------|     |    |-------|   | ---- USERS|----- Station1  --  192.168.80.1/24   ---- station1.ol26modk.com  
@@ -26,8 +26,8 @@
                  Linksys DD-WRT        |  
                                        | ----  DNS  ----- Dns1 -------- 192.168.90.41/24  ---- dns1.ol26modk.com  
                                                                                       Redirect to ol26modk.com port 8669 to localhost  
-                                                                                      Redirect to dw.learn.lan  port 53 to dc1  
+                                                                                      Redirect to dw.learn.lan  port 53 to thot  
                                                                                       Redirect default port 53  to 1.1.1.1  
                              |----------------------------- Hypervisor ----------------------------------------------------|  
-  
+ Update February 23, 2025  
 ```  
