@@ -15,7 +15,7 @@ We will install several freeradius instances.
     This instance will be used for updates.  
 - `5`. instance "freeradius-sql".  
    Requires daloradius server installation.  
--`6`. instance "freeradius-ldap".  
+- `6`. instance "freeradius-ldap".  
    Requires the Openldap server installation.  
 - `7`. instance "freeradius-ad".  
    Requires the installation of a domain controller.  
