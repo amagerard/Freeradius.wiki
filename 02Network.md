@@ -45,7 +45,7 @@ Domain :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.com`
 Servers name:  
 `freeradius.ol26modk.com`  
 `dns1.ol26modk.com`  
-`mail.ol26modk.com`  
+
   
 `vi /etc/hostname`  
 ```  
