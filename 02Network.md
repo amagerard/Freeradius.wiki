@@ -7,7 +7,7 @@
 # 2. Network.  
 ## 2.1 Prerequisites.  
 - VM Freeradius is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
-- A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
+- A DNS server . See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
 
   
 ```  
