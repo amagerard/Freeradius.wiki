@@ -27,7 +27,7 @@ The status of selinux is 'permissive'.
 @reboot root setenforce 0  
 ```  
 The 5 subnets were created by pfsense.  
-SRVAD:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `192.168.40.0/24`  
+SRVAD:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `192.168.40.0/24`  
 RADIUS:&nbsp;&nbsp;  `192.168.50.0/24`  
 SRV:&nbsp;&nbsp;  `192.168.60.0/24`  
 MYSQL:&nbsp;&nbsp;  `192.168.70.0/24`  
