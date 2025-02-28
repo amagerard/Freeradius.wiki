@@ -8,7 +8,7 @@
 ## 2.1 Prerequisites.  
 - VM Freeradius is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
 - A DNS server is recommended. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
-- A mail server is recommended. See [Mail-Installation](../../Mail/wiki/01Network).  
+
   
 ```  
 february 10 ,2025.  
@@ -41,7 +41,6 @@ This procedure is based on this example.
 Ip freeradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.50.41`  
 Gateway freeradius :&nbsp;&nbsp;`192.168.50.254`  
 Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
-Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.41`  
 Domain :&nbsp;&nbsp;&nbsp;&nbsp; `ol26modk.com`  
 Servers name:  
 `freeradius.ol26modk.com`  
