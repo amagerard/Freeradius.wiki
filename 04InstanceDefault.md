@@ -32,7 +32,7 @@ You will find the latest version `https://github.com/FreeRADIUS/freeradius-serve
 Failed opening auth address :: port 1812 bound to server default: Address family not supported by protocol /etc/raddb/sites-enabled/default[246]: Error binding to port for :: port 1812  
 ```  
 `vi /etc/raddb/sites-enabled/default`  
-Comment lines "Listen ipv6" with "#".  
+Comment lines "listen ipv6" with "#".  
 ```  
 # IPv6 versions of the above - read their full config to understand options  
 #listen {  
