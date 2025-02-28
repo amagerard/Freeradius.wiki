@@ -301,7 +301,7 @@ ignoreip = 192.168.80.50
 Enable fail2ban:  
 `systemctl enable --now  fail2ban`  
   
-### 4.4.2 How do I unlock a machine after cleaning?.  
+### 4.4.2 How do I unlock a machine after cleaning.  
   
 To unlock an IP address:  
 `fail2ban-client set samba unbanip <COMPUTER_IP>`  
