@@ -66,9 +66,9 @@ openssl genrsa  -out /etc/ssl/private/thot-lan.key 4096
 openssl req -new  -days 365 -key /etc/ssl/private/thot-lan.key -out /etc/ssl/certs/thot-lan.csr  
 openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/thot-lan.crt -in /etc/ssl/certs/thot-lan.csr  
 ```  
-`chmod 400 /etc/ssl/certs/CA-lan.crt`
-`chmod 400 /etc/ssl/certs/thot-lan.crt`  
-`chmod 600 /etc/ssl/private/thot-lan.key`  
+`chmod 400 /etc/ssl/certs/CA-lan.crt`  
+`chmod 400 /etc/ssl/certs/thot-lan.crt`   
+`chmod 600 /etc/ssl/private/thot-lan.key`    
 
 Add in smb.conf.  
 `vi /etc/samba/smb.conf`  
