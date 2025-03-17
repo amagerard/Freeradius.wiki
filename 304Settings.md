@@ -115,7 +115,7 @@ Add in smb.conf.
 `vi /etc/samba/smb.conf`  
 ```  
 [global]  
-# Certificat  
+# Certificats  
 tls enabled = yes  
 tls keyfile = /etc/pki/tls/private/thot.key  
 tls certfile = /etc/pki/tls/certs/thot.crt  
