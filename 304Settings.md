@@ -110,6 +110,17 @@ You get 3 certificates.
 `chmod 400 /etc/ssl/certs/CA.crt`  
 `chmod 400 /etc/ssl/certs/thot.crt`  
 `chmod 600 /etc/ssl/private/thot.key`  
+
+Add in smb.conf.  
+`vi /etc/samba/smb.conf`  
+```  
+[global]  
+# Certificat  
+tls enabled = yes  
+tls keyfile = /etc/pki/tls/private/thot.key  
+tls certfile = /etc/pki/tls/certs/thot.crt  
+tls cafile = /etc/pki/tls/certs/CA.crt  
+```  
  
 ### 4.2.6 Generate additional password hashes.  
 Add in smb.conf.  
