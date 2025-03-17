@@ -49,41 +49,68 @@ Add in smb.conf.
 ntlm auth = mschapv2-and-ntlmv2-only  
 ```  
 ### 4.2.5 Replace the certificate with a certificate validated by your Organization.  
- I need:  
-/etc/ssl/certs/thot-lan.crt (to be created).  
-/etc/ssl/certs/CA-lan.crt  (to be created).  
-/etc/ssl/private/thot-lan.key (to be created).  
-
+I need:  
+/etc/ssl/certs/thot.crt (to be created).  
+/etc/ssl/certs/CA.crt  (to be created).  
+/etc/ssl/private/thot.key (to be created).  
+  
 This domain is : `dw.learn.lan`  
-
-To be created under Windows admin RSAT DNS:  
+  
+To be created under Windows admin DNS RSAT:  
 Alias(CNAME): `dns.dw.learn.lan` with the host target `thot.dw.learn.lan`  
-
-Server for CA-lan is `dns.dw.learn.lan`  
-Server for thot-lan is `thot.dw.learn.lan`   
-
-Repeat the [TemplateVM/certificate chapter 6.2.1](../../TemplateVM/wiki/06Certificates) procedure to create CA-lan.key and CA-lan.crt.  
-Repeat the [TemplateVM/certificate chapter 6.2.1.2](../../TemplateVM/wiki/06Certificates) procedure to modify openssl.cnf for CA-lan.  
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create thot-lan.key and thot-lan.crt.  
+  
+Server for CA is `dns.dw.learn.lan`  
+Server for thot.csr  `thot.dw.learn.lan`  
+  
+Repeat the [TemplateVM/certificate chapter 6.2.1](../../TemplateVM/wiki/06Certificates) procedure to create CA.key and CA.crt.  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create thot.key and thot.crt.  
+  
+__Generate  certification Authority__.  
+Generate private key (RSA type key.  
+`openssl genrsa -out /etc/ssl/private/CA.key 4096`  
+Generate Certificate Signing Request (RSA type key).  
+`openssl req -new  -days 1460 -key /etc/ssl/private/CA.key -out /etc/ssl/certs/CA.csr`  
 ```  
-openssl genrsa  -out /etc/ssl/private/thot-lan.key 4096  
-openssl req -new  -days 365 -key /etc/ssl/private/thot-lan.key -out /etc/ssl/certs/thot-lan.csr  
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/thot-lan.crt -in /etc/ssl/certs/thot-lan.csr  
+CountryName (2 letter code) [XX]:FR  
+State or Province Name (full name) []:France  
+Locality Name (eg, city) [Default City]:Versailles  
+Organization Name (eg, company) [Default Company Ltd]:dw.learn  
+Organizational Unit Name (eg, section) []:office  
+Common Name (eg, your name or your server's hostname) []:dns.dw.learn.lan  
+Email Address []:support@dw.learn.lan  
 ```  
-`chmod 400 /etc/ssl/certs/CA-lan.crt`  
-`chmod 400 /etc/ssl/certs/thot-lan.crt`   
-`chmod 600 /etc/ssl/private/thot-lan.key`    
-
-Add in smb.conf.  
-`vi /etc/samba/smb.conf`  
+Generate SSL certificate With self signed CA (RSA type key).  
+`openssl x509 -req -days 1460 -in /etc/ssl/certs/CA.csr -out /etc/ssl/certs/CA.crt -signkey /etc/ssl/private/CA.key`  
+You get 3 certificates.  
+/etc/ssl/private/CA.key  
+/etc/ssl/certs/CA.csr  
+/etc/ssl/certs/CA.crt  
+  
+__Server Self-signed certificate__.  
+Generate private key.  
+`openssl genrsa  -out /etc/ssl/private/thot.key 4096`  
+Generate Certificate Signing Request.  
+`openssl req -new  -days 365 -key /etc/ssl/private/thot.key -out /etc/ssl/certs/thot.csr`  
 ```  
-[global]  
-# Certificat  
-tls enabled = yes  
-tls keyfile = /etc/pki/tls/private/thot-lan.key  
-tls certfile = /etc/pki/tls/certs/thot-lan.crt  
-tls cafile = /etc/pki/tls/certs/CA-lan.crt  
+Country Name (2 letter code) [XX]:FR  
+State or Province Name (full name) []:France  
+Locality Name (eg, city) [Default City]:Versailles  
+Organization Name (eg, company) [Default Company Ltd]:dw.learn  
+Organizational Unit Name (eg, section) []:office  
+Common Name (eg, your name or your server's hostname) []:thot.dw.learn.lan  
+Email Address []:support@dw.learn.lan  
 ```  
+Generate SSL certificate with self signed CA.  
+`openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/thot.crt -in /etc/ssl/certs/thot.csr`  
+You get 3 certificates.  
+/etc/ssl/private/thot.key  
+/etc/ssl/certs/thot.csr  
+/etc/ssl/certs/thot.crt  
+  
+`chmod 400 /etc/ssl/certs/CA.crt`  
+`chmod 400 /etc/ssl/certs/thot.crt`  
+`chmod 600 /etc/ssl/private/thot.key`  
+ 
 ### 4.2.6 Generate additional password hashes.  
 Add in smb.conf.  
 `vi /etc/samba/smb.conf`  
