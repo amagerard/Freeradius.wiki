@@ -49,30 +49,37 @@ Add in smb.conf.
 ntlm auth = mschapv2-and-ntlmv2-only  
 ```  
 ### 4.2.5 Replace the certificate with a certificate validated by your Organization.  
-I need:  
-/etc/ssl/certs/thot.crt (to be created).  
-/etc/ssl/certs/CA.crt  (already exists).  
-/etc/ssl/private/thot.key (to be created).  
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create thot.key and thot.crt.  
+ I need:  
+/etc/ssl/certs/thot-lan.crt (to be created).  
+/etc/ssl/certs/CA-lan.crt  (to be created).  
+/etc/ssl/private/thot-lan.key (to be created).  
+
+This domain is : `dw.learn.lan`  
+Server for CA-lan is `dns.dw.learn.lan`  
+Server for thot-lan is `thot.dw.learn.lan`   
+
+Repeat the [TemplateVM/certificate chapter 6.2.1](../../TemplateVM/wiki/06Certificates) procedure to create CA-lan.key and CA-lan.crt.  
+Repeat the [TemplateVM/certificate chapter 6.2.1.2](../../TemplateVM/wiki/06Certificates) procedure to modify openssl.cnf for CA-lan.  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create thot-lan.key and thot-lan.crt.  
 ```  
-openssl genrsa  -out /etc/ssl/private/thot.key 4096  
-openssl req -new  -days 365 -key /etc/ssl/private/thot.key -out /etc/ssl/certs/thot.csr  
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/thot.crt -in /etc/ssl/certs/thot.csr  
+openssl genrsa  -out /etc/ssl/private/thot-lan.key 4096  
+openssl req -new  -days 365 -key /etc/ssl/private/thot-lan.key -out /etc/ssl/certs/thot-lan.csr  
+openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/thot-lan.crt -in /etc/ssl/certs/thot-lan.csr  
 ```  
-`chmod 400 /etc/ssl/certs/CA.crt`  
-`chmod 400 /etc/ssl/certs/thot.crt`  
-`chmod 600 /etc/ssl/private/thot.key`  
+`chmod 400 /etc/ssl/certs/CA-lan.crt`
+`chmod 400 /etc/ssl/certs/thot-lan.crt`  
+`chmod 600 /etc/ssl/private/thot-lan.key`  
+
 Add in smb.conf.  
 `vi /etc/samba/smb.conf`  
 ```  
 [global]  
 # Certificat  
 tls enabled = yes  
-tls keyfile = /etc/pki/tls/private/thot.key  
-tls certfile = /etc/pki/tls/certs/thot.crt  
-tls cafile = /etc/pki/tls/certs/CA.crt  
+tls keyfile = /etc/pki/tls/private/thot-lan.key  
+tls certfile = /etc/pki/tls/certs/thot-lan.crt  
+tls cafile = /etc/pki/tls/certs/CA-lan.crt  
 ```  
-  
 ### 4.2.6 Generate additional password hashes.  
 Add in smb.conf.  
 `vi /etc/samba/smb.conf`  
