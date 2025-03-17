@@ -55,6 +55,10 @@ ntlm auth = mschapv2-and-ntlmv2-only
 /etc/ssl/private/thot-lan.key (to be created).  
 
 This domain is : `dw.learn.lan`  
+
+To be created under Windows admin RSAT DNS:  
+Alias(CNAME): `dns.dw.learn.lan` with the host target `thot.dw.learn.lan`  
+
 Server for CA-lan is `dns.dw.learn.lan`  
 Server for thot-lan is `thot.dw.learn.lan`   
 
