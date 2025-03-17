@@ -59,8 +59,8 @@ This domain is : `dw.learn.lan`
 To be created under Windows admin DNS RSAT:  
 Alias(CNAME): `dns.dw.learn.lan` with the host target `thot.dw.learn.lan`  
   
-Server for CA is `dns.dw.learn.lan`  
-Server for thot.csr  `thot.dw.learn.lan`  
+Server for CA.csr is  `dns.dw.learn.lan`  
+Server for thot.csr is `thot.dw.learn.lan`  
   
 Repeat the [TemplateVM/certificate chapter 6.2.1](../../TemplateVM/wiki/06Certificates) procedure to create CA.key and CA.crt.  
 Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create thot.key and thot.crt.  
