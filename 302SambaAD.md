@@ -139,7 +139,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9
 `dnf install samba samba-dc samba-winbind samba-winbind-clients krb5-workstation ldb-tools bind chrony bind-utils samba-client `  
   
   
-### 3.1.1 Krb5.  
+### 3.2.1 Krb5.  
   
 Samba Active Directory Domaine Adjustment.  
 Settings  kerberos.  
@@ -161,7 +161,7 @@ Edit krb5.conf.
   kdc = 127.0.0.1  
   }  
   ```  
-### 3.1.2 Settings nsswicht.  
+### 3.2.2 Settings nsswicht.  
  `vi /etc/nsswitch.conf`  
 Change "files windind" for theses lines.  
  ```  
@@ -171,7 +171,7 @@ Change "files windind" for theses lines.
  ```  
   
   
-### 3.1.3 Settings Samba.  
+### 3.2.3 Settings Samba.  
   
 Make a backup of samba  
   `cp /etc/samba/smb.conf  /etc/samba/smb.conf_ori`  
@@ -260,7 +260,7 @@ DW.LEARN\krbtgt
   
 Be careful the account is administrator.  
   
-## 3.2  Chrony.  
+## 3.3  Chrony.  
 `vi /etc/chrony.conf`  
 Add these settings.  
 ```  
@@ -351,7 +351,7 @@ Open administrator console.
 Check synchronization.  
 `w32tm /monitor`  
   
-## 3.3 Install RSAT  
+## 3.4 Install RSAT  
 From a __computer joined to the domain dw.learn.lan__.  
 Open session with administrator.  
 Go to settings.  
@@ -367,13 +367,13 @@ Apps  or System
 The RSAT install is very long. Maybe more than an hour.  
 After install go to "All apps" and "Windows Tools" (Windows 11).  
   
-## 3.4 Samba-tool.  
+## 3.5 Samba-tool.  
 Samba-tool from Server SambaAd are scripts to create users and groups and other utilities.  
 It is not very easy to manage users and groups.  
 I recommend using RSAT from a Windows administrator account to create users and groups.  
 But it is good to know that these scripts exist.  
   
-### 3.4.1  Users and groups.  
+### 3.5.1  Users and groups.  
   
 `https://sleeplessbeastie.eu/2022/05/16/how-to-manage-unix-groups-and-users-in-samba-active-directory/`  
 Example:  
@@ -436,7 +436,7 @@ Change user password.
 `samba-tool user password -U bigcatop`  
   
   
-### 3.4.2 DCs.  
+### 3.5.2 DCs.  
 Samba-tool is the only way to manage a secondary SambaAd server.  
 A prerequisite on Microsoft's AD server training is recommended.  
   
