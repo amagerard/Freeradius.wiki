@@ -31,7 +31,7 @@ Ip AD server: `192.168.40.47/24`
 gateway: `192.168.40.254`  
 Domain name: `dw.learn.lan`  
   
-## 2.2 Hostname.  
+## 2.2 Network.  
   
 `vi /etc/hosts`  
 ```  
