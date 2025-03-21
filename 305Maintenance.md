@@ -20,33 +20,42 @@ Make a backup before update.
 ```  
 samba -V  
 systemctl stop samba  
+
 samba-tool dbcheck  
-samba-tool ntacl sysvolcheck  
-If you have errors.  
+If you have errors. 
 samba-tool dbcheck --cross-ncs --fix --yes  
-samba-tool ntacl sysvolreset  
-samba-tool dbcheck  
+
 samba-tool ntacl sysvolcheck  
+If you have errors. 
+samba-tool ntacl sysvolreset 
+
+samba-tool dbcheck  
+samba-tool ntacl sysvolcheck 
 ```  
 `rsync  -avAX  /var/lib/samba /root/backup_samba_2020222/`  
-  
+ 
 `systemctl start samba`  
+
 `dnf update`  
-  
+
 Re-check Samba-AD  
 ```  
 systemctl start samba  
 samba -V  
 systemctl stop samba  
+
 samba-tool dbcheck  
-samba-tool ntacl sysvolcheck  
-If you have errors.  
+If you have errors. 
 samba-tool dbcheck --cross-ncs --fix --yes  
-samba-tool ntacl sysvolreset  
-samba-tool dbcheck  
+
 samba-tool ntacl sysvolcheck  
+If you have errors. 
+samba-tool ntacl sysvolreset 
+
+samba-tool dbcheck  
+samba-tool ntacl sysvolcheck 
 systemctl start samba  
-```  
+``` 
 __Only if you have a secondary server__.  
 Updating from 4.19 to 4.21 does not work with tis-sysvolsync (may 26, 2024).  
 You will not be able to synchronize Sysvol between the 2 controllers.  
