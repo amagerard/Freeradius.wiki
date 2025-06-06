@@ -22,7 +22,7 @@ Permissive
 ```  
 Stop services.  
 `systemctl stop nginx`  
-`systemctl stop mariadb`  
+`systemctl stop slapd`  
 `systemctl stop php-fpm`  
   
  ## 5.2 Troubleshooting alerts.  
@@ -72,8 +72,8 @@ After fixing all selinux alerts.
 Check services.  
   
 ```  
-`systemctl start mariadb`  
-`systemctl status mariadb`  
+`systemctl start slapd`  
+`systemctl status slapd`
 `systemctl start nginx`  
 `systemctl status nginx`  
 `systemctl start php-fpm`  
