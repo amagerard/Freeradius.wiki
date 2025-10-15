@@ -27,7 +27,7 @@ You will find the latest version `https://github.com/FreeRADIUS/freeradius-serve
 `make install`  
   
 ## 4.2 Disable IPv6.  
-`Radiusd -X` gives ipv6 error because I disabled it.  
+`radiusd -X` gives ipv6 error because I disabled it.  
 ```  
 Failed opening auth address :: port 1812 bound to server default: Address family not supported by protocol /etc/raddb/sites-enabled/default[246]: Error binding to port for :: port 1812  
 ```  
