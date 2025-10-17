@@ -279,7 +279,7 @@ client linksys2 {
 }  
 ```  
 Change  value `require_message_authenticator = yes`.  
-`vi /etc/freeradius-ldap/clients.conf`  
+`vi /etc/freeradius-sql/clients.conf`  
 ```  
 #  allowed values: yes, no, auto  
         #  
