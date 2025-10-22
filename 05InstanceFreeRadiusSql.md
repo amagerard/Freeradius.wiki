@@ -15,6 +15,7 @@ I will create a freeradius-sql instance reserved for users of the database hoste
 Go to the  [Install DaloRadius](./101DaloRadius).  
 __IMPORTANT__.  
 Your daloradius server should be ready to continue.  
+Freeradius and Daloradius must have the same CA.  
     
 ## 5.3 Add user system frirad.  
 `groupadd frirad`  
