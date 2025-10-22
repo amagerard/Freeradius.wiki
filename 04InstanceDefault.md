@@ -71,7 +71,7 @@ That does not generate any errors.
 I need.  
 - /etc/ssl/private/freeradius.key (to generate).  
 - /etc/ssl/certs/freeradius.crt (to generate).  
-- /etc/ssl/certs/CA.crt (already created).
+- /etc/ssl/certs/CA.crt (already generated).
   
 Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create freeradius.key and freeradius.crt.  
   
