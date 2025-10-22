@@ -69,8 +69,8 @@ That does not generate any errors.
 `Ctrl`+ `C` to exit.  
 ## 4.3 Create a self-signed certificate.  
 I need.  
-- /etc/ssl/private/freeradius.key (create).  
-- /etc/ssl/certs/freeradius.crt (create).  
+- /etc/ssl/private/freeradius.key (to generate).  
+- /etc/ssl/certs/freeradius.crt (to generate).  
 - /etc/ssl/certs/CA.crt (already created).
   
 Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create freeradius.key and freeradius.crt.  
