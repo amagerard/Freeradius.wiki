@@ -152,6 +152,10 @@ adding new entry "ou=Group,dc=ol26modk,dc=com"
 ```  
 ## 3.4 Openldap(s).  
 ### 3.4.1 Certificates.  
+
+__Very important__.  
+Freeradius and openldap need the same CA.  
+
 I need:  
 /etc/ssl/certs/openldap.crt (to be created).  
 /etc/ssl/certs/CA.crt (already exists).  
