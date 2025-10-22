@@ -219,9 +219,9 @@ http {
   
  - Certificat.  
 I need:  
-/etc/ssl/certs/daloradius.crt (to be created).  
+/etc/ssl/certs/daloradius.crt (to generate).  
 /etc/ssl/certs/CA.crt (already exists).  
-/etc/ssl/private/daloradius.key (to be created).  
+/etc/ssl/private/daloradius.key (to gnerate).  
 Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create daloradius.key and daloradius.crt.  
   
 __IMPORTANT__ The CA.crt and CA.key of the Daloradius server must be the __same__ as the CA.crt and CA.key of the freeradius server.  
@@ -378,7 +378,7 @@ MariaDB [sqlradius]> select user,host from mysql.user;
 MariaDB [sqlradius]>exit  
 ```  
 ## 3.10.3 MySQL SSL.  
-Take over the certificates already created.  
+Take over the certificates already generated.  
 `/etc/pki/tls/certs/daloradius.crt`.  
 `/etc/pki/tls/certs/CA.crt`.  
 `/etc/pki/tls/private/daloradius.key`.  
