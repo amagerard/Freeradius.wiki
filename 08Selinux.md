@@ -73,7 +73,7 @@ Restart the service as many times until you no longer have selinux alert message
 After fixing all selinux alerts.  
 Check services.  
   
-```  
+
 `systemctl start smb`  
 `systemctl status smb`  
 `systemctl start nmb`  
@@ -86,7 +86,7 @@ Check services.
 `systemctl status freeradius-ldap`  
 `systemctl start freeradius-ad`  
 `systemctl status freeradius-ad`  
-```  
+  
   
   
 ## 8.4  Selinux enforcing.  
