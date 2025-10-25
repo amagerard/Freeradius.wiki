@@ -7,7 +7,7 @@
 |[FreeRadius](./01FreeRadius)|[OpenLdap](./201OpenLdap)|[SambaAD](./301ADserver)||  
   
 # 1 Sypnotic.  
- 
+```  
 |  
                                        | ---- SRVAD  ---- Thot -------- 192.168.40.47/24  ---- thot.dw.learn.lan  
          |------|          |-------|   | ---- MYSQL  ----[Daloradius]-- 192.168.70.41/24  ---- daloradius.ol26modk.com  
