@@ -6,7 +6,7 @@
 |[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|[SambaAD](./301ADserver)|  |  |  
 # 9. Gnome-Shell.  
 If you have set up the Gnome PowerShell graphics interface.  
-See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
+See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/09GnomeShell).  
   
 Uninstalling GnomeShell.  
 Restart without the graphical interface.  
@@ -17,12 +17,13 @@ Restart without the graphical interface.
 `dnf groupinstall  'Minimal Install'`  
 `dnf groupinstall  'Server'`  
   
+Disable web console.  
+`systemctl stop cockpit`  
+`systemctl disable --now  cockpit.socket`  
+`dnf remove  cockpit  cockpit-system cockpit-ws cockpit-storaged cockpit-podman `  
+  
 Remove GnomeShell.  
 `dnf groupremove  "Server with GUI"`  
   
 Remove Firewalld.  
 `dnf remove firewalld`  
-  
-Reinstall the missing packages.  
-`dnf install setroubleshoot wget open-vm-tools`  
-  
