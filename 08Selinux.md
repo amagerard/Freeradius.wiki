@@ -8,17 +8,18 @@
   
 See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
   
-## 8.1 Selinux permissive.  
+## 8.1 Selinux Enforcing.  
 Check that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
 `rpm -qa| grep setools-console`  
 If not present, it will have to be installed.  
 `dnf install setroubleshoot setools-console`  
   
- selinux is permissive.  
+ Selinux is enforcing.  
+`setenforce  1`  
 `getenforce`  
 ```  
-Permissive  
+enforcing  
 ```  
 Stop services.  
 `systemctl stop freeradius-sql`  
@@ -27,17 +28,23 @@ Stop services.
 `systemctl stop smb`  
 `systemctl stop nmb`  
 `systemctl stop winbind`  
- ## 8.2 Troubleshooting alerts.  
+
+Clean journalctl.  
+`journalctl --user --flush --rotate --vacuum-time=1s`  
+`journalctl --flush --rotate --vacuum-time=1s`  
   
-Open a console as root.  
+## 8.2 Manage Selinux.  
+You need 2 consoles as root.
+  
+Open the first console as root.  
 `journalctl -f`  
 or  
 `journalctl -t setroubleshoot`  
 or  
 `journalctl | grep ausearch`  
   
-  
-Open another console as root.  
+Open the second console as root.  
+You launch the selinux commands.  
   
 ## 8.3 Troubleshooting alerts.  
 The log shows selinux errors and offers solution(s).  
@@ -69,11 +76,16 @@ Type the answer.
   
 Restart the service as many times until you no longer have selinux alert messages.  
   
+Redo a clean journal.  
+`journalctl --user --flush --rotate --vacuum-time=1s`  
+`journalctl --flush --rotate --vacuum-time=1s`  
+  
+Repeat for the next service.  
+  
   
 After fixing all selinux alerts.  
 Check services.  
   
-
 `systemctl start smb`  
 `systemctl status smb`  
 `systemctl start nmb`  
@@ -87,10 +99,15 @@ Check services.
 `systemctl start freeradius-ad`  
 `systemctl status freeradius-ad`  
   
+But this is not enough.  
+Selinux blocks access to web applications.  
+You must redo exactly all operations on the web interface and check for selinux errors in the log.  
   
   
 ## 8.4  Selinux enforcing.  
 If you managed to delete all the selinux messages, I say congratulations.  
+ 
+  
   
 Switching to selinux "enforcing".  
 `vi /etc/crontab`  
@@ -102,11 +119,19 @@ restart your server.
 `reboot` ou `init 6`  
   
 ## 8.5 Selinux garbage files.  
-Selinux creates files that start with `my-<..> .pp`.  
-I didn't find the reason why and whose fault it is.  
-I delete all these files.  
+It's a good idea to create a folder in your user home and locate to it.  
+The ausearch commands generate my-xxx.pp or my-xxx.te files, or some other extensions.    
+This will make it easier to delete them.   
+
+Otherwise to find these files.  
+
 `cd /`  
+
+`find . -name my-"*"`  
+
+Only delete files ending with pp or te.  
+It is possible that there are other extensions with 2 letters.  
+
 `find . -name my-"*".pp -exec rm {} \;`  
   
-  
-  
+
