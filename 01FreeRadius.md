@@ -10,18 +10,18 @@
 |  
                                        | ---- SRVAD  ---- Thot -------- 192.168.40.47/24  ---- thot.dw.learn.lan  
          |------|          |-------|   | ---- MYSQL  ---- Daloradius -- 192.168.70.41/24  ---- daloradius.ol26modk.com  
- --Wan-- |Router| ---LAN---|Pfsense|---| ---- RADIUS ---- Freeradius -- 192.168.50.41/24  ---- freeradius.ol26modk.com  
+ --Wan-- |Router| ---LAN---|Pfsense|---| ---- RADIUS --- [Freeradius]-- 192.168.50.41/24  ---- freeradius.ol26modk.com  
          |------|          |-------|   | ---- USERS|----- Station1  --  192.168.80.1/24   ---- station1.ol26modk.com  
                                        |           |----- Station2  --  192.168.80.2/24   ---- station2.dw.learn.lan  
                                        |           |----- Router Wifi -- 192.168.80.3/24  
                                        |                       |
-                                       |             |------ WAN ------| 
-                                       |             | R9000 DD-WRT    |              Wifi WPA3 Enterprise 
-                                       |             |     SSID        |       |---------- |-----------|-----------|
-                                       |             | sqlradius  1812 | -LAN- | sqlradius |ldapradius | adradius  |  
-                                       |             | ldapradius 2812 |       |10.0.5.0/28|10.0.6.0/28|10.0.7.0/28|                                                                                                
-                                       |             | adradius   3812 |       |-----------------------------------|  
-                                       |             |-----------------|       
+                                       |             |------ WAN -------| 
+                                       |             |  R9000   DD-WRT  |                 Wifi WPA3 Enterprise 
+                                       |             |      SSID        |       |---------- |------------|-----------|
+                                       |             | [sqlradius ]1812 | -LAN- |[sqlradius]|[ldapradius]|[adradius] |  
+                                       |             | [ldapradius]2812 |       |10.0.5.0/28|10.0.6.0/28 |10.0.7.0/28|                                                                                                
+                                       |             | [ adradius ]3812 |       |-----------|------------|-----------|  
+                                       |             |------------------|       
                                        |   
                                        | ---- SRV--|----- Mail -------  192.168.60.41/24  ---- mail.ol26modk.com  
                                        |           |                                      ---- smtp.ol26modk.com  
