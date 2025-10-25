@@ -6,7 +6,7 @@
 |[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|[SambaAD](./301ADserver)|  |  |  
 # 9. Gnome-Shell.  
 If you have set up the Gnome PowerShell graphics interface.  
-See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/09GnomeShell).  
+See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/9GnomeShell).  
   
 Uninstalling GnomeShell.  
 Restart without the graphical interface.  
