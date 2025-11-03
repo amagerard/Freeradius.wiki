@@ -15,7 +15,7 @@ Mariadb update in addition to deposits.
  Secure mariadb.  
  `mariadb-secure-installation`  
  ```  
- For this example, the root password will be `X2m56AB50`.  
+ For this example, the root password will be `X2m56AB50!`.  
   
 Enter current password for root (enter for none):  
 OK, successfully used password, moving on...  
