@@ -120,5 +120,6 @@ To                         Action      From
 993/tcp (IMAP SSL)         ALLOW OUT   Anywhere  
 143/tcp (IMAP TLS)         ALLOW OUT   Anywhere  
 ```  
-  
+Restart the server.  
+`reboot`    
   
