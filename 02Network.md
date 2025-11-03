@@ -169,7 +169,7 @@ To                         Action      From
 2812,2813/tcp (RADIUS 2812) ALLOW OUT   Anywhere  
 2812,2813/udp (RADIUS 2812) ALLOW OUT   Anywhere  
 ```  
-Restart teh server.   
+Restart the server.   
 `reboot`  
 
   
