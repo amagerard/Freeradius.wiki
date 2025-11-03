@@ -39,6 +39,12 @@ Reload privilege tables now? [Y/n] y
 Cleaning up...  
 All done!  
 ```  
+Root password required.  
+`mariadb -u root -p mysql`  
+Enter.  
+`MariaDB [mysql]> alter user 'root'@'localhost' identified by 'X2m56AB50!';`  
+`exit`  
+
 ## 3.2 Php.  
 PHP installation from the remi repository.  
 `dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.5.rpm`  
