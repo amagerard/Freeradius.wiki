@@ -7,7 +7,7 @@
 # 2. Network.  
 ## 2.1 Prerequisites.  
 - VM Daloradius is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/01Installation).  
-- A freeradius server is required. See [Freeradius-Installation](.405InstanceFreeRadiusSql).  
+- A freeradius server is required. See [Freeradius-Installation](./05InstanceFreeRadiusSql).  
 - A dns server is required. See  [Powerdns-Installation](../../PowerDNS/wiki/01Network).  
   
 The status of selinux is permissive.  
