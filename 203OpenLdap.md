@@ -222,7 +222,7 @@ No SSL or  TLS.
 `ldapsearch -x -h localhost -p 389 -LL -b "dc=ol26modk,dc=com"`  
   
 LDAP SSL/TLS.  
-`ldapsearch -xv -ZZZ -LLL -h localhost -p 389 -b "dc=ol26modk,dc=com"`  
+`ldapsearch -x -ZZZ -LLL -h localhost -p 389 -b "dc=ol26modk,dc=com"`  
   
 LDAPS  
 `ldapsearch -x -H ldaps://localhost  -b "dc=ol26modk,dc=com"`  
