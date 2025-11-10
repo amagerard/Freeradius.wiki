@@ -219,10 +219,10 @@ ldapsearch should not be initiated with ldaps and start_tls both.
 Use either -ZZ or use ldaps://localhost.  
   
 No SSL or  TLS.  
-`ldapsearch -x -h localhost -p 389 -LL -b "dc=ol26modk,dc=com"`  
+`ldapsearch -x -H ldap://localhost:389 -LL -b "dc=ol26modk,dc=com"`  
   
 LDAP SSL/TLS.  
-`ldapsearch -x -ZZZ -LLL -h localhost -p 389 -b "dc=ol26modk,dc=com"`  
+`ldapsearch -x -ZZZ -LLL -H ldap://localhost:389 -b "dc=ol26modk,dc=com"`  
   
 LDAPS  
 `ldapsearch -x -H ldaps://localhost  -b "dc=ol26modk,dc=com"`  
