@@ -17,7 +17,7 @@ Do not use a PHP version superior to 8.1.
 PHP module flow reset.  
 `dnf module reset php`  
 Enable PHP module stream: REMI-8.1.  
-`dnf module enable php:remi-8.3`  
+`dnf module enable php:remi-8.1`  
   
 ## 4.3 phpldapadmin.  
 `dnf install phpldapadmin`  
