@@ -4,14 +4,16 @@
 |:---|:---|:---|:---|  
 |[05 Selinux](./205Selinux)|[06 GnomeShell](./206GnomeShell)|[07 Troubleshoots](./207Troubleshoots)|[08 Backup](./208Backup)|  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
-# 4 Phpldapadmin.  
+# 4  Phpldapadmin.  
 ## 4.1 Prerequisite.  
 Noticed:  
+  
 Phpldapadmin only uses TLS to connect to OpenLDAD.  
 It will be Localhost Port 389 with certificates.  
+  
 ## 4.2 Php.  
 PHP installation from the remi repository.  
-`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.5.rpm`  
+`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.6.rpm`  
 Choose php version 8.1.  
 Do not use a PHP version superior to 8.1.  
 PHP module flow reset.  
@@ -74,22 +76,22 @@ $servers->setValue('server','tls',true);
 Go to `#  $servers->setValue('server','tls_cacert','/etc/pki/tls/certs/ca.crt');`.  
 Replace by this.  
 ```  
-$servers->setValue('server','tls_cacert','/etc/pki/tls/certs/CA.crt');  
+$servers->setValue('server','tls_cacert','/etc/pki/tls/certs/CA-ecc.crt');  
 ```  
 Go to `#  $servers->setValue('server','tls_cacertdir','/etc/openldap/certs');`.  
 Replace by this.  
 ```  
-$servers->setValue('server','tls_cacertdir','/etc/openldap/certs');  
+$servers->setValue('server','tls_cacertdir','/etc/pki/tls/certs');  
 ```  
 Go to `#  $servers->setValue('server','tls_cert','/etc/pki/tls/certs/ldap_user.crt');`.  
 Replace by this.  
 ```  
-$servers->setValue('server','tls_cert','/etc/pki/tls/certs/openldap.crt');  
+$servers->setValue('server','tls_cert','/etc/pki/tls/certs/openldap-ecc.crt');  
 ```  
 Go to `#  $servers->setValue('server','tls_key','/etc/pki/tls/private/ldap_user.key');`  
 Replace by this.  
 ```  
-$servers->setValue('server','tls_key','/etc/pki/tls/private/openldap.key');  
+$servers->setValue('server','tls_key','/etc/pki/tls/private/openldap-ecc.key');  
 ```  
 Go to `$servers->setValue('appearance','pla_password_hash','');`.  
 Replace by this.  
@@ -113,15 +115,15 @@ __IMPORTANT__ The CA.crt and CA.key of the openldap server must be the __same__ 
   
   
 ```  
-/etc/ssl/certs/openldap.crt  
-/etc/ssl/private/openldap.key  
-/etc/ssl/certs/CA.crt  
+/etc/ssl/certs/openldap-ecc.crt  
+/etc/ssl/private/openldap-ecc.key  
+/etc/ssl/certs/CA-ecc.crt  
 ```  
 Give permissions for nginx.  
 ```  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/openldap.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/openldap.crt  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/openldap-ecc.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/openldap-ecc.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA-ecc.crt  
 ```  
   
 Change apache group by nginx.  
@@ -239,7 +241,7 @@ Edit phpldapadmin.conf.
 #  
 server {  
          listen       443 ssl http2;  
-#        listen       [::]:443 ssl http2;  
+        #listen       [::]:443 ssl http2;  
          server_name  _;  
   
          location /phpldapadmin {  
@@ -265,8 +267,8 @@ server {
         deny all;  
         }  
         }  
-         ssl_certificate "/etc/ssl/certs/openldap.crt";  
-         ssl_certificate_key "/etc/ssl/private/openldap.key";  
+         ssl_certificate "/etc/ssl/certs/openldap-ecc.crt";  
+         ssl_certificate_key "/etc/ssl/private/openldap-ecc.key";  
          ssl_session_cache shared:SSL:1m;  
          ssl_session_timeout  10m;  
          ssl_ciphers PROFILE=SYSTEM;  
@@ -314,7 +316,7 @@ memory_limit = 512M
 `systemctl restart slapd`  
   
 ### 4.4.5 First access to phpldapadmin.  
-`http ://openldap.ol26modk.com/phpldapadmin`  
+`http://openldap.ol26modk.com/phpldapadmin`  
 ```  
 login : cn=Manager,dc=ol26modk.com,dc=com  
 password : X2m56AB50!  
