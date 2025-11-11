@@ -227,7 +227,7 @@ http {
 I need:  
 /etc/ssl/certs/daloradius.crt (to generate).  
 /etc/ssl/certs/CA.crt (to generate).  
-/etc/ssl/private/daloradius.key (to gnerate).  
+/etc/ssl/private/daloradius.key (to generate).  
 
 __IMPORTANT__   
 The CA.crt and CA.key of the Daloradius server must be the __same__ as the CA.crt and CA.key of the freeradius server.  
