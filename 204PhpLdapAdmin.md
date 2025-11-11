@@ -76,7 +76,7 @@ $servers->setValue('server','tls',true);
 Go to `#  $servers->setValue('server','tls_cacert','/etc/pki/tls/certs/ca.crt');`.  
 Replace by this.  
 ```  
-$servers->setValue('server','tls_cacert','/etc/pki/tls/certs/CA-ecc.crt');  
+$servers->setValue('server','tls_cacert','/etc/pki/tls/certs/CA.crt');  
 ```  
 Go to `#  $servers->setValue('server','tls_cacertdir','/etc/openldap/certs');`.  
 Replace by this.  
@@ -86,12 +86,12 @@ $servers->setValue('server','tls_cacertdir','/etc/pki/tls/certs');
 Go to `#  $servers->setValue('server','tls_cert','/etc/pki/tls/certs/ldap_user.crt');`.  
 Replace by this.  
 ```  
-$servers->setValue('server','tls_cert','/etc/pki/tls/certs/openldap-ecc.crt');  
+$servers->setValue('server','tls_cert','/etc/pki/tls/certs/openldap.crt');  
 ```  
 Go to `#  $servers->setValue('server','tls_key','/etc/pki/tls/private/ldap_user.key');`  
 Replace by this.  
 ```  
-$servers->setValue('server','tls_key','/etc/pki/tls/private/openldap-ecc.key');  
+$servers->setValue('server','tls_key','/etc/pki/tls/private/openldap.key');  
 ```  
 Go to `$servers->setValue('appearance','pla_password_hash','');`.  
 Replace by this.  
@@ -115,15 +115,15 @@ __IMPORTANT__ The CA.crt and CA.key of the openldap server must be the __same__ 
   
   
 ```  
-/etc/ssl/certs/openldap-ecc.crt  
-/etc/ssl/private/openldap-ecc.key  
-/etc/ssl/certs/CA-ecc.crt  
+/etc/ssl/certs/openldap.crt  
+/etc/ssl/private/openldap.key  
+/etc/ssl/certs/CA.crt  
 ```  
 Give permissions for nginx.  
 ```  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/openldap-ecc.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/openldap-ecc.crt  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA-ecc.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/private/openldap.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/openldap.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
 ```  
   
 Change apache group by nginx.  
@@ -267,8 +267,8 @@ server {
         deny all;  
         }  
         }  
-         ssl_certificate "/etc/ssl/certs/openldap-ecc.crt";  
-         ssl_certificate_key "/etc/ssl/private/openldap-ecc.key";  
+         ssl_certificate "/etc/ssl/certs/openldap.crt";  
+         ssl_certificate_key "/etc/ssl/private/openldap.key";  
          ssl_session_cache shared:SSL:1m;  
          ssl_session_timeout  10m;  
          ssl_ciphers PROFILE=SYSTEM;  
