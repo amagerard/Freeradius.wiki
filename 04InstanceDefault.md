@@ -18,8 +18,8 @@ Compiling Freeradius needs to install Mariadb , openldap and krb5.
   
 You will find the latest version `https://github.com/FreeRADIUS/freeradius-server/`.  
   
-`wget -P /opt https://github.com/FreeRADIUS/freeradius-server/archive/release_3_2_7.tar.gz`  
-`tar -xvf  /opt/release_3_2_7.tar.gz  -C /opt --one-top-level=freeradius --strip-components 1`  
+`wget -P /opt https://github.com/FreeRADIUS/freeradius-server/archive/release_3_2_8.tar.gz`  
+`tar -xvf  /opt/release_3_2_8.tar.gz  -C /opt --one-top-level=freeradius --strip-components 1`  
   
 `cd /opt/freeradius`  
 `./configure --prefix=/usr  --sysconfdir=/etc`  
@@ -28,9 +28,13 @@ You will find the latest version `https://github.com/FreeRADIUS/freeradius-serve
   
 ## 4.2 Disable IPv6.  
 `radiusd -X` gives ipv6 error because I disabled it.  
+
 ```  
 Failed opening auth address :: port 1812 bound to server default: Address family not supported by protocol /etc/raddb/sites-enabled/default[246]: Error binding to port for :: port 1812  
-```  
+```    
+Perhaps this error has disappeared with the version 3.2.8.  
+But I'm disabling IPv6.   
+
 `vi /etc/raddb/sites-enabled/default`  
 Comment lines "listen ipv6" with "#".  
 ```  
