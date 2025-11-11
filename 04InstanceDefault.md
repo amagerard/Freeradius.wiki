@@ -71,7 +71,73 @@ That does not generate any errors.
 I need.  
 - /etc/ssl/private/freeradius.key (to generate).  
 - /etc/ssl/certs/freeradius.crt (to generate).  
-- /etc/ssl/certs/CA.crt (already generated).
+- /etc/ssl/certs/CA.crt (to generate).  
+
+The certificate authority must be regenerated with a custom configuration file.  
+This is necessary to connect to MariaDB or OpenLDAP servers.  
+
+Example :  
+
+```  
+CountryName (2 letter code) [XX]:FR  
+State or Province Name (full name) []:France  
+Locality Name (eg, city) [Default City]:Versailles  
+Organization Name (eg, company) [Default Company Ltd]:ol26modk  
+Organizational Unit Name (eg, section) []:office  
+Common Name (eg, your name or your server's hostname) []:dns.ol26modk.com  
+Email Address []:support@ol26modK.com  
+```  
+Edit a configuration file.  
+
+`vi /etc/pki/tls/authority.conf`  
+```  
+[ req ]
+distinguished_name = req_distinguished_name
+x509_extensions = v3_ca
+prompt = no
+[ req_distinguished_name ]
+C = FR
+ST = France
+L= Versailles
+O = ol26modk
+OU= office
+CN = dns.ol26modk.com
+emailAddress = support@ol26modk.com
+[ v3_ca ]
+basicConstraints = critical,CA:TRUE
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always,issuer:always
+[ v3_req ]
+keyUsage = keyEncipherment, dataEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+[ alt_names ]
+IP.1 = 192.168.90.41
+DNS.1 = dns1.ol26modk.com
+```   
+IP.1 is the IP address of `dns.ol26modk.com`.   
+
+Generate  CA.key and CA.crt.  
+`openssl genrsa -out /etc/ssl/private/CA.key 4096`  
+`openssl req -x509 -new -key /etc/pki/tls/private/CA.key  -sha256 -days 1430  -out /etc/pki/tls/certs/CA.crt  -extensions 'v3_ca' -config /etc/pki/tls/authority.conf`  
+
+Check CA.  
+`openssl x509 -in /etc/ssl/certs/CA.crt  -text -noout`   
+```  
+X509v3 Basic Constraints: critical
+                CA:TRUE
+X509v3 Authority Key Identifier: 
+                keyid:7E:C5:68:8C:D8:B2:94:A0:CA:B4:F5:9B:DA:36:FB:5B:29:D8:7F:7D
+                DirName:/C=FR/ST=France/L=Versailles/O=ol26modk/OU=office/CN=dns.ol26modk.com/emailAddress=support@ol26modk.com
+                serial:4C:12:01:58:60:A9:05:A7:E0:91:C8:0A:A5:DB:06:E1:37:B3:1A:9A
+```  
+
+```  
+chmod 400 /etc/ssl/private/CA.key  
+chmod 400 /etc/ssl/certs/CA.crt  
+```  
+
+You need to export CA.key and CA.crt for MariaDB, Openldap and Samba-Ad servers. 
   
 Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create freeradius.key and freeradius.crt.  
   
