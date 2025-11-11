@@ -226,12 +226,14 @@ http {
  - Certificat.  
 I need:  
 /etc/ssl/certs/daloradius.crt (to generate).  
-/etc/ssl/certs/CA.crt (already exists).  
+/etc/ssl/certs/CA.crt (to generate).  
 /etc/ssl/private/daloradius.key (to gnerate).  
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create daloradius.key and daloradius.crt.  
-  
-__IMPORTANT__ The CA.crt and CA.key of the Daloradius server must be the __same__ as the CA.crt and CA.key of the freeradius server.  
 
+__IMPORTANT__   
+The CA.crt and CA.key of the Daloradius server must be the __same__ as the CA.crt and CA.key of the freeradius server.  
+Import the new CA.crt and CA.key  from freeradius and overwrite the existing CA.crt and CA.key.
+
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create daloradius.key and daloradius.crt.  
   
 ```  
 openssl genrsa  -out /etc/ssl/private/daloradius.key 4096  
