@@ -3,7 +3,7 @@
   
 |01-  Synoptic|[02- SambaAD](./302SambaAD)|[03- PdnsRecursor](./303PdnsRecursor)|[04- Settings](./304Settings)|  
 |:---|:---|:---|:---|  
-|[05- Maintenance](./305Maintenance)|[06- Selinux](./306Selinuxl)|[07- GnomeShell](./307Gnomeshell) | |  
+|[05- Maintenance](./305Maintenance)|[06- Selinux](./306Selinux)|[07- GnomeShell](./307Gnomeshell) | |  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|  |  
 # 1 Sypnotic.  
  
