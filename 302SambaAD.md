@@ -287,7 +287,7 @@ In this example the authorized subnets are:
 allow 192.168.80.0/24  
 allow 192.168.60.0/24  
 allow 192.168.40.0/24  
-allow 192.168.49.0/24  
+allow 192.168.90.0/24  
 #listen only host  
 allow 127.0.0.0/8  
 ```  
