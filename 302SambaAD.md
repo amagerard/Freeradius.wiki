@@ -365,7 +365,18 @@ Apps  or System
   
 ```  
 The RSAT install is very long. Maybe more than an hour.  
-After install go to "All apps" and "Windows Tools" (Windows 11).  
+
+After install, return to Start and  go to "All" and "Windows Tools" (Windows 11).  
+Pin to start  "Active Directory Users and Computers".  
+Open file location "Groupe Policy Management" and Pin to Start.  
+Open file location 'DNS" and Pin to Start.  
+
+Return to Start.  
+You have the shortcuts: 
+- Active Directory Users and Computers.  
+- Groupe Policy Management.  
+- DNS.  
+To connect to the DNS server, enter the domain controller name, not the IP address.  
   
 ## 2.8 Samba-tool.  
 Samba-tool from Server SambaAd are scripts to create users and groups and other utilities.  
