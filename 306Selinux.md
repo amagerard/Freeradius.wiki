@@ -16,11 +16,6 @@ On a Server SambaAd Selinux is always permissive.
 As the selinux  errors are only displayed in permissive mode,  
 you can delete them.  
   
-  
-|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
-  
-See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
-  
 ## 6.1 Selinux permissive.  
 Check that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
