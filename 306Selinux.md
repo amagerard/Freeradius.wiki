@@ -6,8 +6,7 @@
 |[05- Maintenance](./305Maintenance)|06- Selinux|[07- GnomeShell](./307Gnomeshell) | |  
 |[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[OpenLdap](./201OpenLdap)|  |  
   
-  
-|[FreeRadius](./01FreeRadius)|[DaloRadius](./101DaloRadius)|[ADserver](./301ADserver)||  
+
 # 6. Selinux.  
   
 See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
