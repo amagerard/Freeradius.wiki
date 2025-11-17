@@ -11,7 +11,7 @@
   
 See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
   
-On a Server SambaAd Selinux is permissive.  
+On a Server SambaAd Selinux is always permissive.  
   
 As the selinux  errors are only displayed in permissive mode,  
 you can delete them.  
