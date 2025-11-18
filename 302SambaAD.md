@@ -390,25 +390,16 @@ But it is good to know that these scripts exist.
 Example:  
 group: cats  
 user: octo , bigcatop  
-domain: OCTOCAT  
+domain: DW.LEARN.LAN   
+The editor is vim.  
   
 Create groups.  
-`samba-tool group add cats --gid-number 8000 --nis-domain OCTOCAT --description "Cats group"`  
+`samba-tool group add cats --gid-number 8000 --nis-domain DW.LEARN.LAN --description "Cats group"`  
   
 Edit group.  
 `samba-tool group edit cats`  
   
-Create users.  
-```  
-samba-tool user create \  
-                octo 0ctOpass \  
-                  --given-name Octo --surname Cat --home-directory /home/octocat \  
-                  --uid octo --uid-number 10000 --gid-number 10000 \  
-                  --unix-home /home/octocat  \  
-                  --gecos 'Octo Cat' \  
-                  --nis-domain OCTOCAT \  
-                  --login-shell=/bin/bash  
-```  
+Create user.  
 `samba-tool user create bigcatop  vmDev8Pass!`  
   
 Display user information.  
@@ -442,11 +433,7 @@ Delete group.
 Delete user.  
 `samba-tool user delete  bigcatop`  
   
-  
-Change user password.  
-`samba-tool user password -U bigcatop`  
-  
-  
+   
 ### 2.8.2 DCs.  
 Samba-tool is the only way to manage a secondary SambaAd server.  
 A prerequisite on Microsoft's AD server training is recommended.  
