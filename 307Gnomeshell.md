@@ -23,8 +23,5 @@ Restart without the graphical interface.
 Remove GnomeShell.  
 `dnf groupremove  "Server with GUI"`  
   
-Remove Firewalld.  
-`dnf remove firewalld`  
-  
 Reinstall the missing packages.  
 `dnf install setroubleshoot wget open-vm-tools`  
