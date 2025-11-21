@@ -104,13 +104,14 @@ You must redo exactly all operations on the web interface and check for selinux 
   
 ## 6.4  Selinux enforcing.  
 If you managed to delete all the selinux messages, I say congratulations.  
-  
+
+Selinux with samba-ad  will always have permissive status.  
     
-Switching to selinux "enforcing".  
+Switching to selinux "Permissive".  
 `vi /etc/crontab`  
 ```  
-# enable selinux enforcing  
-#@reboot root setenforce 0  
+# enable selinux Permissive.  
+@reboot root setenforce 0  
 ```  
 restart your server.  
 `reboot` ou `init 6`  
