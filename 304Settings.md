@@ -268,10 +268,9 @@ Replace defaults by "defaults,acl,user_xattr,barrier=1"
 ```  
 ## 4.3 Rsyslog Samba AD.  
 `https://samba.tranquil.it/doc/en/samba_advanced_methods/samba_configure_rsyslog.html`  
-There is a samba file for log rotation.  
-`/etc/logrotate.d/samba`  
-I changed the name audi_samba.log to log.audit_samba.  
-log.audi_samba will be processed by `/etc/logrotate.d/samba`  
+
+There is a samba file for log rotation in `/etc/logrotate.d/samba`.  
+
 Add to the file `/etc/samba/smb.conf`:  
 `vi /etc/samba/smb.conf`  
 ```  
@@ -282,9 +281,12 @@ log level = 1 auth_json_audit:3@/var/log/samba/log.audit_samba\
 ```  
 `systemctl restart samba`  
 `systemctl restart rsyslog`  
+
  Create  log rotation for log.audit_samba.  
+
  From a __computer joined to the domain dw.learn.lan__,  
  before, sign out session and sign in session for generate logs.  
+
  From __SambaAD Server__.  
  `logrotate /etc/logrotate.d/samba  --verbose --force`  
  `ls -l /var/log/samba/old/log.audit_*`  
