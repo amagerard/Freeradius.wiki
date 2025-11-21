@@ -56,12 +56,6 @@ samba-tool dbcheck
 samba-tool ntacl sysvolcheck 
 systemctl start samba  
 ``` 
-__Only if you have a secondary server__.  
-Updating from 4.19 to 4.21 does not work with tis-sysvolsync (may 26, 2024).  
-You will not be able to synchronize Sysvol between the 2 controllers.  
-I think it is possible with modifications but I will not give you the procedure.  
-That will be for later.  
-  
 ## 5.2 Backup and restore with tar.  
 Backup.  
 `cd /var/lib`  
