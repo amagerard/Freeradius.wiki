@@ -307,7 +307,7 @@ log level = 1 auth_json_audit:3@/var/log/samba/log.audit_samba\
  ```  
  Install the utility fail2ban:  
 ```  
-# RedHat9 and derived distributions  
+# RedHat9 and derived distributions.  
 dnf install fail2ban  
 ```  
 Disable the firewalld  because it is ufw for me.  
