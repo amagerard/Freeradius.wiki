@@ -50,42 +50,75 @@ ntlm auth = mschapv2-and-ntlmv2-only
 ```  
 ### 4.2.5 Replace the certificate with a certificate validated by your Organization.  
 I need:  
-/etc/ssl/certs/thot.crt (to be created).  
+/etc/ssl/private/CA.key (to be created).  
 /etc/ssl/certs/CA.crt  (to be created).  
 /etc/ssl/private/thot.key (to be created).  
+/etc/ssl/certs/thot.crt (to be created).  
   
 This domain is : `dw.learn.lan`  
   
 To be created under Windows admin DNS RSAT:  
 Alias(CNAME): `dns.dw.learn.lan` with the host target `thot.dw.learn.lan`  
-  
-Server for CA.csr is  `dns.dw.learn.lan`  
-Server for thot.csr is `thot.dw.learn.lan`  
-  
-Repeat the [TemplateVM/certificate chapter 6.2.1](../../TemplateVM/wiki/06Certificates) procedure to create CA.key and CA.crt.  
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create thot.key and thot.crt.  
-  
-__Generate  certification Authority__.  
-Generate private key (RSA type key.  
-`openssl genrsa -out /etc/ssl/private/CA.key 4096`  
-Generate Certificate Signing Request (RSA type key).  
-`openssl req -new  -days 1460 -key /etc/ssl/private/CA.key -out /etc/ssl/certs/CA.csr`  
+
+Example :  
 ```  
 CountryName (2 letter code) [XX]:FR  
 State or Province Name (full name) []:France  
 Locality Name (eg, city) [Default City]:Versailles  
-Organization Name (eg, company) [Default Company Ltd]:dw.learn  
+Organization Name (eg, company) [Default Company Ltd]:dw.learn 
 Organizational Unit Name (eg, section) []:office  
 Common Name (eg, your name or your server's hostname) []:dns.dw.learn.lan  
 Email Address []:support@dw.learn.lan  
 ```  
-Generate SSL certificate With self signed CA (RSA type key).  
-`openssl x509 -req -days 1460 -in /etc/ssl/certs/CA.csr -out /etc/ssl/certs/CA.crt -signkey /etc/ssl/private/CA.key`  
-You get 3 certificates.  
-/etc/ssl/private/CA.key  
-/etc/ssl/certs/CA.csr  
-/etc/ssl/certs/CA.crt  
-  
+Edit a configuration file.  
+
+`vi /etc/pki/tls/authority.conf`  
+```  
+[ req ]
+distinguished_name = req_distinguished_name
+x509_extensions = v3_ca
+prompt = no
+[ req_distinguished_name ]
+C = FR
+ST = France
+L= Versailles
+O = dw.learn
+OU= office
+CN = dns.dw.learn.lan
+emailAddress = support@dw.learn.lan
+[ v3_ca ]
+basicConstraints = critical,CA:TRUE
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always,issuer:always
+[ v3_req ]
+keyUsage = keyEncipherment, dataEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+[ alt_names ]
+IP.1 = 192.168.40.47
+DNS.1 = dns.dw.learn.lan
+```   
+IP.1 is the IP address of `dns.dw.learn.lan`.   
+
+Generate  CA.key and CA.crt.  
+`openssl genrsa -out /etc/ssl/private/CA.key`  
+`openssl req -x509 -new -key /etc/pki/tls/private/CA.key  -sha256 -days 1460  -out /etc/pki/tls/certs/CA.crt  -extensions 'v3_ca' -config /etc/pki/tls/authority.conf`  
+
+Check CA.  
+`openssl x509 -in /etc/ssl/certs/CA.crt  -text -noout`   
+```  
+X509v3 Basic Constraints: critical
+                CA:TRUE
+X509v3 Authority Key Identifier: 
+                keyid:7E:C5:68:8C:D8:B2:94:A0:CA:B4:F5:9B:DA:36:FB:5B:29:D8:7F:7D
+                DirName:/C=FR/ST=France/L=Versailles/O=dw.learn/OU=office/CN=dns.dw.learn.lan/emailAddress=support@dw.learn.lan
+                serial:4C:12:01:58:60:A9:05:A7:E0:91:C8:0A:A5:DB:06:E1:37:B3:1A:9A
+```  
+
+```  
+chmod 400 /etc/ssl/private/CA.key  
+chmod 400 /etc/ssl/certs/CA.crt  
+```  
 __Server Self-signed certificate__.  
 Generate private key.  
 `openssl genrsa  -out /etc/ssl/private/thot.key 4096`  
@@ -101,15 +134,14 @@ Common Name (eg, your name or your server's hostname) []:thot.dw.learn.lan
 Email Address []:support@dw.learn.lan  
 ```  
 Generate SSL certificate with self signed CA.  
+[See chapter 6.2.1.2: Server configuration for future CSR requests for the settings of the openssl.cnf file.](../../TemplateVM/wiki/06Certificates)   
+
 `openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/thot.crt -in /etc/ssl/certs/thot.csr`  
-You get 3 certificates.  
-/etc/ssl/private/thot.key  
-/etc/ssl/certs/thot.csr  
-/etc/ssl/certs/thot.crt  
-  
-`chmod 400 /etc/ssl/certs/CA.crt`  
-`chmod 400 /etc/ssl/certs/thot.crt`  
-`chmod 600 /etc/ssl/private/thot.key`  
+
+```  
+chmod 400 /etc/ssl/certs/thot.crt  
+chmod 600 /etc/ssl/private/thot.key  
+```  
 
 Add in smb.conf.  
 `vi /etc/samba/smb.conf`  
