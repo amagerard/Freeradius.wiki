@@ -113,7 +113,7 @@ Check the useful packages to install.
   
 ### 2.5.1 Repository.  
 The installation made by `samba.tranquil.it`.  
-It's version 4.21 February 16, 2025.  
+It's version 4.23 November 10, 2025.  
 `https://samba.tranquil.it/redhat9/`  
 The documentation is on the site.  
 `https://samba.tranquil.it/doc/en/samba_config_server/redhat8/server_install_samba_redhat.html`  
@@ -128,7 +128,7 @@ Add these lines.
 ```  
 [tis-samba]  
 name=tis-samba  
-baseurl=https://samba.tranquil.it/redhat9/samba-4.21/  
+baseurl=https://samba.tranquil.it/redhat9/samba-4.23/  
 gpgcheck=1  
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-9  
 ```  
