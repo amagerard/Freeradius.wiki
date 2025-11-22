@@ -133,7 +133,7 @@ Organizational Unit Name (eg, section) []:office
 Common Name (eg, your name or your server's hostname) []:thot.dw.learn.lan  
 Email Address []:support@dw.learn.lan  
 ```  
-Generate SSL certificate with self signed CA.  
+__Generate SSL certificate with self signed CA__.  
 [See chapter 6.2.1.2: Server configuration for future CSR requests for the settings of the openssl.cnf file.](../../TemplateVM/wiki/06Certificates)   
 
 `openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/thot.crt -in /etc/ssl/certs/thot.csr`  
