@@ -32,6 +32,7 @@ enforcing
 Stop services.  
 `systemctl stop samba`  
 `systemctl stop fail2ban`  
+`systemctl stop pdns-recursor`  
   
 Clean journalctl.  
 `journalctl --user --flush --rotate --vacuum-time=1s`  
@@ -94,7 +95,8 @@ Check services.
 `systemctl status samba`  
 `systemctl start fail2ban`  
 `systemctl status fail2ban`   
-
+`systemctl start pdns-recursor`  
+`systemctl status pdns-recursor`  
   
 But this is not enough.  
 
