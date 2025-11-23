@@ -22,7 +22,7 @@ Servers name:
 `dns1.ol26modk.com`  
 See [AD synoptic](./301ADserver).  
 
-__Warning__. 
+__Warning__.  
 FreeRADIUS DNS queries are handled by `dns1.ol26modk.com`.  
 However, to integrate FreeRADIUS with the dw.learn.lan domain, the DNS server must be Samba-AD.  
 The solution to avoid changing the default FreeRADIUS DNS server is to make the change on the `dns1.ol26modk.com` Server.  
