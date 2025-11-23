@@ -146,7 +146,8 @@ EnvironmentFile=-/etc/sysconfig/radiusd
 # Limit memory to 2G this is fine for %99.99 of deployments.  FreeRADIUS  
 # is not memory hungry, if it's using more than this, then there's probably  
 # a leak somewhere.  
-MemoryLimit=2G  
+#MemoryLimit=2G  
+MemoryMax=2G  
   
 RuntimeDirectory=radiusd  radiusd/tmp  
 RuntimeDirectoryMode=0775  
@@ -162,12 +163,15 @@ ExecReload=/bin/kill -HUP $MAINPID
   
 #  Don't elevate privileges after starting  
 NoNewPrivileges=true  
+
+# Control socket virtual servers typically create files in  
+# the runtime directory.  If this is not kept, FreeRADIUS can't  
+# be started in debug mode if those virtual servers are enabled.  
+RuntimeDirectoryPreserve=yes
+
 # Allow binding to secure ports, broadcast addresses, and raw interfaces.  
-#  
-# This list of capabilities may not be exhaustive, and needs  
-# further testing. Please uncomment, test, and report any issues.  
-#CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_BROADCAST CAP_NET_RAW CAP_SETUID CAP_SETGID CAP_CHOWN CAP_DAC_OVERRIDE  
-  
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_BROADCAST CAP_NET_RAW CAP_SETUID CAP_SETGID CAP_CHOWN CAP_DAC_OVERRIDE  
+
 # Private /tmp that isn't shared by other processes  
 PrivateTmp=true  
   
@@ -317,7 +321,7 @@ Add dadrad to the wbpriv  group.
 `usermod -aG wbpriv dadrad`  
   
 The procedure follows this wiki.  
-`https://wiki.freeradius.org/guide/freeradius-active-directory-integration-howto`  
+`https://wiki.freeradius.org/guide/HOWTO#integrating-with-active-directory`  
   
 ### 7.8.2 Samba.  
 Edit the file smb.conf.  
