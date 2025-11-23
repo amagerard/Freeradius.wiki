@@ -665,7 +665,7 @@ client linksys2 {
 #ip du linksys2.  
      ipaddr = 192.168.5.1  
 # Shared key.  
-     secret = CDjA#3r3bA53n  
+     secret = CDjA#3r3bA83n  
 }  
 ```  
 ## 7.13 Proxy.  
