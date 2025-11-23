@@ -16,14 +16,18 @@ This procedure is based on this example.
 Ip freeradius:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.50.41`  
 Ip SambaAD thot   :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.40.47`  
 Ip dns1 :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.90.41`  
-Ip mail :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `192.168.60.50`  
 Domain controller :&nbsp;&nbsp;&nbsp;&nbsp; `dw.learn.lan`  
 Servers name:  
 `freeradius.ol26modk.com`  
 `dns1.ol26modk.com`  
-`mail.ol26modk.com`  
 See [AD synoptic](./301ADserver).  
-  
+
+__Warning__. 
+FreeRADIUS DNS queries are handled by `dns1.ol26modk.com`.  
+However, to integrate FreeRADIUS with the dw.learn.lan domain, the DNS server must be Samba-AD.  
+The solution to avoid changing the default FreeRADIUS DNS server is to make the change on the `dns1.ol26modk.com` Server.  
+It is the pdns-recursor service from `dns1.ol26modk.com` which redirects DNS  dw.learn.lan requests to Samba-AD.   
+ 
   
 ## 7.2 SambaAD.  
 Samba-AD is a GPLv3 licensed opensource software that  
