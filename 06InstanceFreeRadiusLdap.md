@@ -276,7 +276,7 @@ client linksys2 {
 #ip du linksys2.  
      ipaddr = 192.168.5.1  
 # Shared key.  
-     secret = ABjA#3r3bAB6n  
+     secret = CDjA#3r3bA83n  
 }  
 ```  
 Change  value `require_message_authenticator = yes`.  
