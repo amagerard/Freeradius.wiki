@@ -579,8 +579,8 @@ tls-config tls-common {
 private_key_file = /etc/pki/tls/private/freeradius.key  
 certificate_file = /etc/pki/tls/certs/freeradius.crt  
 ca_file = /etc/pki/tls/certs/CA.crt  
-random_file = /dev/urandom  
-ca_path = /etc/pki/tls/certs  
+ca_path = /etc/pki/tls/certs
+random_file = /dev/urandom
   
 #  EAP-TTLS -- Tunneled TLS  
  ttls {  
