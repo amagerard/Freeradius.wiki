@@ -406,15 +406,16 @@ Edit the file nsswitch.conf.
 Modify or add only the lines.  
 `vi /etc/nsswitch.conf`  
 ```  
-# In order of likelihood of use to accelerate lookup.  
 passwd:     files winbind systemd  
-shadow:     files winbind  
 group:      files winbind systemd  
-hosts:      files dns myhostname  
-services:   files winbind  
 netgroup:   files winbind  
 automount:  files winbind  
-  
+services:   files winbind  
+
+# In order of likelihood of use to accelerate lookup.  
+shadow:     files winbind  
+hosts:      files dns myhostname  
+
 aliases:    files  
 ethers:     files  
 gshadow:    files  
