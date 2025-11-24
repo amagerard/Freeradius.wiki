@@ -141,7 +141,7 @@ chmod 400 /etc/ssl/private/CA.key
 chmod 400 /etc/ssl/certs/CA.crt  
 ```  
 
-You need to export CA.key and CA.crt for MariaDB, Openldap and Samba-Ad servers. 
+You need to export CA.key and CA.crt for MariaDB, Openldap. 
   
 Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create freeradius.key and freeradius.crt.  
   
