@@ -1,5 +1,5 @@
 [HOME](../../TemplateVM/wiki/home)  
-### RedHat/SambaAd  
+### RedHat9/SambaAd  
   
 |[01- Synoptic](./301ADserver)|[02- Samba-AD](./302SambaAD)|[03- PdnsRecursor](./304PdnsRecursor)| [04- Settings](./304Settings)|  
 |:---|:---|:---|:---|  
