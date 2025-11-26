@@ -1,4 +1,4 @@
-[Home](../../TemplateVM/wiki/home)  
+[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
 ### RedHat10/DaloRadius  
   
 |01 Synoptic|[02 Network](./502Network)|[03 Daloradius](./503DaloRadius)|[04 Selinux](./504Selinux)|  
