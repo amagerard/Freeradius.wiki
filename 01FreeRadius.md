@@ -1,5 +1,5 @@
   
-[Redhat/FreeRadius](../../FreeRadius/wiki/home)  
+[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
 ### RedHat9/FreeRadius  
 |01 Sypnoptic|[02 Network](./02Network)|[03 FreeRadius](./03FreeRadius)|[04 InstanceDefault](./04InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
