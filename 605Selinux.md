@@ -1,4 +1,4 @@
-[HOME](../../TemplateVM/wiki/home)  
+[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
   
 ### RedHat10penLdap  
   
