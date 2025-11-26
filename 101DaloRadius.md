@@ -1,5 +1,5 @@
 [HOME](../../TemplateVM/wiki/home)  
-### RedHat/DaloRadius  
+### RedHat9/DaloRadius  
   
 |01 Synoptic|[02 Network](./102Network)|[03 Daloradius](./103DaloRadius)|[04 Selinux](./104Selinux)|  
 |:---|:---|:---|:---|  
