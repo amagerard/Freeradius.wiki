@@ -1,4 +1,4 @@
-[HOME](../../TemplateVM/wiki/home)  
+[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
 ### RedHat10/SambaAd  
   
 |[01-  Synoptic](./701ADserver)|02- SambaAD|[03- PdnsRecursor](./703PdnsRecursor)|[04- Settings](./704Settings)|  
