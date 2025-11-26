@@ -1,4 +1,4 @@
-[HOME](../../TemplateVM/wiki/home)  
+[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
 ### RedHat10/OpenLdap  
   
 |01 Synoptic|[02 Network](./602Network)|[03 Openldap](./603OpenLdap)|[04 PhpLdapAdmin](./604PhpLdapAdmin)|  
