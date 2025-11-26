@@ -1,5 +1,5 @@
 [HOME](../../TemplateVM/wiki/home)  
-### RedHat/OpenLdap  
+### RedHat9/OpenLdap  
 |[01 Synoptic](./201OpenLdap)|[02 Network](./202Network)|[03 Openldap](./203OpenLdap)|[04 PhpLdapAdmin](./204PhpLdapAdmin)|  
 |:---|:---|:---|:---|  
 |[05 Selinux](./205Selinux)|[06 GnomeShell](./206GnomeShell)|[07 Troubleshoots](./207Troubleshoots)|08 Backup|  
