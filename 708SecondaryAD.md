@@ -1,3 +1,6 @@
+[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
+### RedHat10/SambaAd  
+
 |[01- Sypnotic](./701ADserver)|[02- SambaAD](./702SambaAD)|[03- PdnsRecursor](./703PdnsRecursor)|[04- Settings](./704Settings)|  
 |:---|:---|:---|:---|  
 |[05- Maintenance](./705Maintenance)|[06- Selinux](./706Selinuxl)|[07- GnomeShell](./707Gnomeshell) |08- Secondary|  
