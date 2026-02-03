@@ -1,3 +1,8 @@
+|[01- Sypnotic](./701ADserver)|[02- SambaAD](./702SambaAD)|[03- PdnsRecursor](./703PdnsRecursor)|[04- Settings](./704Settings)|  
+|:---|:---|:---|:---|  
+|[05- Maintenance](./705Maintenance)|[06- Selinux](./706Selinuxl)|[07- GnomeShell](./707Gnomeshell) |08- Secondary|  
+|[FreeRadius](./401FreeRadius)|[DaloRadius](.501DaloRadius)|[OpenLdap](./601OpenLdap)|  | 
+
 # 8. Secondary Samba-AD.  
 ## Prerequisite.  
 See `https://samba.tranquil.it/doc/en/samba_config_server/redhat8/server_secondary_redhat.html`.  
