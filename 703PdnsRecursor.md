@@ -57,7 +57,7 @@ recursor:
   - zone: .  
     recurse: true  
     forwarders:  
-    - 1.1.1.1  
+    - 192.168.90.41  
 # This is the default on older versions of pdns-recursor.  
   security_poll_suffix: ''  
   setgid: pdns-recursor  
