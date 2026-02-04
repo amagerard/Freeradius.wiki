@@ -25,7 +25,7 @@ to your subscribers' DNS requests as quickly as possible.
 I am using pdns-recursor to do the redirect.  
 Operation:  
 Pdns-recursor responds to all dns requests on port 4343.  
-These requests are redirect to another dns server.  
+These requests are redirect to another dns server 1692.168.90.41.  
   
 ## 3.2 Installation.  
 Download pdns-recursor-5.  
