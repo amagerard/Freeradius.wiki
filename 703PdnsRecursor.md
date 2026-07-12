@@ -11,10 +11,8 @@
   
 # 3. Pdns-Recursor.  
   
-__Warning__  
-Tuesday, November 18, 2025, pdns-recursor does not exist in the epel 10 repositories.  
-I use the  version 5.3.   
-  
+Pdns-recursor is found in epel-release.  
+
 PowerDNS Recursor is a highly efficient,  
 low-latency DNS caching server that guarantees the right web site  
 or other online resource is returned in response  
@@ -28,45 +26,38 @@ Pdns-recursor responds to all dns requests on port 4343.
 These requests are redirect to another dns server 1692.168.90.41.  
   
 ## 3.2 Installation.  
-Download pdns-recursor-5.  
-`cd /tmp`  
-`wget https://repo.powerdns.com/centos/x86_64/10/rec-53/pdns-recursor-5.3.0-1pdns.el10.x86_64.rpm`  
-Install dependencies.  
-`dnf install boost-context  boost-filesystem  net-snmp-agent-libs libsodium luajit`  
-Install the package.  
-`rpm -ivh pdns-recursor-5.3.0-1pdns.el10.x86_64.rpm`  
-  
+`dnf install epel-release`  
+`dnf install pdns-recursor`  
+
 ## 3.3  Pdns-recursor.  
   
 __Warning__  
 The configuration file has changed.  
 It is in the form of yaml.  
-It is possible to convert an old recursor.conf configuration file with the command "rec_control show-yaml recursor.conf".  
+It is possible to convert an old recursor.conf (pdns-recursor 4.8.9) configuration file with the command "rec_control show-yaml recursor.conf".  
   
-`mv /etc/pdns-recursor/recursor.conf  /etc/pdns-recursor/recursor.conf_ori`  
+`cp /etc/pdns-recursor/recursor.conf  /etc/pdns-recursor/recursor.conf_ori`  
 `vi /etc/pdns-recursor/recursor.conf`  
 ```  
-incoming:  
-# local-address IP addresses to listen on  
-  listen:  
-  - 127.0.0.1  
-# local-port   port to listen on  
-  port: 4343  
-recursor:  
-  forward_zones_recurse:  
-  - zone: .  
-    recurse: true  
-    forwarders:  
-    - 192.168.90.41  
-# This is the default on older versions of pdns-recursor.  
-  security_poll_suffix: ''  
-  setgid: pdns-recursor  
-  setuid: pdns-recursor  
-# Validation result: OK  
-# End of converted recursor.conf  
-# This configuration was converted from the recursor.conf file in pdns-recursor 4.8.9.  
-# The script is :  
-#  rec_control show-yaml recursor.conf  
+...
+##### IP addresses to listen on, separated by spaces or commas. Also accepts ports.
+    listen:
+    - 127.0.0.1 
+...
+##### port to listen on
+    port: 4343
+...
+######### SECTION recursor #########
+recursor:
+....
+ ##### Zones for which we forward queries with recursion bit, comma separated domain=ip pairs
+   forward_zones_recurse: 
+   - zone: . 
+     recurse: true
+     forwarders:
+     - 192.168.90.41
+##### Sequence of ForwardingCatalogZone
+...
 ```  
 `systemctl enable --now  pdns-recursor`  
   
