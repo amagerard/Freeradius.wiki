@@ -3,7 +3,7 @@
   
 |[01-  Synoptic](./701ADserver)|[02- SambaAD](./702SambaAD)|[03- PdnsRecursor](./703PdnsRecursor)|04- Settings|  
 |:---|:---|:---|:---|  
-|[05- Maintenance](./705Maintenance)|[06- Selinux](./706Selinuxl)|[07- GnomeShell](./707Gnomeshell) |[08- SecondaryAD](./708SecondaryAD) |  
+|[05- Maintenance](./705Maintenance)|[06- Selinux](./706Selinux)|[07- GnomeShell](./707Gnomeshell) |[08- SecondaryAD](./708SecondaryAD) |  
 |[FreeRadius](./401FreeRadius)|[DaloRadius](.501DaloRadius)|[OpenLdap](./601OpenLdap)|  |  
   
   
