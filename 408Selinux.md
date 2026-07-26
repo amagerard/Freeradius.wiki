@@ -1,5 +1,5 @@
-[RedHat10/FreeRadius](../../FreeRadius/wiki/home)  
-### Redhat/FreeRadius  
+[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
+### Redhat10/FreeRadius  
 |[01 Sypnoptic](./401FreeRadius)|[02 Network](./402Network)|[03 FreeRadius](./403FreeRadius)|[04 InstanceDefault](./404InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
 |[05 InstanceSql](./405InstanceFreeRadiusSql)|[06 InstanceLdap](./406InstanceFreeRadiusLdap)|[07 InstanceAD](./407InstanceFreeRadiusAD)|08 Selinux|[09 GnomeShell](./409GnomeShell)|  
