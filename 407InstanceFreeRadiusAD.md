@@ -1,9 +1,12 @@
-[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
+[Home](../../TemplateVM/wiki/home)  
 ### RedHat10/FreeRadius  
 |[01 Sypnoptic](./401FreeRadius)|[02 Network](./402Network)|[03 FreeRadius](./403FreeRadius)|[04 InstanceDefault](./404InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
 |[05 InstanceSql](./405InstanceFreeRadiusSql)|[06 InstanceLdap](./406InstanceFreeRadiusLdap)|07 InstanceAD|[08 Selinux](./408Selinux)|[09 GnomeShell](./409GnomeShell)|  
-|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[SambaAD](./701ADserver)|  |  |  
+  
+  
+|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
   
   
 # 7. Instance Freeradius-ad.  
@@ -22,11 +25,10 @@ Domain controller :&nbsp;&nbsp;&nbsp;&nbsp; `dw.learn.lan`
 Servers name:  
 `freeradius.ol26modk.com`  
 `dns1.ol26modk.com`  
-See [AD synoptic](./701ADserver).  
   
 __Warning__.  
 FreeRADIUS DNS queries are handled by `dns1.ol26modk.com`.  
-However, to integrate FreeRADIUS with the dw.learn.lan domain, the DNS server must be Samba-AD.  
+However, to join FreeRADIUS to the dw.learn.lan domain, the DNS server must be Samba-AD.  
 The solution to avoid changing the default FreeRADIUS DNS server is to make the change on the `dns1.ol26modk.com` Server.  
 It is the pdns-recursor service from `dns1.ol26modk.com` which redirects DNS  dw.learn.lan requests to Samba-AD.  
   
@@ -59,7 +61,7 @@ Stop the pdns and pdns-recursor services.
   
 Open a terminal console  on DNS1.  
 This is already done if you have installed my DNS server.  
-This is pdns-recursor 5.3.0 version.  
+This is pdns-recursor 5.4.9 version.  
   
 `vi /etc/pdns-recursor/recursor.conf`  
 ```  
@@ -90,17 +92,64 @@ Address: 192.168.40.47
 `groupadd dadrad`  
 `useradd  -g dadrad  -s /bin/false  -d /etc/freeradius-ad dadrad`  
   
+The domain controller and the FreeRADIUS server share the same certificate authority.  
+```  
+/etc/pki/tls/private/freeradius-dw-learn-ecc.key (to be created)  
+/etc/pki/tls/certs/freeradius-dw-learn-ecc.crt (to be created)  
+/etc/pki/tls/private/CA-dw-learn-ecc.key (import from thot.dw.learn.lan)  
+/etc/pki/tls/certs/CA-dw-learn-ecc.crt  (import from thot.dw.learn.lan)  
+```  
+  
+Import the  CA-dw-learn-ecc.crt and CA-dw-learn-ecc.key  from `thot.dw.learn.lan`  server.  
+  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/106Certificates) procedure to create freeradius-dw-learn-ecc.key and freeradius-dw-learn-ecc.crt.  
+  
+Modify the private key and the certificate authority (CA) certificate in the openssl.cnf file.  
+`cp  /etc/pki/tls/openssl.cnf_ecc  /etc/pki/tls/openssl.cnf_dw-learn-ecc`  
+`vi /etc/pki/tls/openssl.cnf_dw-learn-ecc`  
+```  
+certificate     = $dir/certs/CA-dw-learn-ecc.crt  # The CA certificate  
+private_key     = $dir/private/CA-dw-learn-ecc.key  # The private key  
+```  
+Copy "openssl.cnf_radius-ecc" and overwrite "openssl.cnf".  
+` cp /etc/pki/tls/openssl.cnf_dw-learn-ecc   /etc/pki/tls/openssl.cnf`  
+  
+  
+`openssl ecparam -genkey -name prime256v1 -noout -out /etc/ssl/private/freeradius-dw-learn-ecc.key`  
+`openssl req -new  -days 365 -key /etc/ssl/private/freeradius-dw-learn-ecc.key -out /etc/ssl/certs/freeradius-dw-learn-ecc.csr`  
+```  
+Country Name (2 letter code) [XX]:FR  
+State or Province Name (full name) []:France  
+Locality Name (eg, city) [Default City]:Versailles  
+Organization Name (eg, company) [Default Company Ltd]:dw.learn  
+Organizational Unit Name (eg, section) []:office  
+Common Name (eg, your name or your server's hostname) []:freeradius.dw.learn.lan  
+Email Address []:support@dw.learn.lan  
+```  
+`openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/freeradius-dw-learn-ecc.crt -in /etc/ssl/certs/freeradius-dw-learn-ecc.csr`  
+  
+```  
+chmod 400 /etc/pki/tls/private/freeradius-dw-learn-ecc.key  
+chmod 400 /etc/pki/tls/certs/freeradius-dw-learn-ecc.crt  
+chmod 400 /etc/pki/tls/private/CA-dw-learn-ecc.key  
+chmod 400 /etc/pki/tls/certs/CA-dw-learn-ecc.crt  
+```  
+  
 Give permissions for dadrad.  
-`setfacl  -m u:dadrad:rx /etc/pki/tls/private/freeradius-ecc.key`  
-`setfacl  -m u:dadrad:rx /etc/pki/tls/certs/freeradius-ecc.crt`  
-`setfacl  -m u:dadrad:rx /etc/pki/tls/private/CA-ecc.key`  
-`setfacl  -m u:dadrad:rx /etc/pki/tls/certs/CA-ecc.crt`  
+```  
+setfacl  -m u:dadrad:rx /etc/pki/tls/private/freeradius-dw-learn-ecc.key  
+setfacl  -m u:dadrad:rx /etc/pki/tls/certs/freeradius-dw-learn-ecc.crt  
+setfacl  -m u:dadrad:rx /etc/pki/tls/private/CA-dw-learn-ecc.key  
+setfacl  -m u:dadrad:rx /etc/pki/tls/certs/CA-dw-learn-ecc.crt  
+```  
+  
   
 ## 7.5 Freeradius-ad installation.  
 Copy  /etc/raddb    to  /etc/freeradius-ad.  
 `cp -R /etc/raddb/* /etc/freeradius-ad/`  
 `chgrp -R dadrad /etc/freeradius-ad`  
 ## 7.6 Configuration.  
+Modify only these lines.  
 `vi /etc/freeradius-ad/radiusd.conf`  
 ```  
 prefix = /usr  
@@ -129,36 +178,40 @@ Create the directory for the logs.
 #Type Path            Mode         UID      GID    Age      Argument  
 d /run/freeradius-ad   0775       root     dadrad    -        -  
 ```  
-You must restart to activate  
-"/usr/lib/tmpfiles.d/freeradius-ad.conf"  
+You must restart to enable `/usr/lib/tmpfiles.d/freeradius-ad.conf`.  
 `reboot`  
   
 Copy the service radiusd.service to freeradius-ad.service.  
 See [InstanceDefault chapter 4.1](./404InstanceDefault).  
 `cp /opt/freeradius/redhat/radiusd.service /usr/lib/systemd/system/freeradius-ad.service`  
- Edit the file.  
+ Modify the file.  
 `vi /usr/lib/systemd/system/freeradius-ad.service`  
 ```  
+[Unit]  
+Description=FreeRADIUS multi-protocol policy server  
+After=network-online.target  
+Documentation=man:radiusd(8) man:radiusd.conf(5) http://wiki.freeradius.org/ https://www.freeradius.org/documentation/  
+  
 [Service]  
 Type=forking  
 WatchdogSec=0  
 NotifyAccess=all  
 EnvironmentFile=-/etc/sysconfig/radiusd  
+  
 # FreeRADIUS can do static evaluation of policy language rules based  
 # on environmental variables which is very useful for doing per-host  
 # customization.  
 # Unfortunately systemd does not allow variable substitutions such  
 # as %H or $(hostname) in the EnvironmentFile.  
 # We provide HOSTNAME here for convenience.  
- Environment=HOSTNAME=%H  
+Environment=HOSTNAME=%H  
   
 # Limit memory to 2G this is fine for %99.99 of deployments.  FreeRADIUS  
 # is not memory hungry, if it's using more than this, then there's probably  
 # a leak somewhere.  
-#MemoryLimit=2G  
 MemoryMax=2G  
   
-RuntimeDirectory=radiusd  radiusd/tmp  
+RuntimeDirectory=radiusd radiusd/tmp  
 RuntimeDirectoryMode=0775  
 User=dadrad  
 Group=dadrad  
@@ -167,7 +220,7 @@ PIDFile=/run/freeradius-ad/freeradius-ad.pid
 ExecStart=/usr/sbin/radiusd -d /etc/freeradius-ad -l /var/log/freeradius-ad/radius.log  
 Restart=on-failure  
 RestartSec=5  
-ExecReload=/usr/sbin/radiusd -d  /etc/freeradius-ad -l /var/log/freeradius-ad/radius.log  
+ExecReload=/usr/sbin/radiusd -d /etc/freeradius-ad -l /var/log/freeradius-ad/radius.log  
 ExecReload=/bin/kill -HUP $MAINPID  
   
 #  Don't elevate privileges after starting  
@@ -180,7 +233,6 @@ RuntimeDirectoryPreserve=yes
   
 # Allow binding to secure ports, broadcast addresses, and raw interfaces.  
 AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_BROADCAST CAP_NET_RAW CAP_SETUID CAP_SETGID CAP_CHOWN CAP_DAC_OVERRIDE  
-  
   
 # Private /tmp that isn't shared by other processes  
 PrivateTmp=true  
@@ -198,13 +250,14 @@ ProtectKernelTunables=true
 SystemCallArchitectures=native  
   
 # We shouldn't be writing to the configuration directory  
-ReadOnlyDirectories=/etc/freeradius-ad/  
+ReadOnlyDirectories=/etc/freeradius-ad  
   
 # We can read and write to the log directory.  
 ReadWriteDirectories=/var/log/freeradius-ad/  
   
 [Install]  
 WantedBy=multi-user.target  
+  
 ```  
   
 ### 7.7.2 Change ports of `sites-available/default`.  
@@ -275,9 +328,7 @@ listen {
         #  
         if (1) {  
 ....  
- ```  
- Restart the server.  
- `reboot` or `init 6`  
+```  
   
 ## 7.8 Join to domain controller.  
 The prerequisite to join a server in an AD domain is to put the AD server in DNS.  
@@ -289,6 +340,14 @@ The pdns-recursor service on the dns1 server attributes the good server for ever
 - the other domain  is the Cloudflare `1.1.1.1`.  
   
 From the freeradius server.  
+  
+Modify the hosts file.  
+`vi /etc/hosts`  
+```  
+#127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
+127.0.0.1     localhost  
+192.168.50.41   freeradius.dw.learn.lan  freeradius.ol26modk.com freeradius  
+```  
   
 `cat /etc/resolv.conf`  
 ```  
@@ -344,24 +403,18 @@ Modify or add only the lines.
   
         passdb backend = tdbsam  
   
+        winbind use default domain = no  
+        password server = thot.dw.learn.lan  
+        realm = dw.learn.lan  
+  
         printing = cups  
         printcap name = cups  
-        load printers = yes  
+        load printers = no  
         cups options = raw  
   
-##================ Share Definitions =============  
+         # Install samba-usershares package for support  
+         include = /etc/samba/usershares.conf  
   
-       winbind use default domain = no  
-       password server = thot.dw.learn.lan  
-       realm = dw.learn.lan  
-  
-[homes]  
-        comment = Home Directories  
-        valid users = %S, %D%w%S  
-        browseable = No  
-        read only = No  
-        writable = yes  
-        inherit acls = Yes  
   
 ```  
 ### 7.8.3 Krb5.  
@@ -376,7 +429,8 @@ Respect capital and tiny.
     renew_lifetime = 7d  
     forwardable = true  
     rdns = false  
-    pkinit_anchors = FILE:/etc/pki/tls/certs/ca-bundle.crt  
+    #pkinit_anchors = FILE:/etc/pki/tls/certs/ca-bundle.crt  
+    pkinit_anchors = FILE:/etc/pki/tls/certs/CA-dw-learn.crt  
     spake_preauth_groups = edwards25519  
     dns_canonicalize_hostname = fallback  
     qualify_shortname = ""  
@@ -395,7 +449,7 @@ DW.LEARN.LAN = {
    dw.learn.lan  = DW.LEARN.LAN  
   
 [kdc]  
-profile = /var/kerberos/krb5ikdc/kdc.conf  
+profile = /var/kerberos/krb5kdc/kdc.conf  
   
 [appdefaults]  
 pam = {  
@@ -424,8 +478,6 @@ automount:  files winbind
 aliases:    files  
 ethers:     files  
 gshadow:    files  
-# Allow initgroups to default to the setting for group.  
-# initgroups: files  
 networks:   files dns  
 protocols:  files winbind  
 publickey:  files  
@@ -435,28 +487,32 @@ rpc:        files
 `systemctl enable --now smb`  
 `systemctl enable --now nmb`  
   
-### 7.8.6 Hosts.  
-Edit the file hosts.  
-`vi /etc/hosts`  
+  
+### 7.8.6 Firewall.  
+Add rules for firewall.  
+`vi /etc/ufw/applications.d/ufw-custom`  
 ```  
-#127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
-127.0.0.1     localhost  
-192.168.50.41   freeradius.dw.learn.lan  freeradius.ol26modk.com freeradius  
+[SRVADS]  
+title=SRVADS  
+description=Firewall access srvads  
+ports=88,135,389,445,464,636,3268,3269,49152:65535/tcp|88,389,464/udp  
 ```  
-### 7.8.7 Firewall.  
-`ufw allow OUT CIFS`  
-`ufw allow OUT 'Kerberos Full'`  
 `ufw reload`  
+  
+SRVADS permitted for outbound traffic only, destined for the AD server zone.  
+  
+`ufw allow OUT from any to 192.168.40.0/24  app SRVADS`  
 `ufw status verbose`  
 ```  
-Status: active  
-Logging: on (medium)  
+État : actif  
+Journalisation : on (medium)  
 Default: deny (incoming), deny (outgoing), disabled (routed)  
-New profiles: skip  
+Nouveaux profils : skip  
   
-To                         Action      From  
---                         ------      ----  
-22                         ALLOW IN    192.168.20.0/29  
+Vers                       Action      De  
+----                       ------      --  
+22/tcp (SSH)               ALLOW IN    192.168.10.1  
+  
 1812,1813/tcp (RADIUS 1812) ALLOW IN    Anywhere  
 1812,1813/udp (RADIUS 1812) ALLOW IN    Anywhere  
 2812,2813/tcp (RADIUS 2812) ALLOW IN    Anywhere  
@@ -465,31 +521,27 @@ To                         Action      From
 3812,3813/udp (RADIUS 3812) ALLOW IN    Anywhere  
   
 80,443/tcp (WWW Full)      ALLOW OUT   Anywhere  
-25/tcp (SMTP)              ALLOW OUT   Anywhere  
 53 (DNS)                   ALLOW OUT   Anywhere  
-67,68/udp (DHCP)           ALLOW OUT   Anywhere  
-123/udp (NTP2)             ALLOW OUT   Anywhere  
+123                        ALLOW OUT   Anywhere  
 465/tcp (SMTP SSL)         ALLOW OUT   Anywhere  
 587/tcp (SMTP TLS)         ALLOW OUT   Anywhere  
-993/tcp (IMAP SSL)         ALLOW OUT   Anywhere  
 143/tcp (IMAP TLS)         ALLOW OUT   Anywhere  
-3306/tcp (MYSQL)           ALLOW OUT   Anywhere  
-389                        ALLOW OUT   Anywhere  
-137,138/udp (CIFS)         ALLOW OUT   Anywhere  
-139,445/tcp (CIFS)         ALLOW OUT   Anywhere  
-88,749/tcp (Kerberos Full) ALLOW OUT   Anywhere  
-464/udp (Kerberos Full)    ALLOW OUT   Anywhere  
-3812,3813/tcp (RADIUS 3812) ALLOW OUT   Anywhere  
-3812,3813/udp (RADIUS 3812) ALLOW OUT   Anywhere  
+993/tcp (IMAP SSL)         ALLOW OUT   Anywhere  
 1812,1813/tcp (RADIUS 1812) ALLOW OUT   Anywhere  
 1812,1813/udp (RADIUS 1812) ALLOW OUT   Anywhere  
 2812,2813/tcp (RADIUS 2812) ALLOW OUT   Anywhere  
 2812,2813/udp (RADIUS 2812) ALLOW OUT   Anywhere  
+3812,3813/tcp (RADIUS 3812) ALLOW OUT   Anywhere  
+3812,3813/udp (RADIUS 3812) ALLOW OUT   Anywhere  
+3306/tcp (MYSQL)           ALLOW OUT   Anywhere  
+389                        ALLOW OUT   Anywhere  
+192.168.40.0/24 88,135,389,445,464,636,3268,3269,49152:65535/tcp (SRVADS) ALLOW OUT   Anywhere  
+192.168.40.0/24 88,389,464/udp (SRVADS) ALLOW OUT   Anywhere  
 ```  
   
 Restart the server.  
 `reboot` or `init 6`  
-### 7.8.8 Join to domain.  
+### 7.8.7 Join to domain.  
 Before you begin, please check the DNS resolution of the domain controller.  
 `nslookup thot.dw.learn.lan`  
   
@@ -504,20 +556,6 @@ Join freeradius in the dw.learn.lan  domain.
 Using short domain name -- DW.LEARN  
 Joined 'FREERADIUS' to dns domain 'dw.learn.lan'  
 ```  
-If you have an error message.  
-```  
-DNS update failed: NT_STATUS_UNSUCCESSFUL  
-```  
-My solution is manually created freeradius in the samba-ad dns.  
-`samba-tool dns add thot dw.learn.lan  freeradius  A 192.168.50.41  -Uadministrator`  
-  
-Now:  
-` net join -U administrator`  
-```  
-Password for [DW.LEARN\administrator]:  
-Using short domain name -- DW.LEARN  
-Joined 'FREERADIUS' to dns domain 'dw.learn.lan'  
-```  
   
 Winbind allows a Linux machine with installed samba to make a link between them and an active directory controller.  
 `systemctl enable --now  winbind`  
@@ -529,7 +567,7 @@ You have `FREERADIUS`.
   
 Open `DNS`.  
 Search in `thot.dw.learn.lan` and `Forward Lookup Zones` `dw.learn.lan`.  
-You have `freeradius  Host(A) 192.168.40.41`.  
+You have `freeradius  Host(A) 192.168.50.41`.  
 That means everything is ok.  
   
   
@@ -542,34 +580,35 @@ Check users and groups  list.
 From a __computer joined to the domain dw.learn.lan__.  
 Open `Active Directory Users and Computers`.  
 Add a user.  
-Username : teacher password :Anibal2!  
+Username : jean_emare password :Anibal2!  
   
 From __Freeradius server__.  
 Check users.  
-Username : teacher password :Anibal2!  
+Username : jean_emare password :Anibal2!  
 Watch out for special characters like this  "!" .  
 You have to put a "`\`" before.  
-`wbinfo -a teacher@dw.learn.lan%Anibal2\!`  
+`wbinfo -a jean_emare@dw.learn.lan%Anibal2\!`  
 ```  
 plaintext password authentication succeeded  
 challenge/response password authentication succeeded  
 ```  
 Kinit is used to obtain and cache Kerberos ticket-granting tickets.  
-`kinit teacher@DW.LEARN.LAN`  
+`kinit jean_emare@DW.LEARN.LAN`  
 If no answer, that means it's good.  
 kinit -f --> user reminder.  
 klist  --> list the tickets.  
 kdestroy - -> list empty.  
   
 Authenticates users using NT/LM authentication.  
-`ntlm_auth --request-nt-key --domain=DW.LEARN  --username=teacher --password=Anibal2\!`  
+`ntlm_auth --request-nt-key --domain=DW.LEARN  --username=jean_emare --password=Anibal2\!`  
 ```  
 . (0x0)  
 ```  
   
 ## 7.10 Mods-available.  
 Edit the  eap file.  
-Resume the configuration of the default instance.  
+Modify the certificates in the default instance configuration.  
+  
 `vi /etc/freeradius-ad/mods-available/eap`  
 ```  
 #  users then cannot use ANY other authentication method.  
@@ -581,9 +620,9 @@ default_eap_type = peap
 #  authenticate via EAP-TLS!  This is likely not what you want.  
 #  
 tls-config tls-common {  
-private_key_file = /etc/pki/tls/private/freeradius-ecc.key  
-certificate_file = /etc/pki/tls/certs/freeradius-ecc.crt  
-ca_file = /etc/pki/tls/certs/CA-ecc.crt  
+private_key_file = /etc/pki/tls/private/freeradius-dw-learn-ecc.key  
+certificate_file = /etc/pki/tls/certs/freeradius-dw-learn-ecc.crt  
+ca_file = /etc/pki/tls/certs/CA-dw-learn-ecc.crt  
 random_file = /dev/urandom  
 ca_path = /etc/pki/tls/certs  
   
@@ -607,14 +646,15 @@ You need to know the SID of group freeradius.
 From a __computer joined to the domain dw.learn.lan__.  
 Open `Active Directory Users and Computers`.  
 Add a goup `freeradius`.  
-Add member `freeradius` for `teacher user`.  
-Username : teacher password :Anibal2!  
+Add member `freeradius` for `jean_emare user`.  
+Username : jean_emare password :Anibal2!  
 Open administrator `powershell`.  
 The command  to find the SID of the freeradius group is:  
 `Get-WmiObject -Query "SELECT * FROM Win32_group where name  = 'freeradius'"|foreach-object { $_.sid}`  
 ```  
-S-1-5-21-420514156-3432241956-2849451653-1107  
+S-1-5-21-3452088087-1010760894-1379860457-1107  
 ```  
+Modify mschap.  
 `vi /etc/freeradius-ad/mods-available/mschap`  
 ```  
 #  This module supports MS-CHAP and MS-CHAPv2 authentication.  
@@ -627,13 +667,13 @@ require_strong = yes
 with_ntdomain_hack = yes  
   
 ## It's only one line  
- ntlm_auth = "/usr/bin/ntlm_auth --request-nt-key --allow-mschapv2 --username=%{%{Stripped-User-Name}:-%{%{User-Name}:-None}} --challenge=%{%{mschap:Challenge}:-00} --nt-response=%{%{mschap:NT-Response}:-00}  --require-membership-of='S-1-5-21-420514156-3432241956-2849451653-1107'"  
+ ntlm_auth = "/usr/bin/ntlm_auth --request-nt-key --allow-mschapv2 --username=%{%{Stripped-User-Name}:-%{%{User-Name}:-None}} --challenge=%{%{mschap:Challenge}:-00} --nt-response=%{%{mschap:NT-Response}:-00}  --require-membership-of='S-1-5-21-3452088087-1010760894-1379860457-1107'"  
 ```  
   
 ## 7.11  Check if there are any other errors.  
 To this step, freeradius-ad must not announce an error.  
 If there are errors, review the configuration.  
-`systemctl stop freeradius-ad`  
+  
 `radiusd -d  /etc/freeradius-ad -l /var/log/freeradius-ad/radius.log -X`  
 `Ctrl`+`C` exit.  
 If it's good.  
@@ -644,7 +684,6 @@ Check the ports.
 `netstat -tunlp | grep radiusd`  
 ```  
 udp    0   0 127.0.0.1:38120   0.0.0.0:*   2575/radiusd  
-udp    0   0 0.0.0.0:53552     0.0.0.0:*   2575/radiusd  
 udp    0   0 0.0.0.0:3812      0.0.0.0:*   2575/radiusd  
 udp    0   0 0.0.0.0:3813      0.0.0.0:*   2575/radiusd  
 ```  
@@ -663,10 +702,10 @@ Put a "#" in front of the Ipv6 configurations.
 `vi /etc/freeradius-ad/clients.conf`  
 ```  
 # IPv6 Client  
-##client localhost_ipv6 {  
-##   ipv6addr  = ::1  
-##    secret = 3bd45df3-3bd45df3  
-##}  
+# client localhost_ipv6 {  
+#    ipv6addr  = ::1  
+#     secret = 3bd45df3-3bd45df3  
+#}  
 ```  
 Add a new "nas" at the end of the file.  
 `vi /etc/freeradius-ad/clients.conf`  
@@ -684,7 +723,7 @@ First change all "secret" by another password.
 Example: new secret  = 3bd45df3-3bd45df3  
 `sed -i -e "s/testing123/3bd45df3-3bd45df3/g" /etc/freeradius-ad/proxy.conf`  
   
-Replace port 1812 by 3812.  
+Replace port by  3812.  
 `vi /etc/freeradius-ad/proxy.conf`  
 ```  
 home_server localhost {  
@@ -706,9 +745,9 @@ Delete  `example.com`.
 Put a "#" in front.  
 `vi /etc/freeradius-ad/proxy.conf`  
 ```  
-## realm example.com {  
-## auth_pool = my_auth_failover  
-## }  
+# realm example.com {  
+# auth_pool = my_auth_failover  
+# }  
 ```  
   
 ## 7.14 Logs.  
@@ -721,16 +760,11 @@ auth_badpass = yes
 auth_goodpass = yes  
 }  
 ```  
-Read the logs under conditions of opening a wifi session.  
-`tail -200 /var/log/freeradius-ad/radius.log`  
-```  
-Auth: (2) Login OK: [teacher/<via Auth-Type = mschap>] (from client localhost port 3812)  
-```  
   
 ## 7.15 Check user AD  connection.  
 - dc1.  
 Active Directory.  
-User: teacher  
+User: jean_emare  
 Password: Anibal2!  
 Group: freeradius  
   
@@ -739,12 +773,12 @@ Group: freeradius
 `systemctl stop freeradius-ad`  
 `radiusd -d /etc/freeradius-ad -l /var/log/freeradius-ad/radius.log -X`  
 2-Open another terminal console.  
-`radtest -t mschap  teacher  "Anibal2!" localhost:3812 0 3bd45df3-3bd45df3`  
+`radtest -t mschap  jean_emare  "Anibal2!" localhost:3812 0 3bd45df3-3bd45df3`  
 ```  
 Sent Access-Request Id 119 from 0.0.0.0:44386 to 127.0.0.1:3812 length 133  
-        User-Name = "teacher"  
+        User-Name = "jean_emare"  
         MS-CHAP-Password = "Anibal2!"  
-        NAS-IP-Address = 127.0.0.1  
+        NAS-IP-Address = 192.168.50.41  
         NAS-Port = 0  
         Message-Authenticator = 0x00  
         Cleartext-Password = "Anibal2!"  
@@ -755,6 +789,10 @@ Sent Access-Request Id 119 from 0.0.0.0:44386 to 127.0.0.1:3812 length 133
         MS-MPPE-Encryption-Policy = Encryption-Required  
         MS-MPPE-Encryption-Types = 4  
 ```  
+`Ctrl C` for exit.  
   
+Start freeradius-ad.  
+`systemctl start freeradius-ad`  
   
-  
+Read the logs.  
+`tail -200 /var/log/freeradius-ad/radius.log`  
