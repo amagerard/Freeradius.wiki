@@ -5,7 +5,11 @@
 |[01 Synoptic](./601OpenLdap)|[02 Network](./602Network)|03 Openldap|[04 PhpLdapAdmin](./604PhpLdapAdmin)|  
 |:---|:---|:---|:---|  
 |[05 Selinux](./605Selinux)|[06 GnomeShell](./606GnomeShell)|[07 Troubleshoots](./607Troubleshoots)|[08 Backup](./608Backup)|  
-|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[SambaAD](./701ADserver)|  |  
+  
+  
+|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
+  
   
   
 # 3. Openldap.  
@@ -16,27 +20,43 @@ Enable the CodeReady Linux Builder repository.
 `dnf update`  
 `dnf install  openldap-servers openldap-clients`  
   
-On November 11, 2025, Red Hat made an update, but the EPEL repositories did not follow.  
-This is version 2.6.9.1 for openldap-clients and 2.6.8.3 for openldap-servers.  
-`dnf install  https://www.rpmfind.net/linux/epel/10.2/Everything/x86_64/Packages/o/openldap-slapi-2.6.9-1.el10_2.x86_64.rpm`  
-  
-`dnf install  https://www.rpmfind.net/linux/epel/10.2/Everything/x86_64/Packages/o/openldap-servers-2.6.9-1.el10_2.x86_64.rpm`  
-  
-  
 `systemctl enable --now slapd`  
   
 Generate a password.  
+The default is SSHA.  
+Change it to CRYPT.  
+  
+Create a folder for your ldif files.  
+`mkdir /root/ldif`  
+`vi /root/ldif/enable-crypt.ldif`  
+```  
+dn: cn=config  
+changetype: modify  
+add: olcPasswordHash  
+olcPasswordHash: {CRYPT}  
+-  
+add: olcPasswordCryptSaltFormat  
+olcPasswordCryptSaltFormat: $6$%.16s  
+```  
+`ldapmodify -Y EXTERNAL -H ldapi:/// -f /root/ldif/enable-crypt.ldif`  
+  
+Add slappasswd alias in your `/root/.bashrc`.  
+`vi /root/.bashrc`  
+```  
+alias slappasswd="slappasswd -c '\$6\$%.16s'"  
+```  
+Exit the root session and open a root session.  
+  
 The password will be: `X2m56AB50!`.  
 `slappasswd`  
 ```  
 New password:    
 Re-enter new password:  
-{SSHA}35LzBCvugt+pBf/F+rdkwlQWcympqgqI  
+{CRYPT}$6$SnUqR3g5WGWTkxmn$3c0DjNZwohhl4oQ4bDNipTkvCdzriuHD7rc3pnXzNjNkH1tZnB4.JGPNyj5sRcForoFFoDscgym8E3EmVS1RI/  
 ```  
 __Note the Password SSHA__.  
   
-Create a folder for your ldif files.  
-`mkdir /root/ldif`  
+  
 Generate an ldif file for the password.  
 `vi /root/ldif/pass-root.ldif`  
 ```  
@@ -44,9 +64,9 @@ Generate an ldif file for the password.
 dn: olcDatabase={0}config,cn=config  
 changetype: modify  
 add: olcRootPW  
-olcRootPW:{SSHA}35LzBCvugt+pBf/F+rdkwlQWcympqgqI  
+olcRootPW: {CRYPT}$6$SnUqR3g5WGWTkxmn$3c0DjNZwohhl4oQ4bDNipTkvCdzriuHD7rc3pnXzNjNkH1tZnB4.JGPNyj5sRcForoFFoDscgym8E3EmVS1RI/  
 ```  
-Open a connection to the LDAP server to add the password entry.  
+Add the root password entry.  
 `ldapadd -Y EXTERNAL -H ldapi:/// -f /root/ldif/pass-root.ldif`  
 ```  
 SASL/EXTERNAL authentication started  
@@ -102,7 +122,7 @@ olcRootDN: cn=Manager,dc=ol26modk,dc=com
 dn: olcDatabase={2}mdb,cn=config  
 changetype: modify  
 add: olcRootPW  
-olcRootPW: {SSHA}35LzBCvugt+pBf/F+rdkwlQWcympqgqI  
+olcRootPW: {CRYPT}$6$SnUqR3g5WGWTkxmn$3c0DjNZwohhl4oQ4bDNipTkvCdzriuHD7rc3pnXzNjNkH1tZnB4.JGPNyj5sRcForoFFoDscgym8E3EmVS1RI/  
   
 dn: olcDatabase={2}mdb,cn=config  
 changetype: modify  
@@ -169,15 +189,27 @@ adding new entry "ou=Group,dc=ol26modk,dc=com"
   
 - Certificat.  
 I need:  
-/etc/ssl/certs/openldap-ecc.crt (to generate).  
-/etc/ssl/certs/CA-ecc.crt (to update).  
-/etc/ssl/private/openldap-ecc.key (to generate).  
+/etc/pki/tls/certs/openldap-ecc.crt (to generate).  
+/etc/pki/tls/certs/CA-radius-ecc.crt (to import from freeradius).  
+/etc/pki/tls/private/openldap-ecc.key (to generate).  
+/etc/pki/tls/private/CA-radius-ecc.key (to import from freeradius).  
   
-__IMPORTANT__ The CA-ecc.crt and CA-ecc.key of the openldap server must be the __same__ as the CA-ecc.crt and CA-ecc.key of the freeradius server.  
   
-Import the new CA-ecc.crt and CA-ecc.key  from freeradius and overwrite the existing CA-ecc.crt and CA-ecc.key.  
+__IMPORTANT__ The CA-radius-ecc.crt and CA-radius-ecc.key of the openldap server must be the __same__ as the CA-radius-ecc.crt and CA-radius-ecc.key of the freeradius server.  
   
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create openldap.key and openldap.crt.  
+Import the  CA-radius-ecc.crt and CA-radius-ecc.key  from freeradius server.  
+  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/106Certificates) procedure to create openldap.key and openldap.crt.  
+  
+Modify the private key and the certificate authority (CA) certificate in the openssl.cnf file.  
+`cp  /etc/pki/tls/openssl.cnf_ecc  /etc/pki/tls/openssl.cnf_radius-ecc`  
+`vi /etc/pki/tls/openssl.cnf_radius-ecc`  
+```  
+certificate     = $dir/certs/CA-radius-ecc.crt  # The CA certificate  
+private_key     = $dir/private/CA-radius-ecc.key  # The private key  
+```  
+Copy "openssl.cnf_radius-ecc" and overwrite "openssl.cnf".  
+` cp /etc/pki/tls/openssl.cnf_radius-ecc   /etc/pki/tls/openssl.cnf`  
   
   
 `openssl ecparam -genkey -name prime256v1 -noout -out /etc/ssl/private/openldap-ecc.key`  
@@ -194,13 +226,14 @@ Email Address []:support@ol26modk.com
 `openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/openldap-ecc.crt -in /etc/ssl/certs/openldap-ecc.csr`  
   
 ```  
-chmod 400 /etc/ssl/private/openldap-ecc.key  
-chmod 400 /etc/ssl/certs/openldap-ecc.crt  
-chmod 400 /etc/ssl/certs/CA-ecc.crt  
+chmod 400 /etc/pki/tls/private/openldap-ecc.key  
+chmod 400 /etc/pki/tls/certs/CA-radius-ecc.crt  
+chmod 400 /etc/pki/tls/certs/openldap-ecc.crt  
+chmod 400 /etc/pki/tls/private/CA-radius-ecc.key  
 ```  
   
 Give permissions for ldap.  
-`setfacl  -m g:ldap:r /etc/pki/tls/certs/CA-ecc.crt`  
+`setfacl  -m g:ldap:r /etc/pki/tls/certs/CA-radius-ecc.crt`  
 `setfacl  -m g:ldap:r /etc/pki/tls/certs/openldap-ecc.crt`  
 `setfacl  -m g:ldap:r /etc/pki/tls/private/openldap-ecc.key`  
   
@@ -217,7 +250,7 @@ replace: olcTLSCertificateKeyFile
 olcTLSCertificateKeyFile: /etc/pki/tls/private/openldap-ecc.key  
 -  
 replace: olcTLSCACertificateFile  
-olcTLSCACertificateFile: /etc/pki/tls/certs/CA-ecc.crt  
+olcTLSCACertificateFile: /etc/pki/tls/certs/CA-radius-ecc.crt  
 ```  
 Add the ldapssl.ldif entry to the LDAP server.  
 `ldapmodify -Y EXTERNAL -H ldapi:/// -f /root/ldif/ldapssl.ldif`  
@@ -230,14 +263,38 @@ modifying entry "cn=config"
 Check.  
 `slaptest -u`  
 ```  
+olcPasswordHash: value #0: setting password scheme in the global entry is deprecated. The server may refuse to start if it is provided by a loadable module, please move it to the frontend database instead  
 config file testing succeeded  
 ```  
+The file configuration is correct, but there is a warning message for Hash.  
+  
+  
+`vi /root/ldif/delete-msg-hash.ldif`  
+```  
+dn: cn=config  
+changetype: modify  
+delete: olcPasswordHash  
+  
+dn: olcDatabase={-1}frontend,cn=config  
+changetype: modify  
+add: olcPasswordHash  
+olcPasswordHash: {CRYPT}  
+```  
+`ldapmodify -Y EXTERNAL -H ldapi:/// -f /root/ldif/delete-msg-hash.ldif`  
+  
+ `slaptest -u`  
+  
+ ```  
+ config file testing succeeded  
+ ```  
+  
+  
 Edit /etc/openldap/ldap.conf  
 `vi /etc/openldap/ldap.conf`  
 Add or modiffy the lines.  
 ```  
 TLS_CACERTDIR /etc/pki/tls/certs  
-TLS_CACERT /etc/pki/tls/certs/CA-ecc.crt  
+TLS_CACERT /etc/pki/tls/certs/CA-radius-ecc.crt  
 TLS_REQCERT allow  
 ```  
 `systemctl restart slapd`  
@@ -254,5 +311,5 @@ LDAP SSL/TLS.
 `ldapsearch -x -ZZZ -LLL -H ldap://localhost:389 -b "dc=ol26modk,dc=com"`  
   
 LDAPS  
+`ldapsearch -x -H ldaps://localhost:636  -b "dc=ol26modk,dc=com"`  
 `ldapsearch -x -H ldaps://localhost  -b "dc=ol26modk,dc=com"`  
-  
