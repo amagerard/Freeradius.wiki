@@ -3,11 +3,17 @@
 |[01 Sypnoptic](./401FreeRadius)|02 Network|[03 FreeRadius](./403FreeRadius)|[04 InstanceDefault](./404InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
 |[05 InstanceSql](./405InstanceFreeRadiusSql)|[06 InstanceLdap](./406InstanceFreeRadiusLdap)|[07 InstanceAD](./407InstanceFreeRadiusAD)|[08 Selinux](./408Selinux)|[09 GnomeShell](./409GnomeShell)|  
-|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[SambaAD](./701ADserver)|  |  |  
+  
+  
+|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
+  
 # 2. Network.  
 ## 2.1 Prerequisites.  
-- VM Freeradius is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/101Installation).  
-- A DNS server . See  [Powerdns-Installation](../../PowerDNS/wiki/101Network).  
+- VM Freeradius is a clone of TemplateVM.  
+  See  [TemplateVM-Installation ](../../TemplateVM/wiki/101Installation).  
+- A DNS server.  
+  See  [Powerdns-Installation](../../PowerDNS/wiki/101Network).  
   
   
 ```  
@@ -151,7 +157,6 @@ To                         Action      From
 3812,3813/udp (RADIUS 3812) ALLOW IN    Anywhere  
   
 80,443/tcp (WWW Full)      ALLOW OUT   Anywhere  
-25/tcp (SMTP)              ALLOW OUT   Anywhere  
 53 (DNS)                   ALLOW OUT   Anywhere  
 123/udp (NTP2)             ALLOW OUT   Anywhere  
 465/tcp (SMTP SSL)         ALLOW OUT   Anywhere  
@@ -170,7 +175,3 @@ To                         Action      From
   
 Restart the server.  
 `reboot`  
-  
-  
-  
-  
