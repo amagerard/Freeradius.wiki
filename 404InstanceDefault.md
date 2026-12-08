@@ -13,12 +13,12 @@
 Compiling Freeradius needs to install Mariadb , openldap and krb5.  
   
 It is the version MariaDB 12.3.4  
-Preferably choose the LTS versions of MariaDB.  
+Preferably choose the LTS versions MariaDB.  
 Mariadb update added to the repositories.  
   
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash -s  -- --mariadb-server-version=12.3.4`  
   
-Enable the CodeReady Linux Builder repository.  
+Enable CodeReady Linux Builder repository.  
 `subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms`  
   
 `dnf update`  
