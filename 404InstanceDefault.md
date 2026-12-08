@@ -8,22 +8,12 @@
 ## 4.1 Default installation.  
 Compiling Freeradius needs to install Mariadb , openldap and krb5.  
   
+It is the version MariaDB 12.3.4  
+Preferably choose the LTS versions of MariaDB.  
 Mariadb update added to the repositories.  
-`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
   
-The mariadb-masxcale url is out of service.  
-Put enabled = 0 .  
-`vi /etc/yum.repos.d/mariadb.repo`  
-```  
-[mariadb-maxscale]  
-# To use the latest stable release of MaxScale, use "latest" as the version  
-# To use the latest beta (or stable if no current beta) release of MaxScale, use "beta" as the version  
-name = MariaDB MaxScale  
-baseurl = https://dlm.mariadb.com/repo/maxscale/latest/yum/rhel/10/x86_64  
-gpgkey = file:///etc/pki/rpm-gpg/MariaDB-MaxScale-GPG-KEY  
-gpgcheck = 1  
-enabled = 0  
-```  
+`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash -s  -- --mariadb-server-version=12.3.4`  
+  
 Enable the CodeReady Linux Builder repository.  
 `subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms`  
   
@@ -33,8 +23,8 @@ Enable the CodeReady Linux Builder repository.
   
 You will find the latest version `https://github.com/FreeRADIUS/freeradius-server/`.  
   
-`wget -P /opt https://github.com/FreeRADIUS/freeradius-server/archive/release_3_2_8.tar.gz`  
-`tar -xvf  /opt/release_3_2_8.tar.gz  -C /opt --one-top-level=freeradius --strip-components 1`  
+`wget -P /opt https://github.com/FreeRADIUS/freeradius-server/archive/release_3_2_11.tar.gz`  
+`tar -xvf  /opt/release_3_2_11.tar.gz  -C /opt --one-top-level=freeradius --strip-components 1`  
   
 `cd /opt/freeradius`  
 `./configure --prefix=/usr  --sysconfdir=/etc`  
@@ -42,7 +32,7 @@ You will find the latest version `https://github.com/FreeRADIUS/freeradius-serve
 `make install`  
   
 ## 4.2 Disable IPv6.  
-`radiusd -X` doesn't give IPv6 errors with version 3.2.8.  
+`radiusd -X` doesn't give IPv6 errors with version 3.2.11.  
 But I disable IPv6.  
   
 `vi /etc/raddb/sites-enabled/default`  
@@ -85,7 +75,7 @@ That does not generate any errors.
 I need.  
 - /etc/ssl/private/freeradius-ecc.key (to generate).  
 - /etc/ssl/certs/freeradius-ecc.crt (to generate).  
-- /etc/ssl/certs/CA-ecc.crt (to  generate).  
+- /etc/ssl/certs/CA-radius-ecc.crt (to  generate).  
   
 The certificate authority must be regenerated with a custom configuration file.  
 This is necessary to connect to MariaDB or OpenLDAP servers.  
@@ -131,12 +121,12 @@ DNS.1 = dns1.ol26modk.com
 ```  
 IP.1 is the IP address of `dns.ol26modk.com`.  
   
-Generate  CA-ecc.key and CA-ecc.crt.  
-`openssl ecparam -name prime256v1 -genkey -noout -out /etc/ssl/private/CA-ecc.key`  
-`openssl req -x509 -new -key /etc/pki/tls/private/CA-ecc.key  -sha256 -days 1430  -out /etc/pki/tls/certs/CA-ecc.crt  -extensions 'v3_ca' -config /etc/pki/tls/authority.conf`  
+Generate  CA-radius-ecc.key and CA-radius-ecc.crt.  
+`openssl ecparam -name prime256v1 -genkey -noout -out /etc/ssl/private/CA-radius-ecc.key`  
+`openssl req -x509 -new -key /etc/pki/tls/private/CA-radius-ecc.key  -sha256 -days 1430  -out /etc/pki/tls/certs/CA-radius-ecc.crt  -extensions 'v3_ca' -config /etc/pki/tls/authority.conf`  
   
 Check CA.  
-`openssl x509 -in /etc/ssl/certs/CA-ecc.crt  -text -noout`  
+`openssl x509 -in /etc/ssl/certs/CA-radius-ecc.crt  -text -noout`  
 ```  
 X509v3 Basic Constraints: critical  
                 CA:TRUE  
@@ -147,13 +137,24 @@ X509v3 Authority Key Identifier:
 ```  
   
 ```  
-chmod 400 /etc/ssl/private/CA-ecc.key  
-chmod 400 /etc/ssl/certs/CA-ecc.crt  
+chmod 400 /etc/ssl/private/CA-radius-ecc.key  
+chmod 400 /etc/ssl/certs/CA-radius-ecc.crt  
 ```  
   
 You need to export CA-ecc.key and CA-ecc.crt for MariaDB, Openldap and Samba-Ad servers.  
   
-Repeat the [TemplateVM/certificate chapter 6.3.2](../../TemplateVM/wiki/106Certificates) procedure to create freeradius-ecc.key and freeradius-ecc.crt.  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/106Certificates) procedure to create freeradius-ecc.key and freeradius-ecc.crt.  
+  
+Modify the private key and the certificate authority (CA) certificate in the openssl.cnf file.  
+`cp  /etc/pki/tls/openssl.cnf_ecc  /etc/pki/tls/openssl.cnf_radius-ecc`  
+`vi /etc/pki/tls/openssl.cnf_radius-ecc`  
+```  
+certificate     = $dir/certs/CA-radius-ecc.crt  # The CA certificate  
+private_key     = $dir/private/CA-radius-ecc.key  # The private key  
+```  
+copy "openssl.cnf_radius-ecc" and overwrite "openssl.cnf".  
+` cp /etc/pki/tls/openssl.cnf_radius-ecc   /etc/pki/tls/openssl.cnf`  
+  
   
 `openssl ecparam -genkey -name prime256v1 -noout -out /etc/ssl/private/freeradius-ecc.key`  
 `openssl req -new  -days 365 -key /etc/ssl/private/freeradius-ecc.key -out /etc/ssl/certs/freeradius-ecc.csr`  
@@ -182,7 +183,7 @@ eap {
     tls-config tls-common {  
     private_key_file = /etc/pki/tls/private/freeradius-ecc.key  
     certificate_file = /etc/pki/tls/certs/freeradius-ecc.crt  
-    ca_file = /etc/pki/tls/certs/CA-ecc.crt  
+    ca_file = /etc/pki/tls/certs/CA-radius-ecc.crt  
     ca_path = /etc/pki/tls/certs  
   
   
@@ -196,11 +197,3 @@ Ready to process requests.
 `crtl`+` c` to exit.  
 ## 4.6 Precaution.  
 The freeradius-sql instance uses the same ports 1812, 1813 as the default instance.  
-  
-  
-  
-  
-  
-  
-  
-  
