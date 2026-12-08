@@ -10,7 +10,7 @@
   
   
 # FreeRadius.  
-The freeradius version is 3.2.11 (2026/11/20).  
+The freeradius version is 3.2.11 (2026/11/26).  
 This version does not exist in the RedHat repositories.  
 Installation will be from source.  
 `https://freeradius.org/releases/`  
