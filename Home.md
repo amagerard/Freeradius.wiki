@@ -1,4 +1,5 @@
-[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
+[HOME](../../TemplateVM/wiki/home)  
+
 ### RedHat10/FreeRadius  
 |[01 Sypnoptic](./401FreeRadius)|[02 Network](./402Network)|[03 FreeRadius](./403FreeRadius)|[04 InstanceDefault](./404InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
