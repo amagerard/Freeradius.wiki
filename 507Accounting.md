@@ -2,10 +2,11 @@
 ### RedHat10/Daloradius  
 |[01- Synoptic](./501DaloRadius)|[02 Network](./502Network)|[03 Daloradius](./503DaloRadius)|[04 Selinux](./504Selinux)|  
 |:---|:---|:---|:---|  
-|[05 Backup](./505Backup)|[06 GnomeShell](./506GnomeShell)|07 Accounting||  
-
-|[FreeRadius](./401FreeRadius)|[OpenLdap](./601OpenLdap)|[SambaAD](./701ADserver)|   
-|:---|:---|:---| 
+|[05 Backup](./505Backup)|[06 GnomeShell](./506GnomeShell)|07 Accounting|  
+  
+  
+|[FreeRadius](./401FreeRadius)|[OpenLdap](./601OpenLdap)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
   
   
 # 7. Accounting.  
@@ -17,12 +18,8 @@ I updated this table.
   
 `mariadb -u root -p`  
 ```  
-MariaDB [(none)]> use sqlradius ;  
-  
-Database changed  
-MariaDB [sqlradius]>  
-  
-MariaDB [sqlradius]> DROP TABLE radacct;  
+use sqlradius ;  
+DROP TABLE radacct;  
 ```  
 Copy and paste the following.  
 ```  
@@ -78,7 +75,5 @@ CREATE TABLE radacct (
 FLUSH PRIVILEGES;  
 exit  
 ```  
-First.  
+  
 Enable accounting  port 1813 on NAS.  
-Show "All Users Accounting".  
-`http://daloradius.ol26modk.com/daloradius/acct-all.php`  
