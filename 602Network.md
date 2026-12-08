@@ -3,17 +3,33 @@
 |[01 Synoptic](./601OpenLdap)|02 Network|[03 Openldap](./603OpenLdap)|[04 PhpLdapAdmin](./604PhpLdapAdmin)|  
 |:---|:---|:---|:---|  
 |[05 Selinux](./605Selinux)|[06 GnomeShell](./606GnomeShell)|[07 Troubleshoots](./607Troubleshoots)|[08 Backup](./608Backup)|  
-|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[ADserver](./701ADserver)||  
+  
+  
+|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
+  
 # 2. Network.  
 ## 2.1 Prerequisites.  
 - VM Openldap is a clone of TemplateVM. See  [TemplateVM-Installation ](../../TemplateVM/wiki/101Installation).  
 - A freeradius server is required. See [Freeradius-Installation](./402Network).  
 - A dns server is required. See  [Powerdns-Installation](../../PowerDNS/wiki/101Network).  
   
+  
 The status of selinux is permissive.  
 `getenforce`  
 ```  
 Permissive  
+```  
+  
+```  
+December 5  ,2026.  
+- Redhat 10.3  
+- Mariadb 12.3.4  
+- PHP 8.4  
+- Openldap 2.6.13  
+- Phpldapadmin 2.3.13  
+- Nodejs  26  
+- Freeradius 3.2.11  
 ```  
 ## 2.2 Network configuration.  
 See [Openldap sypnotic](./601OpenLdap).  
@@ -99,7 +115,6 @@ To                         Action      From
 80,443/tcp (WWW Full)      ALLOW IN    Anywhere  
   
 80,443/tcp (WWW Full)      ALLOW OUT   Anywhere  
-25/tcp (SMTP)              ALLOW OUT   Anywhere  
 53 (DNS)                   ALLOW OUT   Anywhere  
 123/udp (NTP2)             ALLOW OUT   Anywhere  
 465/tcp (SMTP SSL)         ALLOW OUT   Anywhere  
@@ -109,4 +124,3 @@ To                         Action      From
 ```  
  Restart the server.  
 `reboot`  
-  
