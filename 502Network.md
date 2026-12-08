@@ -2,9 +2,10 @@
 ### RedHat10/Daloradius  
 |[01- Synoptic](./501DaloRadius)|02 Network|[03 Daloradius](./503DaloRadius)|[04 Selinux](./504Selinux)|  
 |:---|:---|:---|:---|  
-|[05 Backup](./505Backup)|[06 GnomeShell](./506GnomeShell)|[07 Accounting](./507Accounting)||  
-
-|[FreeRadius](./401FreeRadius)|[OpenLdap](./601OpenLdap)|[SambaAD](./701ADserver)|   
+|[05 Backup](./505Backup)|[06 GnomeShell](./506GnomeShell)|[07 Accounting](./507Accounting)|  
+  
+  
+|[FreeRadius](./401FreeRadius)|[OpenLdap](./601OpenLdap)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
 |:---|:---|:---|  
 # 2. Network.  
 ## 2.1 Prerequisites.  
@@ -17,6 +18,16 @@ The status of selinux is permissive.
 ```  
 Permissive  
 ```  
+```  
+December 5  ,2026.  
+- Redhat 10.3  
+- Mariadb 12.3.4  
+- PHP 8.6  
+- Daloradius 2.4  
+- Freeradius 3.2.11  
+```  
+  
+  
   
 ## 2.2 Network configuration.  
 See [Daloradius synoptic](./501DaloRadius).  
@@ -91,12 +102,20 @@ RedHat may ask you to make a new subscription.
 title=Mysql  
 description=Mysql 3306  
 ports=3306/tcp  
+  
+[DALORADIUS]  
+title=Daloradius  
+description=port 8000 et 8443  
+ports=8000,8443/tcp  
 ```  
 `ufw reload`  
 ### 2.3.2 Add the rules.  
 ```  
-ufw allow MYSQL  
+# access permitted  to freeradius only  
+ufw allow in from 192.168.50.41 to any app MYSQL  
 ufw allow 'WWW Full'  
+# access permitted  to 192.168.80.0/29 only.  
+ufw allow in from 192.168.80.0/29 to any app DALORADIUS  
 ```  
 `ufw status verbose`  
 ```  
@@ -107,14 +126,13 @@ New profiles: skip
 To                         Action      From  
 --                         ------      ----  
 22                         ALLOW IN    192.168.20.0/29  
-3306/tcp (MYSQL)           ALLOW IN    Anywhere  
+3306/tcp (MYSQL)           ALLOW IN    192.168.50.41  
 80,443/tcp (WWW Full)      ALLOW IN    Anywhere  
+8000,8443/tcp (DALORADIUS) ALLOW IN    192.168.80.0/24  
   
 80,443/tcp (WWW Full)      ALLOW OUT   Anywhere  
-25/tcp (SMTP)              ALLOW OUT   Anywhere  
 53 (DNS)                   ALLOW OUT   Anywhere  
-67,68/udp (DHCP)           ALLOW OUT   Anywhere  
-123/udp (NTP2)             ALLOW OUT   Anywhere  
+123                        ALLOW OUT   Anywhere  
 465/tcp (SMTP SSL)         ALLOW OUT   Anywhere  
 587/tcp (SMTP TLS)         ALLOW OUT   Anywhere  
 993/tcp (IMAP SSL)         ALLOW OUT   Anywhere  
