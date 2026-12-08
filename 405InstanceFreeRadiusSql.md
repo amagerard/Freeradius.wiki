@@ -3,7 +3,11 @@
 |[01 Sypnoptic](./401FreeRadius)|[02 Network](./402Network)|[03 FreeRadius](./403FreeRadius)|[04 InstanceDefault](./404InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
 |05 InstanceSql|[06 InstanceLdap](./406InstanceFreeRadiusLdap)|[07 InstanceAD](./407InstanceFreeRadiusAD)|[08 Selinux](./408Selinux)|[09 GnomeShell](./409GnomeShell)|  
-|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[SambaAD](./701ADserver)|  |  |  
+  
+  
+|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
+  
 # 5. Instance Freeradius-sql.  
   
 ## 5.1 Principle.  
@@ -25,8 +29,8 @@ Freeradius and Daloradius must have the same CA.
 Give permissions for frirad.  
 `setfacl  -m u:frirad:rx /etc/pki/tls/private/freeradius-ecc.key`  
 `setfacl  -m u:frirad:rx /etc/pki/tls/certs/freeradius-ecc.crt`  
-`setfacl  -m u:frirad:rx /etc/pki/tls/private/CA-ecc.key`  
-`setfacl  -m u:frirad:rx /etc/pki/tls/certs/CA-ecc.crt`  
+`setfacl  -m u:frirad:rx /etc/pki/tls/private/CA-radius-ecc.key`  
+`setfacl  -m u:frirad:rx /etc/pki/tls/certs/CA-radius-ecc.crt`  
   
   
 ## 5.4 Freeradius-sql installation.  
@@ -34,6 +38,7 @@ Copy  /etc/raddb    to /etc/freeradius-sql.
 `cp -R /etc/raddb/* /etc/freeradius-sql/`  
 `chgrp -R frirad /etc/freeradius-sql`  
 ## 5.5 Configuration.  
+Modify only these lines.  
 `vi /etc/freeradius-sql/radiusd.conf`  
 ```  
 prefix = /usr  
@@ -64,17 +69,20 @@ Create the /run/freeradius-sql folder at startup.
 #Type Path            Mode         UID      GID    Age      Argument  
 d /run/freeradius-sql   0775       root    frirad    -        -  
 ```  
-You must restart to activate  
-"/usr/lib/tmpfiles.d/freeradius-sql.conf".  
+You must restart to enable `/usr/lib/tmpfiles.d/freeradius-sql.conf`.  
 `reboot`  
   
 Copy the service radiusd.service to freeradius-sql.service.  
 See [InstanceDefault chapter 3.1](./403InstanceDefault).  
 `cp /opt/freeradius/redhat/radiusd.service /usr/lib/systemd/system/freeradius-sql.service`  
-  
-Edit the file.  
+ Modify  the file.  
 `vi /usr/lib/systemd/system/freeradius-sql.service`  
 ```  
+[Unit]  
+Description=FreeRADIUS multi-protocol policy server  
+After=network-online.target  
+Documentation=man:radiusd(8) man:radiusd.conf(5) https://wiki.freeradius.org/  https://www.freeradius.org/documentation/  
+  
 [Service]  
 Type=forking  
 WatchdogSec=0  
@@ -91,7 +99,6 @@ EnvironmentFile=-/etc/sysconfig/radiusd
 # Limit memory to 2G this is fine for %99.99 of deployments.  FreeRADIUS  
 # is not memory hungry, if it's using more than this, then there's probably  
 # a leak somewhere.  
-#MemoryLimit=2G  
 MemoryMax=2G  
   
 RuntimeDirectory=radiusd  radiusd/tmp  
@@ -152,7 +159,7 @@ listen {
             ipaddr = *  
             port = 1812  
         limit {  
-        ----- # Do not change anything  
+        # Do not change anything  
         }  
 }  
   
@@ -174,7 +181,7 @@ Edit the sql file.
 ```  
 dialect = "mysql"  
 driver = "rlm_sql_mysql"  
-ca_file = "/etc/pki/tls/certs/CA-ecc.crt"  
+ca_file = "/etc/pki/tls/certs/CA-radius-ecc.crt"  
 ca_path = "/etc/pki/tls/certs"  
 certificate_file = "/etc/pki/tls/certs/freeradius-ecc.crt"  
 private_key_file = "/etc/pki/tls/private/freeradius-ecc.key"  
@@ -201,7 +208,7 @@ eap {
     tls-config tls-common {  
     private_key_file = /etc/pki/tls/private/freeradius-ecc.key  
     certificate_file = /etc/pki/tls/certs/freeradius-ecc.crt  
-    ca_file = /etc/pki/tls/certs/CA-ecc.crt  
+    ca_file = /etc/pki/tls/certs/CA-radius-ecc.crt  
     ca_path = /etc/pki/tls/certs  
   
   
@@ -302,7 +309,6 @@ Change  value `require_message_authenticator = yes`.
 ```  
   
   
-  
 ## 5.11 Proxy.  
 First change all "secret" by another password.  
 `cat /etc/freeradius-sql/proxy.conf| grep secret`  
@@ -331,7 +337,7 @@ auth_goodpass = yes
 ## 5.13 Check user sqlradius connection.  
 - Daloradius server.  
 Sqlradius database.  
-User: jemarre  
+User: jean_emare  
 Password: 7YhjiDfg4  
   
 - Freeradius server.  
@@ -339,10 +345,10 @@ Password: 7YhjiDfg4
 `systemctl stop freeradius-sql`  
 `radiusd -d /etc/freeradius-sql -l /var/log/freeradius-sql/radius.log -X`  
 2-Open another terminal console.  
-`radtest jemarre  "7YhjiDfg4" localhost:1812 0 3bd45df3-3bd45df3`  
+`radtest jean_emare  "7YhjiDfg4" localhost:1812 0 3bd45df3-3bd45df3`  
 ```  
 Sent Access-Request Id 45 from 0.0.0.0:50187 to 127.0.0.1:1812 length 77  
-            User-Name = "jemarre"  
+            User-Name = "jean_emare"  
             User-Password = "7YhjiDfg4"  
             NAS-IP-Address = 192.168.50.41  
             NAS-Port = 0  
@@ -350,10 +356,10 @@ Sent Access-Request Id 45 from 0.0.0.0:50187 to 127.0.0.1:1812 length 77
             Cleartext-Password = "7YhjiDfg4"  
 Received Access-Accept Id 45 from 127.0.0.1:1812 to 127.0.0.1:50187 length 20  
 ```  
-`radtest -t mschap jemarre  "7YhjiDfg4" localhost:1812 0 3bd45df3-3bd45df3`  
+`radtest -t mschap jean_emare  "7YhjiDfg4" localhost:1812 0 3bd45df3-3bd45df3`  
 ```  
 Sent Access-Request Id 48 from 0.0.0.0:52137 to 127.0.0.1:1812 length 133  
-        User-Name = "jemarre"  
+        User-Name = "jean_emare"  
         MS-CHAP-Password = "7YhjiDfg4"  
         NAS-IP-Address = 127.0.0.1  
         NAS-Port = 0  
@@ -366,23 +372,17 @@ Received Access-Accept Id 48 from 127.0.0.1:1812 to 127.0.0.1:52137 length 84
         MS-MPPE-Encryption-Policy = Encryption-Allowed  
         MS-MPPE-Encryption-Types = RC4-40or128-bit-Allowed  
 ```  
-Exit radiusd -d ...  
+`CTRL C` to stop radiusd.  
   
 Restart the freeradius-sql service:  
 `systemctl start freeradius-sql`  
   
 Retry the command:  
-`radtest -t mschap jemarre "7YhjiDfg4" localhost:1812 0 3bd45df3-3bd45df`  
+`radtest -t mschap jean_emare "7YhjiDfg4" localhost:1812 0 3bd45df3-3bd45df`  
   
 View the results in the logs.  
 `tail -200 /var/log/freeradius-sql/radius.log`  
   
 ```  
-Auth: (1) Login OK: [jemarre/<via Auth-Type = mschap>] (from client localhost port 0)  
+Auth: (1) Login OK: [jean_emare/<via Auth-Type = mschap>] (from client localhost port 0)  
 ```  
-  
-  
-  
-  
-  
-  
