@@ -5,134 +5,220 @@
 |[01 Synoptic](./601OpenLdap)|[02 Network](./602Network)|[03 Openldap](./603OpenLdap)|04 PhpLdapAdmin|  
 |:---|:---|:---|:---|  
 |[05 Selinux](./605Selinux)|[06 GnomeShell](./606GnomeShell)|[07 Troubleshoots](./607Troubleshoots)|[08 Backup](./608Backup)|  
-|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[SambaAD](./701ADserver)|  |  
+  
+  
+|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
+  
   
 # 4 Phpldapadmin.  
 ## 4.1 Prerequisite.  
-Noticed:  
+PhpLdapAdmin v2 require LS encryption (via StartTLS on port 389 or LDAPS on port 636).  
   
-Phpldapadmin only uses TLS to connect to OpenLDAD.  
-It will be Localhost Port 389 with certificates.  
-  
-## 4.2 Php.  
+## 4.2 Php and Nginx.  
 PHP installation from the remi repository.  
-`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-10.0.rpm`  
-Choose php version 8.1.  
-Do not use a PHP version superior to 8.1.  
+`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-10.2.rpm`  
+`dnf update`  
+  
+Choose php version 8.4.  
 PHP module flow reset.  
 `dnf module reset php`  
-Enable PHP module stream: REMI-8.1.  
-`dnf module enable php:remi-8.1`  
+Enable PHP module stream: REMI-8.4.  
+`dnf module enable php:remi-8.4`  
   
-`dnf install php-common php-ldap php-mbstring php-fpm php-gd php-cli`  
+`dnf install php-common php-ldap php-pdo php-mbstring php-fpm php-gd php-cli composer nodejs26 nodejs26-npm  nginx`  
+  
+cd `/usr/bin`  
+  
+`ln -s node-26 node`  
+`ln -s npm-26 npm`  
   
 ## 4.3 phpldapadmin.  
-Phpldapadmin is not found in the epel 10 repositories.  
-The solution is to install from the most recent version available on Fedora development branch.  
   
-`dnf install  https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/x86_64/os/Packages/p/phpldapadmin-1.2.6.7-3.fc43.noarch.rpm`  
+Download phpldapadmin during a session that does not have root privileges.  
   
-`cp /etc/phpldapadmin/config.php  /etc/phpldapadmin/config.php_ori`  
+__Be careful__ when using `composer`, `npm install`, and `npm run prod`.  
+You will encounter many warnings.  
+In this example,I only handle warnings with a "high" severity level.  
+Perhaps in future versions of phpldapadmin, npm will no longer be present.  
   
-Edit the file /etc/phpldapadmin/config.php.  
-`vi  /etc/phpldapadmin/config.php`  
   
-Go to `$config->custom->appearance['timezone'] = 'Australia/Melbourne';`.  
-Replace by this.  
+Example: teacher user.  
+Home directory : `/home/teacher/phpldapadmin/`  
+Log in as teacher user.  
+`mkdir -p /home/teacher/phpldapadmin/`  
+`cd /home/teacher/phpldapadmin`  
+`wget https://github.com/leenooks/phpLDAPadmin/archive/refs/tags/2.3.13.tar.gz`  
+`tar -xvzf 2.3.13.tar.gz`  
+`cd phpLDAPadmin-2.3.13`  
+`composer install --no-dev --optimize-autoloader`  
+`npm install`  
 ```  
-$config->custom->appearance['timezone'] = 'Europe/Paris';  
-```  
-Go to `// $config->custom->appearance['hide_template_warning'] = false; `.  
-Replace by this.  
-```  
-$config->custom->appearance['hide_template_warning'] = true;  
-```  
-Go to `$servers->setValue('server','name','Local LDAP Server');`.  
-Replace by this.  
-```  
-$servers->setValue('server','name','LDAP OL26MODK');  
-```  
-Go to `// $servers->setValue('server','host','127.0.0.1');`  
-Replace by this.  
-```  
-$servers->setValue('server','host','openldap.ol26modk.com');  
-```  
-Go to `// $servers->setValue('server','port',389);`.  
-Replace by this.  
-```  
-$servers->setValue('server','port',389);  
-```  
-Go to `// $servers->setValue('server','base',array('')); `.  
-Replace by this.  
-```  
-$servers->setValue('server','base',array('dc=ol26modk,dc=com'));  
-```  
-Go to `// $servers->setValue('login','auth_type','session');`.  
-Replace by this.  
-```  
-$servers->setValue('login','auth_type','session');  
-```  
-Go to `#  $servers->setValue('login','bind_id','cn=Manager,dc=example,dc=com');`  
-Replace by this.  
-```  
-servers->setValue('login','bind_id','cn=Manager,dc=ol26modk,dc=com');  
-```  
-Go to `// $servers->setValue('server','tls',false);`.  
-Replace by this.  
-```  
-$servers->setValue('server','tls',true);  
-```  
-Go to `#  $servers->setValue('server','tls_cacert','/etc/pki/tls/certs/ca.crt');`.  
-Replace by this.  
-```  
-$servers->setValue('server','tls_cacert','/etc/pki/tls/certs/CA-ecc.crt');  
-```  
-Go to `#  $servers->setValue('server','tls_cacertdir','/etc/openldap/certs');`.  
-Replace by this.  
-```  
-$servers->setValue('server','tls_cacertdir','/etc/pki/tls/certs');  
-```  
-Go to `#  $servers->setValue('server','tls_cert','/etc/pki/tls/certs/ldap_user.crt');`.  
-Replace by this.  
-```  
-$servers->setValue('server','tls_cert','/etc/pki/tls/certs/openldap-ecc.crt');  
-```  
-Go to `#  $servers->setValue('server','tls_key','/etc/pki/tls/private/ldap_user.key');`  
-Replace by this.  
-```  
-$servers->setValue('server','tls_key','/etc/pki/tls/private/openldap-ecc.key');  
-```  
-Go to `$servers->setValue('appearance','pla_password_hash','');`.  
-Replace by this.  
-```  
-### $servers->setValue('appearance','pla_password_hash','');  
-```  
-Go to `$servers->setValue('login','attr','uid');`.  
-Replace by this.  
-```  
-### $servers->setValue('login','attr','uid');  
+npm warn install-scripts   @parcel/watcher@2.6.0 (install: node-gyp rebuild)  
+16 vulnerabilities (6 low, 5 moderate, 3 high, 2 critical)  
 ```  
   
-## 4.4 Nginx.  
-### 4.4.1 Installation nginx.  
-`dnf install nginx `  
+`npm install-scripts approve @parcel/watcher@2.6.0`  
+`npm audit`  
+```  
+webpack-dev-middleware  <7.4.6  
+Severity: high  
+```  
+`npm view webpack-dev-middleware version`  
+```  
+8.6.3  
+```  
+  
+`npm ls webpack-dev-middleware`  
+```  
+laravel-mix@6.0.49  
+  └─┬ webpack-dev-server@4.15.2  
+    └── webpack-dev-middleware@5.3.4  
+```  
+`vi package.json`  
+Add theses lines.  
+```  
+     },  
+        "overrides": {  
+            "webpack-dev-server": "^6.1.0"  
+     }  
+```  
+`npm install`  
+```  
+11 vulnerabilities (5 low, 5 moderate, 1 critical)  
+```  
+  
+`npm ls webpack-dev-middleware`  
+```  
+laravel-mix@6.0.49  
+  └─┬ webpack-dev-server@6.1.0  
+    └── webpack-dev-middleware@8.6.3  
+```  
+`npm audit fix`  
+```  
+9 vulnerabilities (5 low, 4 moderate)  
+```  
+  
+`npm run prod`  
+  
+`npx-26  webpack --stats-children`  
+```  
+Field 'browser' doesn't contain a valid alias configuration  
+```  
+`vi .env`  
+```  
+APP_NAME=Laravel  
+APP_ENV=production  
+APP_KEY=  
+APP_URL=http://openldap.ol26modk.com  
+APP_DEBUG=false  
+  
+LOG_CHANNEL=daily  
+  
+CACHE_DRIVER=file  
+QUEUE_CONNECTION=sync  
+SESSION_DRIVER=file  
+SESSION_LIFETIME=120  
+  
+  
+LDAP_CONNECTION=ldap  
+LDAP_HOST=openldap.ol26modk.com  
+LDAP_PORT=389  
+LDAP_USERNAME="cn=Manager,dc=ol26modk,dc=com"  
+LDAP_PASSWORD="X2m56AB50!"  
+  
+LDAP_BASE_DN="dc=ol26modk,dc=com"  
+LDAP_LOGIN_ATTR=uid  
+LDAP_LOGIN_OBJECTCLASS=posixAccount  
+```  
+`php artisan key:generate`  
+  
+`grep  APP_KEY .env`  
+```  
+APP_KEY=base64:ypcZcCuyrXqIg8bkslexDP9wJ0J/y+tuOpbVmdJfQyc=  
+```  
+Exit teacher user.  
+  
+Log in as root user.  
+`cd /home/teacher/phpldapadmin`  
+`cp -R phpLDAPadmin-2.3.13  /var/www/html/phpldapadmin`  
+`chown -R nginx:nginx /var/www/html/phpldapadmin`  
+  
+  
+Create an LDAP user with admin rights.  
+  
+The account and password  are :`ldapadmin` and  `641fqAB4d`.  
+  
+Generate a password.  
+  
+`slappasswd`  
+  
+```  
+{CRYPT}$6$nWSdoTCqXxtdibN5$3nbyAMYNpYHvDX7FoPslYe0tzv3UcEmukhXQH9QNG1PQvtOqknS1pDXUNdeNkBfUNmu9zevrCJc9siYU0wtcx/  
+```  
+  
+vi /root/ldif/ldapadmin.ldif  
+```  
+dn: uid=ldapadmin,ou=People,dc=ol26modk,dc=com  
+objectClass: top  
+objectClass: inetOrgPerson  
+objectClass: posixAccount  
+objectClass: shadowAccount  
+uid: ldapadmin  
+cn: LDAP Admin  
+sn: Admin  
+givenName: LDAP  
+uidNumber: 10000  
+gidNumber: 10000  
+homeDirectory: /home/ldapadmin  
+loginShell: /bin/bash  
+userPassword: {CRYPT}$6$0PPSIjNOELYmrCJY$L6JF9J8iVeaDbSHtwm0Sp/WUnizEewZct96ftFMParyaVI8nJ54mwy2GKyRek1UYSJOOQZ5DsY4fxGFitgoqB1  
+```  
+`ldapadd -x -D "cn=Manager,dc=ol26modk,dc=com" -W -f /root/ldif/ldapadmin.ldif`  
+  
+ Give manager permission only for People.  
+  
+ Find  the name of your database.  
+ `ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config "(olcDatabase=*)" dn olcSuffix`  
+```  
+ # {2}mdb, config  
+dn: olcDatabase={2}mdb,cn=config  
+olcSuffix: dc=ol26modk,dc=com  
+```  
+ `vi /root/ldif/acl-ldapadmin.ldif`  
+```  
+dn: olcDatabase={2}mdb,cn=config  
+changetype: modify  
+replace: olcAccess  
+olcAccess: {1}to dn.subtree="ou=People,dc=ol26modk,dc=com"  
+  by dn="uid=ldapadmin,ou=People,dc=ol26modk,dc=com" write  
+  by self write  
+  by * read  
+olcAccess: {2}to dn.subtree="dc=ol26modk,dc=com"  
+  by * read  
+```  
+`ldapmodify -Y EXTERNAL -H ldapi:/// -f /root/ldif/acl-ldapadmin.ldif`  
+  
+Check access rules.  
+`ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config "(olcDatabase=*)" olcAccess`  
+  
+  
 ### 4.4.2 Certificats.  
 Certificates are already created.  
 See [openldap - Create certificates](./203OpenLdap) chapter 3.4.1.  
   
-__IMPORTANT__ The CA.crt and CA.key of the openldap server must be the __same__ as the CA.crt and CA.key of the freeradius server.  
-  
+__IMPORTANT__ The CA-radius.crt and CA-radius.key of the openldap server must be the __same__ as the CA-radius.crt and CA-radius.key of the freeradius server.  
   
 ```  
-/etc/ssl/certs/openldap-ecc.crt  
-/etc/ssl/private/openldap-ecc.key  
-/etc/ssl/certs/CA-ecc.crt  
+/etc/pki/tls/certs/openldap-ecc.crt  
+/etc/pki/tls/private/openldap-ecc.key  
+/etc/pki/tls/certs/CA-radius-ecc.crt  
 ```  
 Give permissions for nginx.  
 ```  
 setfacl  -m u:nginx:r  /etc/pki/tls/private/openldap-ecc.key  
 setfacl  -m u:nginx:r  /etc/pki/tls/certs/openldap-ecc.crt  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA-ecc.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA-radius-ecc.crt  
 ```  
   
 Change apache group by nginx.  
@@ -155,6 +241,8 @@ Nginx custom reconfiguration.
 `mkdir /etc/nginx/sites-available`  
 - Folder of sites taken into account by nginx.  
 `mkdir /etc/nginx/sites-enabled`  
+- logs folder.  
+`mkdir -p /var/log/nginx/phpldapadmin`  
   
 - Configure nginx.conf.  
 Edit nginx.conf  
@@ -241,7 +329,7 @@ Edit phpldapadmin.conf.
  server {  
         listen       80;  
 #        listen       [::]:80;  
-        server_name  _;  
+        server_name  openldap.ol26modk.com;  
   
          # redirect to https  
          return 301 https://$host$request_uri;  
@@ -251,83 +339,109 @@ Edit phpldapadmin.conf.
 server {  
          listen       443 ssl;  
          http2 on;  
-        #listen       [::]:443 ssl http2;  
-         server_name  _;  
   
-         location /phpldapadmin {  
-        alias /usr/share/phpldapadmin/htdocs;  
-         index  index.php index.html;  
+         server_name  openldap.ol26modk.com;  
+         root /var/www/html/phpldapadmin/public;  
   
-       # Be careful,only the subnets below are allowed.  
-       # restrictions access  postfixadmin  
-        location ~ ^/phpldapadmin/(.+\.php)$ {  
-        try_files $uri =404;  
-        root /usr/share/;  
-         if ($request_filename !~* htdocs) {  
-         rewrite ^/phpldapadmin(/.*)?$ /phpldapadmin/htdocs$1;  
-            }  
-        fastcgi_pass unix:/run/php-fpm/www.sock;  
-        fastcgi_index index.php;  
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;  
-        include /etc/nginx/fastcgi_params;  
+        access_log /var/log/nginx/phpldapadmin/access.log;  
+        error_log  /var/log/nginx/phpldapadmin/error.log;  
+  
+  index  index.php index.html;  
+#  
+         ssl_certificate "/etc/pki/tls/certs/openldap-ecc.crt";  
+         ssl_certificate_key "/etc/pki/tls/private/openldap-ecc.key";  
+         ssl_session_cache shared:SSL:1m;  
+         ssl_session_timeout  10m;  
+         ssl_ciphers PROFILE=SYSTEM;  
+         ssl_prefer_server_ciphers on;  
+#        # Load configuration files for the default server block.  
+         include /etc/nginx/default.d/*.conf;  
+#  
+# Be careful,only the subnets below are allowed.  
+# restrictions access  daloradius  
+        location / {  
+        try_files $uri $uri/ /index.php;  
         allow 127.0.0.1;  
         allow 192.168.60.70;  
         allow 192.168.20.0/24;  
         allow 192.168.80.0/24;  
         deny all;  
         }  
-        }  
-         ssl_certificate "/etc/ssl/certs/openldap-ecc.crt";  
-         ssl_certificate_key "/etc/ssl/private/openldap-ecc.key";  
-         ssl_session_cache shared:SSL:1m;  
-         ssl_session_timeout  10m;  
-         ssl_ciphers PROFILE=SYSTEM;  
-         ssl_prefer_server_ciphers on;  
   
-#        # Load configuration files for the default server block.  
-         include /etc/nginx/default.d/*.conf;  
+### Connecting NGINX to PHP FPM  
+               location ~ ^/(.+\.php)$ {  
+               try_files $uri =404;  
+               fastcgi_pass unix:/run/php-fpm/www.sock;    
+               fastcgi_index index.php;     
+               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;     
+               include /etc/nginx/fastcgi_params;  
+                }  
   
-  
-          # block access to files starting with.  
-           location ~ /\. {  
-            deny all; access_log off;  
-            log_not_found off;  
+# Block wget user agent  
+              if ($http_user_agent ~* (wget|curl) ) {  
+              return 403;  
               }  
   
-        error_page 404 /404.html;  
-        location = /40x.html {  
-        }  
-#  
-        error_page 500 502 503 504 /50x.html;  
-        location = /50x.html {  
-        }  
+# block access to files starting with.  
   
-        charset utf8;  
+              if ($request_uri ~* "\.\.") {  
+              return 403;  
+              }  
+  
+              location ~ /\. {  
+              deny all; access_log off;  
+              log_not_found off;  
+              }  
+  
+              error_page 404 /404.html;  
+              location = /40x.html {  
+              }  
+#  
+               error_page 500 502 503 504 /50x.html;  
+              location = /50x.html {  
+              }  
+  
+       charset utf8;  
  }  
+  
+  
 ```  
 Create the link of the phpldapadmin.conf file in the sites-enabled folder.  
 `ln -s /etc/nginx/sites-available/phpldapadmin.conf /etc/nginx/sites-enabled/phpldapadmin.conf`  
-  
-### 4.4.4  Give permissions nginx for php-fpm.  
-`cd /etc/phpldapadmin/`  
-`chgrp nginx config.php`  
-  
-Edit file /etc/php.ini.  
-Change memory_limit to 512M.  
-`vi /etc/php.ini`  
-```  
-; Maximum amount of memory a script may consume  
-; http://php.net/memory-limit  
-memory_limit = 512M  
-```  
   
 `systemctl enable --now nginx`  
 `systemctl enable --now php-fpm`  
 `systemctl restart slapd`  
   
 ### 4.4.5 First access to phpldapadmin.  
-`http://openldap.ol26modk.com/phpldapadmin`  
+`http://openldap.ol26modk.com/`  
 ```  
-login : cn=Manager,dc=ol26modk.com,dc=com  
-password : X2m56AB50!  
+login : ldapadmin  
+password : 641fqAB4d  
+```  
+Create user.  
+Example: `uid=jean_emare,ou=People,dc=ol26modk,dc=com`  
+Password: `Animal26!`  
+```  
+ou= People  
+[Create Entry]  
+Select a Structural ObjectClass...  
+account  
+Next  
+dn  
+userid = jean_emare  
+Add Objectclass  
+Select from ...  
+simpleSecurityObject  
+Next  
+userPassword  
+CRYPT Animal26!  
+Next  
+RDN is required  
+userid  
+Next  
+```  
+`ldapwhoami -x -H ldaps://openldap.ol26modk.com -D "uid=jean_emare,ou=People,dc=ol26modk,dc=com" -W`  
+```  
+dn:uid=jean_emare,ou=People,dc=ol26modk,dc=com  
 ```  
