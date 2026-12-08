@@ -17,7 +17,7 @@ It is advisable to perform an OpenLDAP update starting from its clone.
 The `tar --acls` command does not preserve ACLs when moving data to another server.  
 You must boot the OpenLDAP server from a Linux live ISO.  
 Manually mount the partitions.  
-The `tar --acls` command will then preserve the ACLs.  
+The `tar --acls` command will preserve ACLs.   
   
 ## 8.1 Block the update.  
 OpenLDAP updates prevent the start of slapd.  
