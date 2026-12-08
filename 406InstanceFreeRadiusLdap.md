@@ -3,7 +3,10 @@
 |[01 Sypnoptic](./401FreeRadius)|[02 Network](./402Network)|[03 FreeRadius](./403FreeRadius)|[04 InstanceDefault](./404InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
 |[05 InstanceSql](./405InstanceFreeRadiusSql)|06 InstanceLdap|[07 InstanceAD](./407InstanceFreeRadiusAD)|[08 Selinux](./408Selinux)|[09 GnomeShell](./409GnomeShell)|  
-|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[SambaAD](./701ADserver)|  |  |  
+  
+  
+|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
   
   
 # 6. Instance Freeradius-ldap.  
@@ -29,14 +32,15 @@ Freeradius and openldap must have the same CA.
 Give permissions for ldaprad.  
 `setfacl -m u:ldaprad:rx /etc/pki/tls/private/freeradius-ecc.key`  
 `setfacl -m u:ldaprad:rx /etc/pki/tls/certs/freeradius-ecc.crt`  
-`setfacl -m u:ldaprad:rx /etc/pki/tls/private/CA-ecc.key`  
-`setfacl -m u:ldaprad:rx /etc/pki/tls/certs/CA-ecc.crt`  
+`setfacl -m u:ldaprad:rx /etc/pki/tls/private/CA-radius-ecc.key`  
+`setfacl -m u:ldaprad:rx /etc/pki/tls/certs/CA-radius-ecc.crt`  
   
 ## 6.4 Freeradius-ldap installation.  
 Copy  /etc/raddb   to  /etc/freeradius-sql.  
 `cp -R /etc/raddb/* /etc/freeradius-ldap/`  
 `chgrp -R ldaprad /etc/freeradius-ldap`  
 ## 6.5 Configuration.  
+Modify only these lines.  
 `vi /etc/freeradius-ldap/radiusd.conf`  
 ```  
 prefix = /usr  
@@ -65,36 +69,39 @@ Create the /run/freeradius-ldap folder at startup.
 #Type Path            Mode         UID      GID    Age      Argument  
 d /run/freeradius-ldap   0775       root    ldaprad    -        -  
 ```  
-You must restart to activate  
-"/usr/lib/tmpfiles.d/freeradius-ldap.conf"  
+You must restart to enable `/usr/lib/tmpfiles.d/freeradius-ldap.conf"`  
 `reboot`  
   
 Copy the service radiusd.service to freeradius-ldap.service.  
-See [InstanceDefault chapter 3.1](./403InstanceDefault).  
 `cp /opt/freeradius/redhat/radiusd.service /usr/lib/systemd/system/freeradius-ldap.service`  
- Edit the file.  
+ Modify  the file.  
 `vi /usr/lib/systemd/system/freeradius-ldap.service`  
 ```  
+Unit]  
+Description=FreeRADIUS multi-protocol policy server  
+After=network-online.target  
+Documentation=man:radiusd(8) man:radiusd.conf(5) https://wiki.freeradius.org/  https://www.freeradius.org/documentation/  
+  
 [Service]  
 Type=forking  
 WatchdogSec=0  
 NotifyAccess=all  
 EnvironmentFile=-/etc/sysconfig/radiusd  
+  
 # FreeRADIUS can do static evaluation of policy language rules based  
 # on environmental variables which is very useful for doing per-host  
 # customization.  
 # Unfortunately systemd does not allow variable substitutions such  
 # as %H or $(hostname) in the EnvironmentFile.  
 # We provide HOSTNAME here for convenience.  
- Environment=HOSTNAME=%H  
+Environment=HOSTNAME=%H  
   
 # Limit memory to 2G this is fine for %99.99 of deployments.  FreeRADIUS  
 # is not memory hungry, if it's using more than this, then there's probably  
 # a leak somewhere.  
-#MemoryLimit=2G  
 MemoryMax=2G  
   
-RuntimeDirectory=radiusd  radiusd/tmp  
+RuntimeDirectory=radiusd radiusd/tmp  
 RuntimeDirectoryMode=0775  
 User=ldaprad  
 Group=ldaprad  
@@ -103,7 +110,7 @@ PIDFile=/run/freeradius-ldap/freeradius-ldap.pid
 ExecStart=/usr/sbin/radiusd -d /etc/freeradius-ldap -l /var/log/freeradius-ldap/radius.log  
 Restart=on-failure  
 RestartSec=5  
-ExecReload=/usr/sbin/radiusd -d  /etc/freeradius-ldap -l /var/log/freeradius-ldap/radius.log  
+ExecReload=/usr/sbin/radiusd -d /etc/freeradius-ldap -l /var/log/freeradius-ldap/radius.log  
 ExecReload=/bin/kill -HUP $MAINPID  
   
 #  Don't elevate privileges after starting  
@@ -140,6 +147,7 @@ ReadWriteDirectories=/var/log/freeradius-ldap/
   
 [Install]  
 WantedBy=multi-user.target  
+  
 ```  
 Change ports of `sites-available/default`.  
 Modify listen  port 0 by 2812 and  accounting config port 0 by 2813.  
@@ -151,7 +159,7 @@ listen {
             ipaddr = *  
             port = 2812  
        limit {  
-       ----- # Do not change anything  
+       # Do not modify the following lines  
        }  
 }  
   
@@ -203,25 +211,23 @@ Put "#" before line with -sql.
 ```  
   
 ## 6.7 Mods-available.  
-Edit the  ldap file.  
+Modify only these lines in the LDAP file.  
 `vi /etc/freeradius-ldap/mods-available/ldap`  
 ```  
 #  Lightweight Directory Access Protocol (LDAP)  
 ldap {  
-server = 'openldap.ol26modk.com'  
+    server = 'openldap.ol26modk.com'  
     identity = 'cn=Manager,dc=ol26modk,dc=com'  
-    password = X2m56AB50!  
+    password = 'X2m56AB50!'  
     base_dn = 'dc=ol26modk,dc=com'  
   
-     update {  
- #   Comment this line  
- #   control:Password-With-Header   += 'userPassword'  
-     # add the line  
-     control:Cleartext-Password      += 'userPassword'  
+  
+    user {  
+           base_dn = "ou=People,${..base_dn}"  
   
     tls {  
     start_tls = yes  
-    ca_file = /etc/pki/tls/certs/CA-ecc.crt  
+    ca_file = /etc/pki/tls/certs/CA-radius-ecc.crt  
     ca_path = /etc/pki/tls/certs  
     certificate_file = /etc/pki/tls/certs/freeradius-ecc.crt  
     private_key_file = /etc/pki/tls/private/freeradius-ecc.key  
@@ -233,14 +239,14 @@ Create the ldap link in mods-nabled.
 `ln -s /etc/freeradius-ldap/mods-available/ldap /etc/freeradius-ldap/mods-enabled/ldap`  
   
 Edit the  eap file.  
-Maybe already done [Instancedefault chapter eap 4.4](/FreeRadius/wiki/04InstanceDefault).  
+Maybe already done [Instancedefault chapter 4.4](./404InstanceDefault).  
 `vi /etc/freeradius-ldap/mods-available/eap`  
 ```  
 eap {  
     tls-config tls-common {  
     private_key_file = /etc/pki/tls/private/freeradius-ecc.key  
     certificate_file = /etc/pki/tls/certs/freeradius-ecc.crt  
-    ca_file = /etc/pki/tls/certs/CA-ecc.crt  
+    ca_file = /etc/pki/tls/certs/CA-radius-ecc.crt  
     ca_path = /etc/pki/tls/certs  
 ```  
 Change  permissions.  
@@ -323,7 +329,7 @@ Put a "#" in front.
 ## auth_pool = my_auth_failover  
 ## }  
 ```  
-Change the port 1812 by 2812.  
+Replace port by  2812.  
 `vi /etc/freeradius-ldap/proxy.conf`  
 ```  
 home_server localhost {  
@@ -345,61 +351,78 @@ auth_goodpass = yes
 ## 6.12 Check user openldap connection.  
 - Openldap server.  
 Ldap database.  
-User: jemarre  
-Password: 7YhjiDfg4  
+User: jean_emare  
+Password{CRYPT}:Animal26!  
+--  
+User: jean_labevu  
+Password{CLEAR}:Animal26!  
+  
   
 - Freeradius server.  
 1-Open a terminal console.  
 `systemctl stop freeradius-ldap`  
 `radiusd -d /etc/freeradius-ldap -l /var/log/freeradius-ldap/radius.log -X`  
 2-Open another terminal console.  
-`radtest jemarre  "7YhjiDfg4" localhost:2812 0 3bd45df3-3bd45df3`  
+`radtest jean_emare  "Animals26!" localhost:2812 0 3bd45df3-3bd45df3`  
 ```  
 Sent Access-Request Id 45 from 0.0.0.0:50187 to 127.0.0.1:2812 length 77  
-            User-Name = "jemarre"  
-            User-Password = "7YhjiDfg4"  
+            User-Name = "jean_emare"  
+            User-Password = "Animal26!"  
             NAS-IP-Address = 192.168.50.41  
             NAS-Port = 0  
             Message-Authenticator = 0x00  
-            Cleartext-Password = "7YhjiDfg4"  
+            Cleartext-Password = "Animal26!"  
 Received Access-Accept Id 45 from 127.0.0.1:2812 to 127.0.0.1:50187 length 20  
 ```  
-`radtest -t mschap jemarre  "7YhjiDfg4" localhost:2812 0 3bd45df3-3bd45df3`  
+__MSCHAP does not accept passwords using CRYPT__.  
+`radtest -t mschap jean_emare  "Animal26" localhost:2812 0 3bd45df3-3bd45df3`  
 ```  
 Sent Access-Request Id 48 from 0.0.0.0:52137 to 127.0.0.1:2812 length 133  
-        User-Name = "jemarre"  
-        MS-CHAP-Password = "7YhjiDfg4"  
+        User-Name = "jean_emare"  
+        MS-CHAP-Password = "Animal26!"  
         NAS-IP-Address = 127.0.0.1  
         NAS-Port = 2812  
         Message-Authenticator = 0x00  
-        Cleartext-Password = "7YhjiDfg4"  
+        Cleartext-Password = "Animal26!"  
         MS-CHAP-Challenge = 0x697ae9ca2ff6da03  
         MS-CHAP-Response = 0x00010000000000000000000000000000000000000000000000004692ebe011da80322fcc0786b8d33e7f3ec03b49285d9919  
-Received Access-Accept Id 48 from 127.0.0.1:2812 to 127.0.0.1:52137 length 84  
-        MS-CHAP-MPPE-Keys = 0x000000000000000051b05c393881ae8342b2abac522eae39  
+Received Access-Reject Id 48 from 127.0.0.1:2812 to 127.0.0.1:52137 length 84  
+        Message-Authenticator = 0xd624d143586f9f6b205402b4adb99888  
+        MS-CHAP-Error = "\000E=691 R=1 C=5d84916c0d99b710 V=2"  
+```  
+  
+`radtest -t mschap jean_labevu  "Animals26!" localhost:2812 0 3bd45df3-3bd45df3`  
+```  
+Sent Access-Request Id 27 from 0.0.0.0:50877 to 127.0.0.1:2812 length 137  
+        User-Name = "jean_labevu"  
+        MS-CHAP-Password = "Animal26!"  
+        NAS-IP-Address = 192.168.50.41  
+        NAS-Port = 0  
+        Message-Authenticator = 0x00  
+        Cleartext-Password = "Animal26!"  
+        MS-CHAP-Challenge = 0x44eed468116b0e0f  
+        MS-CHAP-Response = 0x00010000000000000000000000000000000000000000000000003defaa396b7bc83c774a2971d25c2594efbf34a12ab18e23  
+Received Access-Accept Id 27 from 127.0.0.1:2812 to 127.0.0.1:50877 length 102  
+        Message-Authenticator = 0x38dbe6d0ddb309722c0862e960317653  
+        MS-CHAP-MPPE-Keys = 0x0000000000000000764ae4410de5b516fac343290919fc15  
         MS-MPPE-Encryption-Policy = Encryption-Allowed  
         MS-MPPE-Encryption-Types = RC4-40or128-bit-Allowed  
 ```  
+__You can use only PAP (EAP-TTLS/PAP)  with the CRYPT password__.  
+__MS-CHAPv2  require cleartext or NT-hashed passwords.__  
   
-Exit radiusd -d ...  
+  
+`CTRL C` to stop radiusd.  
   
 Restart the freeradius-ldap service:  
 `systemctl start freeradius-ldap`  
   
 Retry the command:  
-`radtest -t mschap jemarre "7YhjiDfg4" localhost:2812 0 3bd45df3-3bd45df`  
+`radtest -t mschap jean_labevu "Animal26!" localhost:2812 0 3bd45df3-3bd45df`  
   
 View the results in the logs.  
 `tail -200 /var/log/freeradius-ldap/radius.log`  
   
 ```  
-Auth: (1) Login OK: [jemarre/<via Auth-Type = mschap>] (from client localhost port 0)  
+Auth: (1) Login OK: [jean_labevu/<via Auth-Type = mschap>] (from client localhost port 0)  
 ```  
-  
-__Information__.  
-Phpldapadmin  
-The user password must be clear and not MD5.  
-The user login is UID (User Name) and not the CN.  
-  
-  
-  
