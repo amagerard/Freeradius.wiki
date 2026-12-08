@@ -1,9 +1,13 @@
-[RedHat/FreeRadius](../../FreeRadius/wiki/home)  
+[HOME](../../TemplateVM/wiki/home)  
 ### Redhat10/FreeRadius  
 |[01 Sypnoptic](./401FreeRadius)|[02 Network](./402Network)|[03 FreeRadius](./403FreeRadius)|[04 InstanceDefault](./404InstanceDefault)|  |  
 |:---|:---|:---|:---|:---|  
 |[05 InstanceSql](./405InstanceFreeRadiusSql)|[06 InstanceLdap](./406InstanceFreeRadiusLdap)|[07 InstanceAD](./407InstanceFreeRadiusAD)|08 Selinux|[09 GnomeShell](./409GnomeShell)|  
-|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[SambaAD](./701ADserver)|  |  |  
+  
+  
+|[DaloRadius](./501DaloRadius)|[OpenLdap](./601OpenLdap)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
+  
 # 8. Selinux.  
   
 See  [TemplateVM-selinux](../../TemplateVM/wiki/104Selinux).  
@@ -133,5 +137,3 @@ Only delete files ending with pp or te.
 It is possible that there are other extensions with 2 letters.  
   
 `find . -name my-"*".pp -exec rm {} \;`  
-  
-  
