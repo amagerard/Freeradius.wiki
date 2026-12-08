@@ -5,11 +5,19 @@
 |[01 Synoptic](./601OpenLdap)|[02 Network](./602Network)|[03 Openldap](./603OpenLdap)|[04 PhpLdapAdmin](./604PhpLdapAdmin)|  
 |:---|:---|:---|:---|  
 |[05 Selinux](./605Selinux)|[06 GnomeShell](./606GnomeShell)|[07 Troubleshoots](./607Troubleshoots)|08 Backup|  
-|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[SambaAD](./701ADserver)|  |  
   
+  
+|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
   
   
 # 8. Backup  
+It is advisable to perform an OpenLDAP update starting from its clone.  
+  
+The `tar --acls` command does not preserve ACLs when moving data to another server.  
+You must boot the OpenLDAP server from a Linux live ISO.  
+Manually mount the partitions.  
+The `tar --acls` command will then preserve the ACLs.  
   
 ## 8.1 Block the update.  
 OpenLDAP updates prevent the start of slapd.  
@@ -30,7 +38,7 @@ Add a directory for backup.
 `mkdir /root/backup`  
   
 Find the LDAP folder.  
-`grep  olcDbDirectory /etc/openldap/slapd.d/cn=config/olcDatabase={2}mdb.ldif`  
+`find / -name "ldap" 2>/dev/null`  
 ```  
 /var/lib/ldap  
 ```  
@@ -52,34 +60,49 @@ Add # before exclude.
 ```  
 #exclude=phpldapadmin openldap*  
 ```  
-`yumdownloader phpldapadmin openldap openldap-compat openldap-servers openldap-clients  --destdir /root/backup`  
-If phpldapadmin is not available, please download it from Fedora development branch.  
-`wget /root/backup  https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/x86_64/os/Packages/p/phpldapadmin-1.2.6.7-3.fc43.noarch.rpm`  
+`yumdownloader  openldap openldap-compat openldap-servers openldap-clients  --destdir /root/backup`  
+Download phpldapadmin 2.3.13.  
+` wget -P  /root/backup  https://github.com/leenooks/phpLDAPadmin/archive/refs/tags/2.3.13.tar.gz`  
   
 ## 8.3 slapcat  
-` http://www.jouvinio.net/wiki/index.php/Administration_OpenLDAP`  
 I sincerely I have not tested a restoration.  
 I was only able to restore the users by modifying the users.ldif file.  
   
 ### 8.3.1  Backup.  
+CRYPT is enabled.  
+You will get an error with slapcat.  
+  
+`vi /root/ldif/slacat.ldif`  
 ```  
-systemctl stop slapd  
-slapcat -n 0 > /root/backup/config.ldif  
-slapcat -n 2 > /root/backup/users.ldif  
-systemctl start  slapd  
+dn: cn=config  
+changetype: modify  
+delete: olcPasswordHash  
+  
+dn: olcDatabase={-1}frontend,cn=config  
+changetype: modify  
+add: olcPasswordHash  
+olcPasswordHash: {CRYPT}  
 ```  
-The first use of the SLAPCAT utility makes it possible to save the "database" to index 0,  
-corresponding to the structure of the server. Then users are exported.  
-This second instruction must be performed on the basic assembly,  
-modifying the index number in the argument -n.  
+`ldapmodify -Y EXTERNAL -H ldapi:/// -f slapcat.ldif`  
+  
+```  
+slapcat -n 0 -l  /root/backup/config.ldif  
+slapcat -n 2 -l  /root/backup/users.ldif  
+```  
+  
   
 #### 8.3.2 Restore.  
+`systemctl stop slapd`  
 ```  
-systemctl stop slapd  
 slapadd -n 0 -l /root/backup/config.ldif  
 slapadd -n 2 -l /root/backup/users.ldif  
-systemctl  start  slapd  
 ```  
+`systemctl start slapd`  
+  
 The first use of the slapadd utility allows the server structure to be restored.  
 Then users are restored.  
   
+ ### 8.4 Check config ldap.  
+  
+ `slapcat -b "dc=ol26modk,dc=com" > /dev/null`  
+ `slaptest -u `  
