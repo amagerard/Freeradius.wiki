@@ -5,7 +5,11 @@
 |[01 Synoptic](./601OpenLdap)|[02 Network](./602Network)|[03 Openldap](./603OpenLdap)|[04 PhpLdapAdmin](./604PhpLdapAdmin)|  
 |:---|:---|:---|:---|  
 |05 Selinux|[06 GnomeShell](./606GnomeShell)|[07 Troubleshoots](./607Troubleshoots)|[08 Backup](./608Backup)|  
-|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[SambaAD](./701ADserver)|  |  
+  
+  
+|[FreeRadius](./401FreeRadius)|[DaloRadius](./501DaloRadius)|[Samba-AD](../../Samba-AD/wiki/01Network)|  
+|:---|:---|:---|  
+  
   
 # 5. Selinux.  
   
@@ -128,5 +132,3 @@ Only delete files ending with pp or te.
 It is possible that there are other extensions with 2 letters.  
   
 `find . -name my-"*".pp -exec rm {} \;`  
-  
-  
